@@ -13,19 +13,41 @@
         else reducedMotion.addListener(callback);
     }
 
-    // The public hero is static (no animated decoration); this hook is kept
-    // as a no-op so the landing page remains readable without enhancements.
     function initDevices() {
-        const scene = page.querySelector(".pub-device-scene");
+        const scene = page.querySelector(".marketing-device-scene");
         const toggle = scene && scene.querySelector("[data-scene-motion-toggle]");
         if (!toggle) return;
+
+        let userPaused = false;
+        let inView = !canObserve;
+        function update() {
+            scene.classList.toggle("has-motion", !reducedMotion.matches);
+            scene.classList.toggle("is-motion-paused", userPaused || !inView || document.hidden);
+            toggle.hidden = reducedMotion.matches;
+            toggle.setAttribute("aria-pressed", String(userPaused));
+        }
+
+        toggle.addEventListener("click", function () {
+            userPaused = !userPaused;
+            update();
+        });
+        document.addEventListener("visibilitychange", update);
+        onMotionPreferenceChange(update);
+        if (canObserve) {
+            const observer = new IntersectionObserver(function (entries) {
+                inView = entries[entries.length - 1].isIntersecting;
+                update();
+            });
+            observer.observe(scene);
+        }
+        update();
     }
 
     function initEntrances() {
         if (!canObserve) return;
         const targets = document.querySelectorAll(
-            ".pub-header .pub-header-inner, .marketing-page [data-landing-reveal], " +
-            ".marketing-page [data-landing-stagger] > *, .pub-footer .pub-footer-col"
+            ".public-topbar .public-nav, .marketing-page [data-landing-reveal], " +
+            ".marketing-page [data-landing-stagger] > *, .marketing-page [data-landing-draw], .public-footer .row > div"
         );
         // Start just before the viewport edge. Only the items entering together share a stagger.
         const observer = new IntersectionObserver(function (entries) {
