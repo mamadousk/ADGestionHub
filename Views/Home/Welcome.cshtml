@@ -1,178 +1,453 @@
 @{
-    ViewData["Title"] = "Gestion commerciale pour les PME en RDC";
-    ViewData["MetaDescription"] = "AD Gestion Hub relie ventes, stocks, encaissements et dépenses pour les PME, commerces et distributeurs en RDC. Découvrez le logiciel en images, en CDF et en USD.";
+    ViewData["Title"] = "Logiciel de gestion d'entreprise pour PME en RDC";
+    ViewData["MetaDescription"] = "AD Gestion Hub centralise ventes, stocks, encaissements et dépenses pour les PME en RDC, en CDF et en USD. Accès gratuit, sans carte bancaire. Découvrez la plateforme en images.";
     ViewData["Marketing"] = true;
 }
 @section Scripts {
     <script src="~/js/marketing-motion.js" asp-append-version="true"></script>
 }
 <div class="marketing-page">
-    <section class="marketing-hero" aria-labelledby="hero-title">
-        <partial name="_MarketingTrace" />
-        <div class="marketing-hero-copy" data-landing-stagger>
-            <span class="marketing-tag"><span class="tiny-dot" aria-hidden="true"></span> Gestion commerciale · RDC</span>
-            <h1 id="hero-title">Pilotez votre entreprise, <span>de la vente aux chiffres.</span></h1>
-            <p class="marketing-lead">Un seul espace pour les PME, commerces et distributeurs. Reliez vos ventes, vos stocks et vos dépenses pour savoir ce qui se vend, ce qui est encaissé et ce qu’il reste à recevoir.</p>
-            <div class="marketing-actions">
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent">Créer mon compte gratuit @LucideIcons.Svg("arrow-right", 18)</a>
-                <a href="#demo" class="btn btn-secondary-outline">@LucideIcons.Svg("eye", 18) Voir la démo</a>
+
+    @* Section 2 — Hero *@
+    <section class="pub-hero" aria-labelledby="hero-title">
+        <div class="container">
+            <div data-landing-stagger>
+                <p class="pub-eyebrow">Gestion d’entreprise · RDC</p>
+                <h1 id="hero-title">Votre entreprise mérite une gestion à la hauteur de vos ambitions.</h1>
+                <p class="pub-lead">Centralisez vos opérations, suivez vos performances et gardez une vision claire de votre activité avec AD Gestion Hub.</p>
             </div>
-            <ul class="marketing-checks list-unstyled mb-0" aria-label="Informations sur l’offre">
+            <div class="pub-hero-actions" data-landing-reveal>
+                <a asp-area="Identity" asp-page="/Account/Register" class="pub-btn pub-btn-primary">Commencer gratuitement @LucideIcons.Svg("arrow-right", 18)</a>
+                <a href="#produit" class="pub-btn pub-btn-secondary">Découvrir la plateforme</a>
+            </div>
+            <ul class="pub-hero-checks" data-landing-reveal aria-label="Informations sur l’offre">
                 <li>@LucideIcons.Svg("check", 16) Accès gratuit</li>
                 <li>@LucideIcons.Svg("check", 16) CDF et USD</li>
                 <li>@LucideIcons.Svg("check", 16) Téléphone et ordinateur</li>
             </ul>
+            <partial name="_MarketingDevices" />
         </div>
-        <partial name="_MarketingDevices" />
     </section>
 
-    <section id="benefices" class="marketing-section" aria-labelledby="benefits-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Bénéfices pour votre PME</p>
-            <h2 id="benefits-title">Moins de ressaisie, plus de visibilité.</h2>
-            <p>Le soir, retrouvez l’activité de votre entreprise sans rapprocher plusieurs cahiers ou fichiers.</p>
-        </div>
-        <div class="marketing-benefits" data-landing-stagger>
-            <article class="marketing-benefit">
-                <span class="metric-icon orange">@LucideIcons.Svg("check", 22)</span>
-                <h3>Saisissez la vente une seule fois</h3>
-                <p>Quand vous confirmez une vente, le stock et le tableau de bord sont mis à jour. L’acompte et le reste dû sont suivis sans nouvelle saisie.</p>
-            </article>
-            <article class="marketing-benefit">
-                <span class="metric-icon indigo">@LucideIcons.Svg("package", 22)</span>
-                <h3>Repérez les produits à réapprovisionner</h3>
-                <p>Visualisez les quantités restantes et les articles au seuil d’alerte pour décider quoi recommander avant une rupture.</p>
-            </article>
-            <article class="marketing-benefit">
-                <span class="metric-icon green">@LucideIcons.Svg("wallet", 22)</span>
-                <h3>Sachez quoi encaisser et qui relancer</h3>
-                <p>Distinguez ce que vous avez vendu de l’argent réellement reçu. Retrouvez le montant dû par client et suivez vos dépenses à part.</p>
-            </article>
+    @* Section 3 — Présentation du produit *@
+    <section id="produit" class="pub-section" aria-labelledby="produit-title">
+        <div class="container">
+            <div class="pub-section-head" data-landing-reveal>
+                <p class="pub-eyebrow">Le produit</p>
+                <h2 class="pub-h2" id="produit-title">Une vision plus claire de votre activité.</h2>
+                <p class="pub-lead">Retrouvez les informations essentielles de votre entreprise dans un espace de gestion centralisé.</p>
+            </div>
+            <ul class="pub-kpi-grid" data-landing-stagger>
+                <li class="pub-kpi-card">
+                    <p class="pub-kpi-label">@LucideIcons.Svg("bar-chart-3", 17) Chiffre d’affaires</p>
+                    <p class="pub-kpi-value num">244 000 <span>CDF</span></p>
+                    <p class="pub-kpi-sub">Ventes hors taxes historiques</p>
+                </li>
+                <li class="pub-kpi-card">
+                    <p class="pub-kpi-label">@LucideIcons.Svg("receipt", 17) Total des ventes</p>
+                    <p class="pub-kpi-value num">244 000 <span>CDF</span></p>
+                    <p class="pub-kpi-sub">7 ventes sur la période</p>
+                </li>
+                <li class="pub-kpi-card">
+                    <p class="pub-kpi-label">@LucideIcons.Svg("wallet", 17) Recettes encaissées</p>
+                    <p class="pub-kpi-value num">214 000 <span>CDF</span></p>
+                    <p class="pub-kpi-sub">Dont ventes : 214 000 CDF</p>
+                </li>
+                <li class="pub-kpi-card">
+                    <p class="pub-kpi-label">@LucideIcons.Svg("clock", 17) Créances clients</p>
+                    <p class="pub-kpi-value num">30 000 <span>CDF</span></p>
+                    <p class="pub-kpi-sub">Reste à recevoir à la fin de période</p>
+                </li>
+            </ul>
+            <p class="pub-note" data-landing-reveal>
+                Montants de démonstration — Comptoir Démo, du 12 au 18 novembre, sur données fictives.
+                Le tableau de bord affiche aussi les dépenses, la valeur du stock et le bénéfice
+                pour les comptes autorisés. <a href="#demo" class="pub-text-link">Voir la démo en images</a>
+            </p>
         </div>
     </section>
 
     <partial name="_MarketingDemo" />
 
-    <section id="fonctionnalites" class="marketing-section" aria-labelledby="features-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Fonctions disponibles</p>
-            <h2 id="features-title">Ce que vous pouvez faire avec AD Gestion Hub</h2>
-            <p>De la saisie d’une vente au rapport d’activité, voici les outils inclus aujourd’hui.</p>
+    @* Section 4 — Problèmes *@
+    <section id="problemes" class="pub-section" aria-labelledby="problemes-title">
+        <div class="container">
+            <div class="pub-section-head" data-landing-reveal>
+                <p class="pub-eyebrow">Le constat</p>
+                <h2 class="pub-h2" id="problemes-title">Gérer une entreprise ne devrait pas être une complication permanente.</h2>
+                <p class="pub-lead">Pour beaucoup de PME, l’activité repose encore sur des cahiers, des fichiers et des souvenirs. Les mêmes difficultés reviennent chaque semaine.</p>
+            </div>
+            <ol class="pub-problem-list" data-landing-stagger>
+                <li>
+                    <span class="pub-problem-num num" aria-hidden="true">01</span>
+                    <div>
+                        <h3>Des informations dispersées</h3>
+                        <p>Les ventes, les stocks et les paiements sont notés à des endroits différents. Retrouver un chiffre demande de rapprocher plusieurs sources.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-problem-num num" aria-hidden="true">02</span>
+                    <div>
+                        <h3>Un suivi manuel des opérations</h3>
+                        <p>Chaque vente recopiée à la main est une occasion d’erreur et un temps perdu. Le soir, le point d’activité reste approximatif.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-problem-num num" aria-hidden="true">03</span>
+                    <div>
+                        <h3>Des bénéfices difficiles à connaître</h3>
+                        <p>Sans le coût d’achat des articles, impossible de savoir ce qu’une vente rapporte vraiment après les remises et les charges.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-problem-num num" aria-hidden="true">04</span>
+                    <div>
+                        <h3>Une visibilité limitée sur les dépenses</h3>
+                        <p>Les charges courantes se mélangent aux recettes. Il devient difficile de distinguer l’argent reçu de l’argent dépensé.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-problem-num num" aria-hidden="true">05</span>
+                    <div>
+                        <h3>Des stocks complexes à suivre</h3>
+                        <p>Les quantités restantes et les seuils d’alerte sont difficiles à tenir à jour. Les ruptures sont découvertes trop tard.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="pub-problem-num num" aria-hidden="true">06</span>
+                    <div>
+                        <h3>Des performances difficiles à comparer</h3>
+                        <p>Sans évolution des ventes par période, impossible de savoir si l’activité progresse ou recule.</p>
+                    </div>
+                </li>
+            </ol>
         </div>
-        <div class="marketing-features" data-landing-stagger>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon orange">@LucideIcons.Svg("receipt", 22)</span>
-                <h3>Ventes, reçus et factures</h3>
-                <ul>
-                    <li>Vente multiligne avec remise selon le rôle.</li>
-                    <li>Règlement intégral, acompte ou vente à crédit.</li>
-                    <li>Documents à imprimer ou télécharger en PDF, avec logo et coordonnées.</li>
-                </ul>
-                <p class="feature-detail">Documents commerciaux ordinaires, <strong>non normalisés DGI</strong>.</p>
+    </section>
+
+    @* Section 5 — Fonctionnalités *@
+    <section id="fonctionnalites" class="pub-section pub-section--surface" aria-labelledby="fonctionnalites-title">
+        <div class="container">
+            <div class="pub-section-head" data-landing-reveal>
+                <p class="pub-eyebrow">Fonctionnalités</p>
+                <h2 class="pub-h2" id="fonctionnalites-title">Les outils de gestion, réunis dans un seul espace.</h2>
+                <p class="pub-lead">Huit modules disponibles aujourd’hui, pensés pour le commerce et les petites structures. Aucune fonction annoncée n’est présentée comme déjà disponible.</p>
+            </div>
+            <ul class="pub-module-grid" data-landing-stagger>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("package", 20)</span>
+                    <h3>Gestion des produits</h3>
+                    <p>Fiches avec référence, catégorie, prix et quantité.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("receipt", 20)</span>
+                    <h3>Gestion des ventes</h3>
+                    <p>Ventes multilignes, reçus et documents PDF.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("refresh-cw", 20)</span>
+                    <h3>Gestion des stocks</h3>
+                    <p>Mouvements avec motif, historique et alertes.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("wallet", 20)</span>
+                    <h3>Suivi des dépenses</h3>
+                    <p>Charges par catégorie, date, devise et moyen de paiement.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("clock", 20)</span>
+                    <h3>Encaissements</h3>
+                    <p>Acomptes, règlements et soldes à recevoir par client.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("bar-chart-3", 20)</span>
+                    <h3>Calcul des bénéfices</h3>
+                    <p>Bénéfice par vente et par période, pour les comptes autorisés.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("layout-dashboard", 20)</span>
+                    <h3>Tableau de bord</h3>
+                    <p>Chiffre d’affaires, recettes, créances et alertes de stock.</p>
+                </li>
+                <li class="pub-module">
+                    <span class="pub-module-icon">@LucideIcons.Svg("file-text", 20)</span>
+                    <h3>Rapports et statistiques</h3>
+                    <p>Évolution des ventes et exports PDF, Excel et CSV.</p>
+                </li>
+            </ul>
+
+            <article class="pub-feature-row" data-landing-reveal>
+                <div class="pub-feature-copy">
+                    <p class="pub-eyebrow">Ventes</p>
+                    <h3>Vendre, imprimer, archiver.</h3>
+                    <p>Enregistrez une vente en quelques gestes. Le stock est déduit automatiquement et le document reste consultable pour l’imprimer ou le télécharger.</p>
+                    <ul class="pub-feature-list">
+                        <li>@LucideIcons.Svg("check", 16) Vente multiligne avec remise selon le rôle.</li>
+                        <li>@LucideIcons.Svg("check", 16) Règlement intégral, acompte ou vente à crédit.</li>
+                        <li>@LucideIcons.Svg("check", 16) Documents avec logo et coordonnées de votre entreprise.</li>
+                    </ul>
+                    <p class="pub-note">Documents commerciaux ordinaires, <strong>non normalisés DGI</strong>.</p>
+                </div>
+                <figure class="pub-feature-visual">
+                    <a class="pub-feature-shot" href="@Url.Content("~/images/demo/vente.webp")" target="_blank" rel="noopener" aria-label="Agrandir l’aperçu de la vente (nouvel onglet)">
+                        <img src="~/images/demo/vente.webp" asp-append-version="true" width="1160" height="860" loading="lazy" decoding="async" alt="Vente FAC-00007 : deux bidons de peinture pour 48 000 CDF, dont 18 000 CDF déjà réglés." />
+                    </a>
+                    <figcaption>Aperçu illustré · Données fictives</figcaption>
+                </figure>
             </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon indigo">@LucideIcons.Svg("package", 22)</span>
-                <h3>Catalogue et stock</h3>
-                <ul>
-                    <li>Fiches produits : référence, catégorie, prix et quantité.</li>
-                    <li>Entrées, sorties et ajustements avec motif et historique.</li>
-                    <li>Déduction lors des ventes et alertes au seuil de stock.</li>
-                </ul>
+
+            <article class="pub-feature-row pub-feature-row--reverse" data-landing-reveal>
+                <div class="pub-feature-copy">
+                    <p class="pub-eyebrow">Produits et stocks</p>
+                    <h3>Savoir ce qu’il reste, avant la rupture.</h3>
+                    <p>Chaque article dispose d’une fiche avec son prix, sa quantité et son seuil d’alerte. Les entrées et sorties sont tracées avec leur motif.</p>
+                    <ul class="pub-feature-list">
+                        <li>@LucideIcons.Svg("check", 16) Fiches produits : référence, catégorie, prix et quantité.</li>
+                        <li>@LucideIcons.Svg("check", 16) Entrées, sorties et ajustements avec historique.</li>
+                        <li>@LucideIcons.Svg("check", 16) Déduction lors des ventes et alertes au seuil de stock.</li>
+                    </ul>
+                </div>
+                <figure class="pub-feature-visual">
+                    <a class="pub-feature-shot" href="@Url.Content("~/images/demo/stock.webp")" target="_blank" rel="noopener" aria-label="Agrandir l’aperçu du stock (nouvel onglet)">
+                        <img src="~/images/demo/stock.webp" asp-append-version="true" width="1160" height="860" loading="lazy" decoding="async" alt="La fiche produit enregistre une sortie de 2 bidons de peinture et affiche un stock restant de 10 unités." />
+                    </a>
+                    <figcaption>Aperçu illustré · Données fictives</figcaption>
+                </figure>
             </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon green">@LucideIcons.Svg("users", 22)</span>
-                <h3>Clients et créances</h3>
-                <ul>
-                    <li>Coordonnées et historique des ventes par client.</li>
-                    <li>Soldes à encaisser après déduction des versements.</li>
-                    <li>Règlements successifs jusqu’au paiement complet.</li>
-                </ul>
+
+            <article class="pub-feature-row" data-landing-reveal>
+                <div class="pub-feature-copy">
+                    <p class="pub-eyebrow">Encaissements</p>
+                    <h3>Distinguer ce qui est vendu de ce qui est reçu.</h3>
+                    <p>Retrouvez le montant dû par client et enregistrez chaque versement. Vous gardez la trace de l’argent réellement encaissé, séparément des dépenses.</p>
+                    <ul class="pub-feature-list">
+                        <li>@LucideIcons.Svg("check", 16) Soldes à encaisser après déduction des versements.</li>
+                        <li>@LucideIcons.Svg("check", 16) Règlements successifs jusqu’au paiement complet.</li>
+                        <li>@LucideIcons.Svg("check", 16) Recettes diverses et dépenses courantes suivies à part.</li>
+                    </ul>
+                    <p class="pub-note">Vous enregistrez les montants reçus par vos moyens habituels. Aucun transfert de fonds n’est effectué par la plateforme.</p>
+                </div>
+                <figure class="pub-feature-visual">
+                    <a class="pub-feature-shot" href="@Url.Content("~/images/demo/creances.webp")" target="_blank" rel="noopener" aria-label="Agrandir l’aperçu des créances (nouvel onglet)">
+                        <img src="~/images/demo/creances.webp" asp-append-version="true" width="1160" height="860" loading="lazy" decoding="async" alt="La liste des créances affiche un solde de 30 000 CDF pour le Client Démo." />
+                    </a>
+                    <figcaption>Aperçu illustré · Données fictives</figcaption>
+                </figure>
             </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon amber">@LucideIcons.Svg("wallet", 22)</span>
-                <h3>Encaissements et dépenses</h3>
-                <ul>
-                    <li>Suivi des acomptes, règlements et recettes diverses.</li>
-                    <li>Dépenses par catégorie, date, devise et moyen de paiement.</li>
-                    <li>Saisie des paiements reçus, sans connexion bancaire ni paiement en ligne.</li>
-                </ul>
+
+            <article class="pub-feature-row pub-feature-row--reverse" data-landing-reveal>
+                <div class="pub-feature-copy">
+                    <p class="pub-eyebrow">Pilotage</p>
+                    <h3>Des chiffres pour décider, pas seulement pour compter.</h3>
+                    <p>Le tableau de bord et les rapports rassemblent l’activité de la période : ventes, recettes, dépenses, créances, valeur du stock et bénéfice.</p>
+                    <ul class="pub-feature-list">
+                        <li>@LucideIcons.Svg("check", 16) Chiffre d’affaires, recettes encaissées, dépenses et créances par période et devise.</li>
+                        <li>@LucideIcons.Svg("check", 16) Évolution des ventes et produits les plus vendus.</li>
+                        <li>@LucideIcons.Svg("check", 16) Exports PDF, Excel et CSV pour le suivi et les rapprochements.</li>
+                    </ul>
+                </div>
+                <figure class="pub-feature-visual">
+                    <a class="pub-feature-shot" href="@Url.Content("~/images/demo/tableau-de-bord.webp")" target="_blank" rel="noopener" aria-label="Agrandir l’aperçu du tableau de bord (nouvel onglet)">
+                        <img src="~/images/demo/tableau-de-bord.webp" asp-append-version="true" width="1160" height="860" loading="lazy" decoding="async" alt="Tableau de bord du 12 au 18 novembre : 244 000 CDF de ventes, 214 000 CDF encaissés et 30 000 CDF de créances." />
+                    </a>
+                    <figcaption>Aperçu illustré · Données fictives</figcaption>
+                </figure>
             </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon indigo">@LucideIcons.Svg("bar-chart-3", 22)</span>
-                <h3>Tableau de bord et rapports</h3>
-                <ul>
-                    <li>Chiffre d’affaires, recettes encaissées, dépenses et créances par période et devise.</li>
-                    <li>Évolution des ventes, produits les plus vendus et valeur du stock au coût catalogue.</li>
-                    <li>Exports PDF, Excel et CSV pour le suivi et les rapprochements.</li>
+
+            <p class="pub-note" data-landing-reveal>
+                Les devis, les achats fournisseurs et les soldes de caisse ou de banque ne font pas partie
+                de la version actuelle. Les comptes d’équipe avec rôles et autorisations sont disponibles.
+            </p>
+        </div>
+    </section>
+
+    @* Section 6 — Plateforme intégrée *@
+    <section id="plateforme" class="pub-section" aria-labelledby="plateforme-title">
+        <div class="container">
+            <div class="pub-section-head" data-landing-reveal>
+                <p class="pub-eyebrow">Plateforme intégrée</p>
+                <h2 class="pub-h2" id="plateforme-title">Une seule chaîne, du produit au bénéfice.</h2>
+                <p class="pub-lead">Chaque opération alimente la suivante. Vous saisissez une fois, la plateforme met à jour le reste de votre gestion.</p>
+            </div>
+            <ol class="pub-flow" data-landing-stagger>
+                <li class="pub-flow-node">
+                    <h3>Produits</h3>
+                    <p>Le catalogue définit les prix, les coûts et les quantités.</p>
+                </li>
+                <li class="pub-flow-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 20)</li>
+                <li class="pub-flow-node">
+                    <h3>Ventes</h3>
+                    <p>Une vente déduit le stock et crée le document commercial.</p>
+                </li>
+                <li class="pub-flow-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 20)</li>
+                <li class="pub-flow-node">
+                    <h3>Encaissements</h3>
+                    <p>Chaque versement réduit le solde à recevoir du client.</p>
+                </li>
+                <li class="pub-flow-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 20)</li>
+                <li class="pub-flow-node">
+                    <h3>Dépenses</h3>
+                    <p>Les charges courantes sont suivies séparément des recettes.</p>
+                </li>
+                <li class="pub-flow-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 20)</li>
+                <li class="pub-flow-node">
+                    <h3>Bénéfices</h3>
+                    <p>Le bénéfice se calcule après remises, hors taxes et charges.</p>
+                </li>
+                <li class="pub-flow-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 20)</li>
+                <li class="pub-flow-node">
+                    <h3>Analyse</h3>
+                    <p>Le tableau de bord et les rapports synthétisent la période.</p>
+                </li>
+            </ol>
+            <p class="pub-note" data-landing-reveal>Aucune automatisation externe : chaque étape est enregistrée dans votre espace, avec son auteur et sa devise.</p>
+        </div>
+    </section>
+
+    @* Section 7 — RDC *@
+    <section id="solutions" class="pub-section pub-section--surface" aria-labelledby="solutions-title">
+        <div class="container">
+            <div class="pub-rdc-grid">
+                <div data-landing-reveal>
+                    <p class="pub-eyebrow">Solutions · RDC</p>
+                    <h2 class="pub-h2" id="solutions-title">Une gestion pensée pour les réalités de votre entreprise.</h2>
+                    <p class="pub-lead">AD Gestion Hub démarre en République démocratique du Congo, pour les boutiques, les commerces et les PME qui vendent en francs congolais ou en dollars.</p>
+                    <div class="pub-currency" data-landing-stagger aria-label="Devises prises en charge">
+                        <div><strong class="num">CDF</strong><span>Franc congolais</span></div>
+                        <div><strong class="num">USD</strong><span>Dollar américain</span></div>
+                    </div>
+                    <ul class="pub-rdc-points">
+                        <li>@LucideIcons.Svg("check", 16) Choisissez la devise de votre catalogue et saisissez votre taux de change.</li>
+                        <li>@LucideIcons.Svg("check", 16) Une opération conserve le taux enregistré lors de sa saisie. Les rapports n’additionnent pas des montants en CDF et en USD.</li>
+                        <li>@LucideIcons.Svg("check", 16) Espèces, Mobile Money, virement ou autre moyen : vous enregistrez le versement réellement effectué, sans connexion bancaire.</li>
+                        <li>@LucideIcons.Svg("check", 16) Les reçus et factures sont des documents commerciaux ordinaires, <strong>non normalisés DGI</strong>.</li>
+                    </ul>
+                </div>
+                <figure class="pub-rdc-visual" data-landing-reveal>
+                    <a class="pub-rdc-shot" href="@Url.Content("~/images/demo/tableau-de-bord-mobile.webp")" target="_blank" rel="noopener" aria-label="Agrandir la vue téléphone (nouvel onglet)">
+                        <img src="~/images/demo/tableau-de-bord-mobile.webp" asp-append-version="true" width="824" height="1710" loading="lazy" decoding="async" alt="Tableau de bord sur téléphone : 244 000 CDF de ventes, 214 000 CDF encaissés et 30 000 CDF à recevoir." />
+                    </a>
+                    <figcaption>Aperçu illustré · Données fictives</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    @* Section 8 — Comment ça fonctionne *@
+    <section id="demarrage" class="pub-section" aria-labelledby="demarrage-title">
+        <div class="container">
+            <div class="pub-section-head" data-landing-reveal>
+                <p class="pub-eyebrow">Premiers pas</p>
+                <h2 class="pub-h2" id="demarrage-title">Commencer sans processus compliqué.</h2>
+                <p class="pub-lead">Trois étapes pour passer de l’inscription à votre première vente suivie.</p>
+            </div>
+            <ol class="pub-steps" data-landing-stagger>
+                <li class="pub-step">
+                    <span class="pub-step-num num" aria-hidden="true">01</span>
+                    <h3>Créez votre compte</h3>
+                    <p>Renseignez le nom de votre entreprise et vos identifiants, puis lisez et acceptez les <a asp-controller="Infos" asp-action="CGU">conditions d’utilisation</a>. L’accès est gratuit, sans carte bancaire.</p>
+                </li>
+                <li class="pub-step">
+                    <span class="pub-step-num num" aria-hidden="true">02</span>
+                    <h3>Configurez votre activité</h3>
+                    <p>Ajoutez votre logo, vos coordonnées et votre devise, ou passez cette étape et revenez-y plus tard depuis les paramètres.</p>
+                </li>
+                <li class="pub-step">
+                    <span class="pub-step-num num" aria-hidden="true">03</span>
+                    <h3>Commencez à gérer votre entreprise</h3>
+                    <p>Ajoutez un produit, enregistrez une vente et suivez vos chiffres dans le tableau de bord.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    @* Section 9 — Tarification *@
+    <section id="tarifs" class="pub-section pub-section--surface" aria-labelledby="tarifs-title">
+        <div class="container">
+            <div class="pub-section-head" data-landing-reveal style="margin-inline:auto;text-align:center;">
+                <p class="pub-eyebrow" style="justify-content:center;">Tarification</p>
+                <h2 class="pub-h2" id="tarifs-title">Commencez à mieux gérer votre entreprise, gratuitement.</h2>
+                <p class="pub-lead">Le modèle de lancement est gratuit. Voici exactement ce que vous obtenez aujourd’hui.</p>
+            </div>
+            <article class="pub-plan" data-landing-reveal>
+                <p class="pub-eyebrow" style="justify-content:center;">Accès gratuit</p>
+                <p class="pub-plan-price">Gratuit</p>
+                <p class="pub-plan-sub">Sans abonnement ni carte bancaire.</p>
+                <ul class="pub-plan-list">
+                    <li>@LucideIcons.Svg("check", 16) Toutes les fonctions décrites sur cette page.</li>
+                    <li>@LucideIcons.Svg("check", 16) Ventes, stocks, encaissements, dépenses et rapports.</li>
+                    <li>@LucideIcons.Svg("check", 16) CDF et USD, sur téléphone et ordinateur.</li>
+                    <li>@LucideIcons.Svg("check", 16) Comptes d’équipe avec rôles et autorisations.</li>
                 </ul>
-            </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon orange">@LucideIcons.Svg("shield", 22)</span>
-                <h3>Équipe et administration</h3>
-                <ul>
-                    <li>Comptes distincts avec rôles administrateur et employé.</li>
-                    <li>Logo, coordonnées et moyens de paiement personnalisables.</li>
-                    <li>Paramètres, rapports et journal d’activité réservés à l’administration.</li>
-                </ul>
+                <a asp-area="Identity" asp-page="/Account/Register" class="pub-btn pub-btn-primary">Créer mon compte gratuitement @LucideIcons.Svg("arrow-right", 18)</a>
+                <p class="pub-plan-note">Autres offres : en préparation — aucun tarif ni calendrier n’est annoncé.</p>
             </article>
         </div>
     </section>
 
-    <section class="marketing-offer" aria-labelledby="currency-title">
-        <partial name="_MarketingTrace" />
-        <div data-landing-reveal><p class="section-eyebrow">Adapté aux échanges en RDC</p><h2 id="currency-title">Travaillez en francs congolais ou en dollars.</h2>
-            <p>Choisissez la devise de votre catalogue et saisissez votre taux de change. Une opération conserve le taux enregistré lors de sa saisie. Les rapports n’additionnent pas des montants en CDF et en USD.</p></div>
-        <div class="marketing-currency" data-landing-stagger aria-label="Devises prises en charge">
-            <div><strong class="num">CDF</strong><span>Franc congolais</span></div>
-            <div><strong class="num">USD</strong><span>Dollar américain</span></div>
+    @* Section 10 — FAQ *@
+    <section id="faq" class="pub-section" aria-labelledby="faq-title">
+        <div class="container">
+            <div class="pub-faq">
+                <div class="pub-section-head" data-landing-reveal>
+                    <p class="pub-eyebrow">Questions fréquentes</p>
+                    <h2 class="pub-h2" id="faq-title">Ce qu’il faut savoir avant de commencer.</h2>
+                    <p class="pub-lead">Des réponses simples et transparentes, adaptées à la réalité du produit.</p>
+                </div>
+                <div class="pub-faq-list" data-landing-stagger>
+                    <details>
+                        <summary>Qu’est-ce qu’AD Gestion Hub ?</summary>
+                        <p>AD Gestion Hub est une plateforme en ligne de gestion d’entreprise pour les PME et les entrepreneurs. Elle centralise les produits, les ventes, les stocks, les encaissements, les dépenses, les bénéfices et les rapports dans un seul espace.</p>
+                    </details>
+                    <details>
+                        <summary>À qui s’adresse la plateforme ?</summary>
+                        <p>Elle s’adresse aux petites et moyennes entreprises, aux commerçants, aux gestionnaires et aux responsables d’activité, en République démocratique du Congo et au-delà. Les boutiques, commerces et distributeurs y trouvent un outil adapté à leur taille.</p>
+                    </details>
+                    <details>
+                        <summary>Est-ce adapté aux PME ?</summary>
+                        <p>Oui. La plateforme est conçue pour des structures de petite taille, sans comptabilité générale ni modules complexes. Vous pouvez créer des comptes distincts pour votre équipe et attribuer à chacun les fonctions dont il a besoin.</p>
+                    </details>
+                    <details>
+                        <summary>Comment créer un compte ?</summary>
+                        <p>Cliquez sur « Commencer gratuitement », renseignez le nom de votre entreprise, votre adresse e-mail et votre devise, puis lisez et acceptez les conditions d’utilisation. Vous pouvez ensuite configurer votre espace ou le faire plus tard, puis ajouter votre premier produit.</p>
+                    </details>
+                    <details>
+                        <summary>La plateforme est-elle gratuite ?</summary>
+                        <p>Oui. Les fonctionnalités disponibles présentées sur cette page sont accessibles gratuitement, sans carte bancaire ni abonnement. Il vous faut une connexion Internet et un navigateur. Les autres offres ne sont pas encore définies.</p>
+                    </details>
+                    <details>
+                        <summary>Puis-je gérer les ventes et les dépenses ?</summary>
+                        <p>Oui. Vous enregistrez des ventes multilignes avec règlement intégral, acompte ou vente à crédit, et vous suivez vos dépenses par catégorie, date, devise et moyen de paiement. Les documents sont imprimables et téléchargeables en PDF. Les encaissements sont enregistrés manuellement : la plateforme ne reçoit pas l’argent de vos clients et ne se connecte ni à une banque ni à un opérateur de paiement.</p>
+                    </details>
+                    <details>
+                        <summary>Puis-je suivre mes stocks ?</summary>
+                        <p>Oui. Chaque produit dispose d’une fiche avec sa quantité et son seuil d’alerte. Les entrées, sorties et ajustements sont enregistrés avec un motif et un historique, et une vente déduit automatiquement les articles vendus.</p>
+                    </details>
+                    <details>
+                        <summary>Comment mes données sont-elles protégées ?</summary>
+                        <p>Chaque entreprise dispose d’un espace séparé, avec des comptes distincts pour chaque membre de l’équipe. L’administrateur attribue les autorisations selon les besoins de chacun et consulte le journal d’activité. Les comptes utilisent les mécanismes d’authentification de la plateforme, dont la double authentification. Aucune certification n’est revendiquée. Pour le détail du traitement des données, consultez la <a asp-controller="Infos" asp-action="Confidentialite">politique de confidentialité</a>.</p>
+                    </details>
+                    <details>
+                        <summary>Puis-je utiliser la plateforme sur mobile ?</summary>
+                        <p>Oui. La plateforme s’utilise depuis un navigateur, sur téléphone comme sur ordinateur. Vous pouvez enregistrer une vente ou consulter vos chiffres depuis votre téléphone.</p>
+                    </details>
+                    <details>
+                        <summary>Comment contacter l’équipe ?</summary>
+                        <p>Écrivez à <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>. L’éditeur est @LegalPublication.Publisher, @LegalPublication.Address. Les informations complètes figurent dans les <a asp-controller="Infos" asp-action="MentionsLegales">mentions légales</a>.</p>
+                    </details>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="tarifs" class="marketing-section" aria-labelledby="pricing-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Tarifs</p>
-            <h2 id="pricing-title">Un accès gratuit pour commencer</h2>
+    @* Section 11 — CTA final *@
+    <section class="pub-final" aria-labelledby="final-title">
+        <div class="container">
+            <div class="pub-final-panel" data-landing-reveal>
+                <p class="pub-eyebrow">Prêt à démarrer ?</p>
+                <h2 id="final-title">Donnez à votre entreprise une meilleure vision de ses activités.</h2>
+                <p>Créez votre compte gratuit, ajoutez un produit et enregistrez votre première vente.</p>
+                <a asp-area="Identity" asp-page="/Account/Register" class="pub-btn pub-btn-primary" data-landing-reveal>Commencer gratuitement @LucideIcons.Svg("arrow-right", 18)</a>
+            </div>
         </div>
-        <div class="marketing-pricing" data-landing-stagger>
-            <article class="panel-card marketing-plan">
-                <span class="status-pill success">Disponible</span>
-                <h3>Accès gratuit</h3>
-                <p>Les fonctions décrites sur cette page sont accessibles sans abonnement ni carte bancaire. La démo en images ne demande pas de compte.</p>
-            </article>
-            <article class="panel-card marketing-plan">
-                <span class="status-pill info">En préparation</span>
-                <h3>Autres offres</h3>
-                <p>Les offres complémentaires ne sont pas encore définies. Aucun tarif ni calendrier n’est annoncé.</p>
-            </article>
-        </div>
-    </section>
-
-    <section id="demarrage" class="marketing-section" aria-labelledby="getting-started-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Premiers pas</p>
-            <h2 id="getting-started-title">Ouvrez votre espace en trois étapes</h2>
-        </div>
-        <ol class="marketing-steps list-unstyled" data-landing-stagger>
-            <li class="panel-card"><span class="marketing-step-index num" aria-hidden="true">01</span><h3>Créez votre compte</h3><p>Renseignez le nom de votre entreprise et vos identifiants. Le compte administrateur est créé avec votre espace.</p></li>
-            <li class="panel-card"><span class="marketing-step-index num" aria-hidden="true">02</span><h3>Lisez et acceptez les conditions</h3><p>Prenez connaissance des <a asp-controller="Infos" asp-action="CGU">conditions d’utilisation</a> et confirmez que vous les acceptez pour accéder au service.</p></li>
-            <li class="panel-card"><span class="marketing-step-index num" aria-hidden="true">03</span><h3>Personnalisez votre espace</h3><p>Ajoutez votre logo, vos coordonnées et vos préférences, ou passez cette étape et ajoutez votre premier produit.</p></li>
-        </ol>
-    </section>
-
-    <section id="faq" class="marketing-faq marketing-section" aria-labelledby="faq-title">
-        <div class="marketing-section-heading" data-landing-reveal><p class="section-eyebrow">Questions fréquentes</p><h2 id="faq-title">Ce qu’il faut savoir avant de commencer</h2></div>
-        <div class="marketing-faq-list" data-landing-stagger>
-            <details class="panel-card"><summary>AD Gestion Hub est-il gratuit&nbsp;?</summary><p>Oui. Les fonctionnalités disponibles présentées sur cette page sont accessibles gratuitement, sans carte bancaire ni abonnement. Il vous faut une connexion Internet et un navigateur.</p></details>
-            <details class="panel-card"><summary>AD Gestion Hub reçoit-il l’argent de mes clients&nbsp;?</summary><p>Non. Vous recevez les paiements par vos moyens habituels, puis vous les enregistrez dans votre espace : espèces, Mobile Money, virement ou autre moyen configuré. Le service ne déclenche pas de transaction.</p></details>
-            <details class="panel-card"><summary>Les documents sont-ils des factures normalisées&nbsp;?</summary><p>Non. Les reçus et factures générés sont des documents commerciaux ordinaires, non normalisés DGI. Ils ne se substituent pas aux pièces fiscales exigées pour votre activité.</p></details>
-            <details class="panel-card"><summary>Puis-je gérer mes devis, achats et comptes bancaires&nbsp;?</summary><p>Pas dans la version actuelle. Les devis, le circuit d’achat fournisseur et la gestion de soldes de caisse ou de banque ne sont pas disponibles. Les anciens achats, s’il y en a, restent en lecture seule dans les rapports.</p></details>
-            <details class="panel-card"><summary>Puis-je configurer mon espace plus tard&nbsp;?</summary><p>Oui. Seule l’acceptation des conditions est obligatoire. Le formulaire de configuration peut être ignoré et reste accessible à l’administrateur depuis les paramètres.</p></details>
-        </div>
-    </section>
-
-    <section class="marketing-final" aria-labelledby="final-title">
-        <partial name="_MarketingTrace" />
-        <div data-landing-reveal><p class="section-eyebrow">Prêt à démarrer&nbsp;?</p><h2 id="final-title">Passez de la vente au suivi de votre activité.</h2><p>Créez votre compte gratuit, ajoutez un produit et enregistrez votre première vente.</p></div>
-        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent" data-landing-reveal>Créer mon compte gratuit @LucideIcons.Svg("arrow-right", 18)</a>
     </section>
 </div>

@@ -27,9 +27,9 @@ def assert_accent_contrast(element):
         const luminance = color => rgb(color).map(n => n/255).map(n => n <= .04045 ? n / 12.92 : ((n+.055)/1.055) ** 2.4)
             .reduce((sum, n, i) => sum + n * [.2126, .7152, .0722][i], 0);
         const stops = computed.backgroundImage.match(/rgb\([^)]+\)/g);
-        if (!stops?.length) { return 0; }
         const text = luminance(computed.color);
-        return Math.min(...stops.map(stop => {
+        const backgrounds = stops?.length ? stops : [computed.backgroundColor];
+        return Math.min(...backgrounds.map(stop => {
             const bg = luminance(stop);
             return (Math.max(bg, text) + .05) / (Math.min(bg, text) + .05);
         }));
@@ -47,18 +47,18 @@ def assert_centered_with_gutters(element):
 
 def assert_landing_entrances(page):
     # Check elements actually started a CSS animation as we traverse the page,
-    # including content far from the animated illustration in the hero.
+    # including content far from the product visual in the hero.
     targets = (
-        '.public-topbar .public-nav', '#hero-title', '.marketing-hero .marketing-activity-line',
-        '#benefices .marketing-benefit', '#demo .marketing-demo-grid > li',
-        '#fonctionnalites .marketing-feature', '.marketing-offer .marketing-currency > div',
-        '#tarifs .marketing-plan', '#demarrage .marketing-steps > li', '#faq .marketing-faq-list > details',
-        '.marketing-final a.btn', '.marketing-final .marketing-activity-line', '.public-footer .row > div',
+        '.pub-header .pub-header-inner', '#hero-title', '.pub-hero-visual',
+        '#produit .pub-kpi-card', '#demo .pub-demo-grid > li',
+        '#fonctionnalites .pub-feature-row', '#solutions .pub-currency > div',
+        '#tarifs .pub-plan', '#demarrage .pub-step', '#faq .pub-faq-list > details',
+        '.pub-final-panel .pub-btn', '.pub-footer .pub-footer-col',
     )
     for selector in targets:
         target = page.locator(selector).first
         target.scroll_into_view_if_needed()
-        expect(target).to_have_attribute('data-test-entrance', re.compile(r'^marketing-(enter|trace-draw)$'))
+        expect(target).to_have_attribute('data-test-entrance', re.compile(r'^marketing-enter$'))
     page.evaluate('scrollTo({top: document.documentElement.scrollHeight, behavior: "instant"})')
     progress = page.locator('.marketing-reading-progress')
     expect(progress).to_have_css('transform', 'matrix(1, 0, 0, 1, 0, 0)')
@@ -71,11 +71,11 @@ def assert_touch_demo(browser, base):
         page = context.new_page()
         assert page.goto(base + '/', wait_until='domcontentloaded').ok
         # The action must work even before the entry animation settles.
-        page.locator('.marketing-actions a[href="#demo"]').tap()
-        heading = page.locator('#demo-title')
+        page.locator('.pub-hero-actions a[href="#produit"]').tap()
+        heading = page.locator('#produit-title')
         expect(heading).to_be_in_viewport()
-        assert urlparse(page.url).fragment == 'demo'
-        assert heading.bounding_box()['y'] >= page.locator('.public-topbar').bounding_box()['height']
+        assert urlparse(page.url).fragment == 'produit'
+        assert heading.bounding_box()['y'] >= page.locator('.pub-header').bounding_box()['height']
 
 
 def assert_profile_navigation(page, active_id):
@@ -233,7 +233,7 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             visitor = public.new_page()
             visitor.on('pageerror', lambda error: failures.append(str(error)))
             visitor.add_init_script('''document.addEventListener('animationstart', event => {
-                if (['marketing-enter', 'marketing-trace-draw'].includes(event.animationName)) {
+                if (event.animationName === 'marketing-enter') {
                     event.target.setAttribute('data-test-entrance', event.animationName);
                 }
             });''')
@@ -242,91 +242,54 @@ def run_browser(base, cookies, product, second_product, server_pdf):
                 visitor.set_viewport_size({'width': width, 'height': height})
                 assert visitor.goto(base + '/').ok
                 assert visitor.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
-                assert_centered_with_gutters(visitor.locator('.marketing-hero'))
-                assert_centered_with_gutters(visitor.locator('#demo'))
-                cta = visitor.locator('.marketing-hero').get_by_role('link', name='Créer mon compte gratuit')
+                assert_centered_with_gutters(visitor.locator('.pub-hero-visual'))
+                assert_centered_with_gutters(visitor.locator('#demo .container'))
+                cta = visitor.locator('.pub-hero').get_by_role('link', name='Commencer gratuitement')
                 expect(cta).to_be_visible()
-                expect(visitor.locator('.public-brand .brand-logo')).to_have_js_property('naturalWidth', 865)
-                expect(visitor.locator('.marketing-desktop-device img')).to_have_js_property('naturalWidth', 1160)
-                expect(visitor.locator('.marketing-phone-device img')).to_have_js_property('naturalWidth', 824)
+                expect(visitor.locator('.pub-header .brand-logo')).to_have_js_property('naturalWidth', 865)
+                expect(visitor.locator('.pub-desktop-device img')).to_have_js_property('naturalWidth', 1160)
+                expect(visitor.locator('.pub-phone-device img')).to_have_js_property('naturalWidth', 824)
                 assert_accent_contrast(cta)  # no hover
 
-            expect(visitor.locator('#hero-title')).to_have_text('Pilotez votre entreprise, de la vente aux chiffres.')
-            preview = visitor.locator('.marketing-preview')
+            expect(visitor.locator('#hero-title')).to_have_text('Votre entreprise mérite une gestion à la hauteur de vos ambitions.')
+            preview = visitor.locator('.pub-hero-visual')
             expect(preview.locator('figcaption')).to_have_text('Aperçus illustrés · Données fictives')
             expect(preview.locator('figcaption').get_by_role('button')).to_have_count(0)
-            scene = preview.locator('.marketing-device-scene')
-            flow = scene.locator('.marketing-vector-header .marketing-vector-flow')
-            report_badge = scene.locator('.marketing-vector-badge--report')
-            pause = scene.get_by_role('button', name='Mettre le décor en pause', exact=True)
-            expect(flow).to_have_css('animation-play-state', 'running')
-            expect(pause).to_be_in_viewport()
-            trace_progress = flow.evaluate('''async path => {
-                const offset = () => parseFloat(getComputedStyle(path).strokeDashoffset);
-                const start = offset();
-                const distance = () => Math.abs(offset() - start);
-                for (let i = 0; i < 8 && distance() < 3; i++) {
-                    await new Promise(resolve => setTimeout(resolve, 150));
-                }
-                return distance();
-            }''')
-            assert trace_progress >= 3, trace_progress
             assert_landing_entrances(visitor)
             assert_touch_demo(browser, base)
 
+            # Mobile navigation: the menu opens, exposes its links, then closes.
+            visitor.set_viewport_size({'width': 390, 'height': 844})
+            assert visitor.goto(base + '/').ok
+            menu = visitor.get_by_role('button', name='Ouvrir le menu', exact=True)
+            expect(menu).to_be_visible()
+            expect(visitor.locator('#pubMobileNav')).to_be_hidden()
+            menu.click()
+            expect(visitor.locator('#pubMobileNav')).to_be_visible()
+            expect(visitor.locator('#pubMobileNav').get_by_role('link', name='Tarification', exact=True)).to_be_visible()
+            visitor.keyboard.press('Escape')
+            expect(visitor.locator('#pubMobileNav')).to_be_hidden()
+            expect(menu).to_be_focused()
+
             visitor.set_viewport_size({'width': 320, 'height': 480})
             assert visitor.goto(base + '/').ok
-            expect(scene).not_to_be_in_viewport()
-            expect(flow).to_have_css('animation-play-state', 'paused')
-            scene.scroll_into_view_if_needed()
-            expect(flow).to_have_css('animation-play-state', 'running')
-            expect(flow).to_have_css('animation-iteration-count', 'infinite')
-            # Check physical movement after the previous one-shot animation would have ended.
-            distance = report_badge.evaluate('''async badge => {
-                await new Promise(resolve => setTimeout(resolve, 5200));
-                const initial = badge.getBoundingClientRect();
-                const deadline = performance.now() + 1900;
-                return new Promise(resolve => {
-                    function measure(now) {
-                        const position = badge.getBoundingClientRect();
-                        const distance = Math.hypot(position.x - initial.x, position.y - initial.y);
-                        if (distance >= 5 || now >= deadline) resolve(distance);
-                        else requestAnimationFrame(measure);
-                    }
-                    requestAnimationFrame(measure);
-                });
-            }''')
-            assert distance >= 5, distance
-            pause.press('Enter')
-            expect(pause).to_have_attribute('aria-pressed', 'true')
-            expect(flow).to_have_css('animation-play-state', 'paused')
-            expect(report_badge).to_have_css('animation-play-state', 'paused')
-            pause.press('Space')
-            expect(pause).to_have_attribute('aria-pressed', 'false')
-            expect(flow).to_have_css('animation-play-state', 'running')
-            visitor.evaluate('scrollTo({top: 0, behavior: "instant"})')
-            expect(scene).not_to_be_in_viewport()
-            expect(flow).to_have_css('animation-play-state', 'paused')
-            scene.scroll_into_view_if_needed()
-            expect(flow).to_have_css('animation-play-state', 'running')
             visitor.emulate_media(reduced_motion='reduce')
-            expect(pause).to_be_hidden()
             expect(visitor.locator('.marketing-reading-progress')).to_be_hidden()
-            expect(flow).to_have_css('animation-name', 'none')
             visitor.locator('#faq-title').scroll_into_view_if_needed()
             expect(visitor.locator('#faq [data-test-entrance]')).to_have_count(0)
             assert visitor.evaluate('!document.getAnimations().some(a => a.animationName?.startsWith("marketing-"))')
+            visitor.emulate_media(reduced_motion='no-preference')
 
             visitor.set_viewport_size({'width': 320, 'height': 760})
-            mobile = visitor.get_by_role('link', name='Agrandir la vue iPhone 18 Pro Max (nouvel onglet)', exact=True)
+            mobile = visitor.get_by_role('link', name='Agrandir la vue téléphone (nouvel onglet)', exact=True).first
             with visitor.expect_popup() as mobile_tab:
                 mobile.press('Enter')
             mobile_tab.value.wait_for_url(base + '/images/demo/tableau-de-bord-mobile.webp')
             mobile_tab.value.close()
-            visitor.get_by_role('link', name='Voir la démo', exact=True).click()
+            visitor.get_by_role('link', name='Voir la démo en images', exact=True).click()
             assert urlparse(visitor.url).fragment == 'demo'
             expect(visitor.get_by_role('heading', name='Une vente, quatre écrans.')).to_be_in_viewport()
-            gallery = visitor.locator('.marketing-demo-grid')
+            gallery = visitor.locator('.pub-demo-grid')
             expect(gallery.locator('figure img')).to_have_count(4)
             for image in gallery.locator('figure img').all():
                 image.scroll_into_view_if_needed()
@@ -339,10 +302,10 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             picture.close()
             assert visitor.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             visitor.set_viewport_size({'width': 390, 'height': 844})
-            visitor.locator('.public-footer').get_by_role('link', name='Politique de confidentialité').click()
+            visitor.locator('.pub-footer').get_by_role('link', name='Politique de confidentialité').click()
             expect(visitor.get_by_role('heading', name='Politique de confidentialité')).to_be_visible()
             visitor.goto(base + '/')
-            for _ in range(14):
+            for _ in range(25):
                 visitor.keyboard.press('Tab')
                 if cta.evaluate('node => node.matches(":focus-visible")'):
                     break
