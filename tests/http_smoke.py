@@ -607,16 +607,18 @@ def run(base, db_file, superadmin):
     assert path == '/' and 'Accès gratuit' in text and 'Créer mon compte gratuit' in text
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
-    assert '<h1 id="hero-title">Pilotez votre entreprise,' in text and 'Une vente, quatre écrans.' in text
-    assert 'Bénéfices pour votre PME' in text
+    assert '<h1 id="hero-title">Votre entreprise mérite une gestion à la hauteur de vos ambitions.</h1>' in text
+    assert 'Une vision plus claire de votre activité.' in text and 'Une vente, quatre écrans.' in text
+    assert 'Gérer une entreprise ne devrait pas être une complication permanente.' in text
     assert 'non normalisés DGI' in text and 'En préparation' in text and 'données fictives' in text
-    assert 'iPhone 18 Pro Max' in text and 'marketing-vector-flow' in text and 'data-scene-motion-toggle' in text
-    assert '/js/marketing-motion.js' in text and 'marketing-reading-progress' in text
-    assert 'data-landing-reveal' in text and 'data-landing-stagger' in text and 'data-landing-draw' in text
+    assert 'sur téléphone' in text and 'pub-device-scene' in text and 'data-pub-menu-toggle' in text
+    assert '/js/marketing-motion.js' in text and '/js/public.js' in text and 'marketing-reading-progress' in text
+    assert '/css/public.css' in text and 'og:title' in text and 'SoftwareApplication' in text
+    assert 'data-landing-reveal' in text and 'data-landing-stagger' in text and 'data-landing-draw' not in text
     assert '<figcaption>Aperçus illustrés · Données fictives</figcaption>' in text
-    assert 'Pause de l’animation' not in text and 'marketing-device-labels' not in text
+    assert 'marketing-vector-flow' not in text and 'marketing-device-labels' not in text
     assert 'href="/favicon.ico' in text and 'href="/images/brand/mark.png' in text
-    for section in ('benefices', 'demo', 'fonctionnalites', 'tarifs'):
+    for section in ('produit', 'demo', 'fonctionnalites', 'solutions', 'tarifs', 'faq'):
         assert f'id="{section}"' in text and f'href="#{section}"' in text, section
     screenshots = ('vente', 'stock', 'creances', 'tableau-de-bord', 'tableau-de-bord-mobile')
     assets = [f'/images/demo/{name}.webp' for name in screenshots]

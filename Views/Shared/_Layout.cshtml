@@ -58,6 +58,36 @@
     <link rel="apple-touch-icon" href="~/images/brand/mark.png" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @if (marketing)
+    {
+        @* Site public uniquement : design system isolé, SEO et préchargement du visuel principal. *@
+        <link rel="stylesheet" href="~/css/public.css" asp-append-version="true" />
+        <link rel="preload" as="image" href="~/images/demo/tableau-de-bord.webp" />
+        <meta name="theme-color" content="#E85B2A" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="fr_CD" />
+        <meta property="og:title" content="@ViewData["Title"] — AD Gestion Hub" />
+        @if (ViewData["MetaDescription"] is string ogDescription)
+        {
+            <meta property="og:description" content="@ogDescription" />
+            <meta name="twitter:card" content="summary" />
+            <meta name="twitter:description" content="@ogDescription" />
+        }
+        <meta property="og:image" content="@Url.Content("~/images/demo/tableau-de-bord.webp")" />
+        <script type="application/ld+json">
+        {
+            "@@context": "https://schema.org",
+            "@@type": "SoftwareApplication",
+            "name": "AD Gestion Hub",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "fr",
+            "description": "Plateforme de gestion d'entreprise pour PME en RDC : ventes, stocks, encaissements, dépenses et rapports, en CDF et en USD.",
+            "offers": { "@@type": "Offer", "price": "0", "priceCurrency": "CDF" },
+            "publisher": { "@@type": "Organization", "name": "Adhil Digital Solutions" }
+        }
+        </script>
+    }
 </head>
 <body class="@(marketing ? "marketing-body" : null)">
     @if (isAuthenticated && activeNotification != null)
@@ -297,24 +327,75 @@
     }
     else
     {
-        <header class="public-topbar">
-            @if (marketing)
-            {
+        @if (marketing)
+        {
+            @* En-tête du site public (page d'accueil uniquement). *@
+            <a class="pub-skip" href="#contenu">Aller au contenu</a>
+            <header class="pub-header" id="pubHeader">
                 <span class="marketing-reading-progress" aria-hidden="true" hidden></span>
-            }
+                <div class="container pub-header-inner">
+                    <a class="pub-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")" aria-label="AD Gestion Hub — Accueil">
+                        <partial name="_BrandLogo" model="false" />
+                    </a>
+                    <nav class="pub-nav" aria-label="Navigation principale">
+                        <a href="#produit">Produit</a>
+                        <a href="#fonctionnalites">Fonctionnalités</a>
+                        <a href="#solutions">Solutions</a>
+                        <a href="#tarifs">Tarification</a>
+                        <a href="#faq">FAQ</a>
+                    </nav>
+                    <div class="pub-header-actions">
+                        @if (isAuthenticated)
+                        {
+                            if (ViewData["AccountFlow"] is not true)
+                            {
+                                <a class="pub-btn pub-btn-primary pub-btn-sm" asp-area="" asp-controller="Home" asp-action="Index">Mon espace</a>
+                            }
+                            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="m-0">
+                                <button type="submit" class="pub-btn pub-btn-secondary pub-btn-sm">Se déconnecter</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="pub-btn pub-btn-ghost" asp-area="Identity" asp-page="/Account/Login">Connexion</a>
+                            <a class="pub-btn pub-btn-primary pub-btn-sm" asp-area="Identity" asp-page="/Account/Register">Commencer gratuitement</a>
+                        }
+                    </div>
+                    <button type="button" class="pub-menu-btn" data-pub-menu-toggle aria-expanded="false" aria-controls="pubMobileNav" aria-label="Ouvrir le menu">
+                        <span class="pub-icon-menu">@LucideIcons.Svg("menu", 22)</span>
+                        <span class="pub-icon-close">@LucideIcons.Svg("x", 22)</span>
+                    </button>
+                </div>
+                <nav class="pub-mobile-nav" id="pubMobileNav" aria-label="Navigation mobile" hidden>
+                    <a href="#produit">Produit</a>
+                    <a href="#fonctionnalites">Fonctionnalités</a>
+                    <a href="#solutions">Solutions</a>
+                    <a href="#tarifs">Tarification</a>
+                    <a href="#faq">FAQ</a>
+                    <div class="pub-mobile-nav-actions">
+                        @if (isAuthenticated)
+                        {
+                            <a class="pub-btn pub-btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Mon espace</a>
+                            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="m-0">
+                                <button type="submit" class="pub-btn pub-btn-secondary w-100">Se déconnecter</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="pub-btn pub-btn-primary" asp-area="Identity" asp-page="/Account/Register">Commencer gratuitement</a>
+                            <a class="pub-btn pub-btn-secondary" asp-area="Identity" asp-page="/Account/Login">Connexion</a>
+                        }
+                    </div>
+                </nav>
+            </header>
+        }
+        else
+        {
+        <header class="public-topbar">
             <div class="container public-nav">
                 <a class="public-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
                     <partial name="_BrandLogo" model="false" />
                 </a>
-                @if (marketing)
-                {
-                    <nav class="public-nav-links" aria-label="Découvrir le produit">
-                        <a href="#benefices">Bénéfices</a>
-                        <a href="#demo">Démo</a>
-                        <a href="#fonctionnalites">Fonctionnalités</a>
-                        <a href="#tarifs">Tarifs</a>
-                    </nav>
-                }
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     @if (isAuthenticated)
                     {
@@ -334,8 +415,27 @@
                 </div>
             </div>
         </header>
+        }
 
-        <main class="@(marketing ? "marketing-main" : "py-4")" id="contenu" tabindex="-1">
+        @if (marketing)
+        {
+            <main class="pub-main" id="contenu" tabindex="-1">
+                <div class="container">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success mt-3">@TempData["SuccessMessage"]</div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+                    }
+                </div>
+                @RenderBody()
+            </main>
+        }
+        else
+        {
+        <main class="py-4" id="contenu" tabindex="-1">
             <div class="container">
                 @if (TempData["SuccessMessage"] != null)
                 {
@@ -348,8 +448,68 @@
                 @RenderBody()
             </div>
         </main>
+        }
 
-        <footer class="public-footer @(marketing ? "" : "mt-5")">
+        @if (marketing)
+        {
+            @* Pied de page du site public (page d'accueil uniquement). *@
+            <footer class="pub-footer">
+                <div class="container">
+                    <div class="pub-footer-grid">
+                        <div class="pub-footer-col">
+                            <a class="pub-footer-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")" aria-label="AD Gestion Hub — Accueil">
+                                <partial name="_BrandLogo" model="true" />
+                            </a>
+                            <p>Plateforme de gestion d’entreprise pour les PME, commerçants et entrepreneurs en RDC. Ventes, stocks, encaissements, dépenses et rapports, en CDF et en USD.</p>
+                            <p>@LegalPublication.Publisher</p>
+                        </div>
+                        <div class="pub-footer-col">
+                            <h3>Fonctionnalités</h3>
+                            <div class="pub-footer-links">
+                                <a href="#produit">Produit</a>
+                                <a href="#fonctionnalites">Fonctionnalités</a>
+                                <a href="#plateforme">Plateforme intégrée</a>
+                                <a href="#demarrage">Premiers pas</a>
+                            </div>
+                        </div>
+                        <div class="pub-footer-col">
+                            <h3>Solutions</h3>
+                            <div class="pub-footer-links">
+                                <a href="#solutions">Entreprises en RDC</a>
+                                <a href="#tarifs">Tarification</a>
+                                <a href="#faq">Questions fréquentes</a>
+                                <a asp-area="Identity" asp-page="/Account/Login">Connexion</a>
+                                <a asp-area="Identity" asp-page="/Account/Register">Inscription</a>
+                            </div>
+                        </div>
+                        <div class="pub-footer-col">
+                            <h3>Contact et légal</h3>
+                            <div class="pub-footer-contact">
+                                <span>@LegalPublication.Address</span>
+                                <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>
+                                <a asp-area="" asp-controller="Infos" asp-action="Confidentialite">Politique de confidentialité</a>
+                                <a asp-area="" asp-controller="Infos" asp-action="CGU">Conditions d’utilisation</a>
+                                <a asp-area="" asp-controller="Infos" asp-action="MentionsLegales">Mentions légales</a>
+                                <a asp-area="" asp-controller="Infos" asp-action="Cookies">Politique de cookies</a>
+                                @if (ViewData["AccountFlow"] is not true)
+                                {
+                                    <button type="button" class="pub-footer-feedback" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                                        @L["Nav.Feedback"]
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pub-footer-bottom">
+                        <span>&copy; @DateTime.Now.Year AD Gestion Hub — @LegalPublication.Publisher</span>
+                        <span>Accès gratuit · CDF et USD</span>
+                    </div>
+                </div>
+            </footer>
+        }
+        else
+        {
+        <footer class="public-footer mt-5">
             <div class="container">
                 <div class="row g-4">
                     <div class="col-md-5">
@@ -389,6 +549,7 @@
                 </div>
             </div>
         </footer>
+        }
     }
 
     @if (activePopup != null)
@@ -434,6 +595,10 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (marketing)
+    {
+        <script src="~/js/public.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
