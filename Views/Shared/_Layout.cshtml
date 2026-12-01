@@ -197,6 +197,9 @@
                             <a class="sidebar-link @(ctrl == "Settings" ? "active" : "")" asp-area="" asp-controller="Settings" asp-action="Index">
                                 @LucideIcons.Svg("settings", 17)<span>@L["Nav.Settings"]</span>
                             </a>
+                            <a class="sidebar-link @(ctrl == "Subscription" ? "active" : "")" asp-area="" asp-controller="Subscription" asp-action="Index">
+                                @LucideIcons.Svg("layers", 17)<span>@L.T("Abonnement", "Subscription")</span>
+                            </a>
                         }
                     }
                 </nav>
@@ -259,6 +262,7 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end border shadow-sm mt-1" style="font-size:0.85rem;">
                                 <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">@L["Nav.Profile"]</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Subscription" asp-action="Index">@L.T("Abonnement et offres", "Subscription and plans")</a></li>
                                 @if (isAdmin)
                                 {
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Settings" asp-action="Index">@L["Nav.MyStore"]</a></li>

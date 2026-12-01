@@ -1,0 +1,137 @@
+@{
+    ViewData["Title"] = L.T("Abonnement et offres", "Subscription and plans");
+}
+
+<div class="page-heading dash-heading flowhub-header">
+    <div>
+        <p class="section-eyebrow">@L.T("Mon compte", "My account")</p>
+        <h1>@L.T("Abonnement et offres", "Subscription and plans")</h1>
+        <p>@L.T("Votre offre, sa périodicité et ce qu’elle inclut. Vous pouvez changer d’offre quand votre activité évolue.", "Your plan, its billing period and what it includes. You can change plans whenever your business grows.")</p>
+    </div>
+    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary-outline">@L["Action.Back"]</a>
+</div>
+
+<section class="panel-card subscription-current mb-4" aria-labelledby="current-plan-title">
+    <div class="subscription-current-main">
+        <span class="status-pill success">@L.T("Offre active", "Active plan")</span>
+        <h2 id="current-plan-title">@SubscriptionPlans.ByCode(SubscriptionPlans.Free).Name(L.IsEnglish)</h2>
+        <p>@L.T("Caisse, reçus, catalogue, clients, créances et dépenses. Sans limite de durée et sans carte bancaire.", "Till, receipts, catalogue, customers, receivables and expenses. No time limit and no bank card.")</p>
+        <ul class="subscription-facts list-unstyled mb-0">
+            <li><span>@L.T("Périodicité", "Billing period")</span><strong>@L.T("Aucun paiement", "No payment")</strong></li>
+            <li><span>@L.T("Prochaine échéance", "Next renewal")</span><strong>@L.T("Aucune", "None")</strong></li>
+            <li><span>@L.T("Comptes employés", "Staff accounts")</span><strong>@L.T("1 compte", "1 account")</strong></li>
+            <li><span>@L.T("Devise de facturation", "Billing currency")</span><strong>USD</strong></li>
+        </ul>
+    </div>
+    <div class="subscription-current-actions">
+        <a href="/#tarifs" class="btn btn-accent">@L.T("Voir les offres Pro et Business", "See the Pro and Business plans")</a>
+        <p class="text-slate small mb-0">@L.T("Le changement d’offre prend effet immédiatement, au prorata de la période en cours.", "A plan change takes effect immediately, prorated for the current period.")</p>
+    </div>
+</section>
+
+<section aria-labelledby="plans-title">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <h2 id="plans-title" class="h5 mb-1">@L.T("Comparer les offres", "Compare the plans")</h2>
+            <p class="text-slate small mb-0">@L.T("Les montants sont en dollars américains. L’annuel offre deux mois sur chaque offre payante.", "Amounts are in US dollars. Yearly billing gives two months free on every paid plan.")</p>
+        </div>
+        <div class="saasify-billing-toggle" role="group" aria-label="@L.T("Périodicité de facturation", "Billing period")">
+            <button type="button" class="saasify-billing-option is-active" data-billing-option="monthly" aria-pressed="true">@L.T("Mensuel", "Monthly")</button>
+            <button type="button" class="saasify-billing-option" data-billing-option="yearly" aria-pressed="false">
+                @L.T("Annuel", "Yearly") <span class="saasify-billing-bonus">@L.T("2 mois offerts", "2 months free")</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="marketing-pricing saasify-pricing-cards mb-4">
+        @foreach (var plan in SubscriptionPlans.All)
+        {
+            var isFeatured = plan.Featured;
+            var planName = plan.Name(L.IsEnglish);
+            var monthly = plan.MonthlyUsd.ToString("0.##") + " $ " + L.T("/ mois", "/ month");
+            var yearlyMonthly = plan.MonthlyEquivalentOnYearly.ToString("0.##") + " $ " + L.T("/ mois, facturé", "/ month, billed");
+            var perYear = plan.YearlyUsd.ToString("0.##") + " $ " + L.T("par an", "per year");
+            <article class="panel-card marketing-plan saasify-plan-card @(isFeatured ? "saasify-plan-card--featured" : "")">
+                <div class="saasify-plan-top">
+                    <span class="saasify-plan-name">@planName</span>
+                    @if (plan.Badge(L.IsEnglish) is string badge)
+                    {
+                        <span class="saasify-popular-pill">@badge</span>
+                    }
+                    else if (plan.Free)
+                    {
+                        <span class="status-pill orange-pill">@L.T("Offre actuelle", "Current plan")</span>
+                    }
+                </div>
+                <p class="saasify-plan-audience">@plan.Audience(L.IsEnglish)</p>
+                @if (plan.Free)
+                {
+                    <div class="saasify-plan-price num" data-price-for="monthly yearly">0 $ <span>@L.T("/ mois", "/ month")</span></div>
+                }
+                else
+                {
+                    <div class="saasify-plan-price num" data-price-for="monthly">@monthly</div>
+                    <div class="saasify-plan-price num" data-price-for="yearly" hidden>@yearlyMonthly<span class="saasify-plan-billed">@perYear</span></div>
+                }
+                <ul class="saasify-plan-features list-unstyled mb-0">
+                    @foreach (var highlight in plan.Highlights(L.IsEnglish))
+                    {
+                        <li>@LucideIcons.Svg("check", 16) @highlight</li>
+                    }
+                </ul>
+            </article>
+        }
+    </div>
+
+    <div class="panel-card overflow-hidden">
+        <div class="p-3 p-md-4 border-bottom">
+            <h2 class="h6 mb-1">@L.T("Détail des fonctionnalités", "Feature detail")</h2>
+            <p class="text-slate small mb-0">@L.T("Ce que chaque offre inclut, ligne par ligne.", "What each plan includes, line by line.")</p>
+        </div>
+        <div class="table-responsive">
+            <table class="table saasify-compare-table" aria-label="@L.T("Comparaison des offres", "Plan comparison")">
+                <thead>
+                    <tr>
+                        <th scope="col">@L.T("Fonctionnalité", "Feature")</th>
+                        @foreach (var plan in SubscriptionPlans.All)
+                        {
+                            <th scope="col" class="@(plan.Featured ? "is-featured" : "")">
+                                <span>@plan.Name(L.IsEnglish)</span>
+                                <small>@(plan.Free ? "0 $" : $"{plan.MonthlyUsd:0.##} $ " + L.T("/ mois", "/ month"))</small>
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var feature in SubscriptionPlans.Features)
+                    {
+                        <tr>
+                            <th scope="row">@feature.Label(L.IsEnglish)</th>
+                            @foreach (var plan in SubscriptionPlans.All)
+                            {
+                                var cell = feature.Cell(plan.Code);
+                                <td class="@(plan.Featured ? "is-featured" : "")">
+                                    @if (cell.Included)
+                                    {
+                                        <span class="saasify-compare-yes">
+                                            @LucideIcons.Svg("check", 16)
+                                            @if (cell.Label(L.IsEnglish) is string label) { <span>@label</span> }
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="saasify-compare-no" aria-label="@L.T("Non inclus", "Not included")">@LucideIcons.Svg("minus", 16)</span>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/marketing-motion.js" asp-append-version="true"></script>
+}

@@ -2628,8 +2628,168 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .saasify-pricing-grid,
 .saasify-pricing-cards {
     align-items:stretch;
-    max-width:940px;
+    max-width:1080px;
     margin-inline:auto;
+}
+
+/* Three tiers: the featured plan is lifted slightly on wide screens. */
+.saasify-pricing-cards {
+    grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+    gap:1.15rem;
+}
+
+.saasify-plan-card--featured { transform:translateY(-10px); }
+
+.saasify-billing-toggle {
+    display:inline-flex;
+    gap:.35rem;
+    margin:1.35rem auto .35rem;
+    padding:.3rem;
+    border:1px solid #E6E4E6;
+    border-radius:999px;
+    background:#FFFFFF;
+    box-shadow:var(--shadow-xs);
+}
+
+.saasify-billing-option {
+    display:inline-flex;
+    align-items:center;
+    gap:.45rem;
+    padding:.5rem 1.05rem;
+    border:0;
+    border-radius:999px;
+    background:transparent;
+    color:#585A63;
+    font-size:.86rem;
+    font-weight:700;
+    line-height:1.1;
+    cursor:pointer;
+    transition:background-color .16s var(--ease), color .16s var(--ease);
+}
+
+.saasify-billing-option:hover { color:#18191D; }
+.saasify-billing-option.is-active { background:#2F3035; color:#FFFFFF; }
+.saasify-billing-option:focus-visible { outline:2px solid #9E3E14; outline-offset:2px; }
+
+.saasify-billing-bonus {
+    padding:.16rem .5rem;
+    border-radius:999px;
+    background:rgba(248, 121, 65, .16);
+    color:#9E3E14;
+    font-size:.7rem;
+    font-weight:750;
+    letter-spacing:.02em;
+    white-space:nowrap;
+}
+
+.saasify-billing-option.is-active .saasify-billing-bonus {
+    background:rgba(249, 176, 149, .22);
+    color:#F9B095;
+}
+
+.saasify-plan-audience {
+    margin:.1rem 0 .35rem !important;
+    font-size:.86rem;
+    line-height:1.5;
+    color:#585A63;
+}
+
+.saasify-plan-card--featured .saasify-plan-audience { color:#D8D6DA !important; }
+
+.saasify-plan-billed {
+    display:block;
+    font-size:.82rem;
+    font-weight:600;
+    letter-spacing:0;
+}
+
+.saasify-plan-saving {
+    margin:0 0 .9rem !important;
+    font-size:.79rem;
+    line-height:1.45;
+    color:#585A63;
+}
+
+.saasify-plan-card--featured .saasify-plan-saving { color:#D8D6DA !important; }
+
+.saasify-feature-plan {
+    margin:0 0 .7rem;
+    font-size:.72rem;
+    font-weight:750;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:#9E3E14;
+}
+
+/* Comparison table: same three tiers, readable on a phone through a horizontal scroll. */
+.saasify-plan-compare {
+    max-width:1080px;
+    margin:clamp(1.6rem, 3.5vw, 2.4rem) auto 0;
+    padding:clamp(1.2rem, 2.6vw, 1.9rem);
+    border:1px solid #E6E4E6;
+    border-radius:24px;
+    background:#FFFFFF;
+    box-shadow:var(--shadow-sm);
+}
+
+.saasify-plan-compare-head h3 {
+    font-size:clamp(1.15rem, 2.2vw, 1.45rem);
+    letter-spacing:-.03em;
+    margin:0 0 .3rem;
+}
+
+.saasify-plan-compare-head p {
+    margin:0 0 1rem;
+    font-size:.86rem;
+    color:#585A63;
+}
+
+.saasify-compare-table {
+    margin:0;
+    min-width:640px;
+    font-size:.86rem;
+}
+
+.saasify-compare-table th,
+.saasify-compare-table td {
+    border-color:#E6E4E6;
+    vertical-align:middle;
+}
+
+.saasify-compare-table thead th {
+    border-bottom-width:1px;
+    background:#F6F5F7;
+    font-weight:750;
+    color:#18191D;
+    white-space:nowrap;
+}
+
+.saasify-compare-table thead th span { display:block; }
+.saasify-compare-table thead th small { display:block; font-weight:600; color:#585A63; font-size:.75rem; }
+.saasify-compare-table thead th.is-featured { background:#2F3035; color:#FFFFFF; }
+.saasify-compare-table thead th.is-featured small { color:#D8D6DA; }
+.saasify-compare-table tbody th { font-weight:600; color:#2F3035; }
+.saasify-compare-table tbody td { text-align:center; }
+.saasify-compare-table tbody td.is-featured { background:rgba(47, 48, 53, .045); }
+.saasify-compare-table tbody tr:last-child th,
+.saasify-compare-table tbody tr:last-child td { border-bottom:0; }
+
+.saasify-compare-yes {
+    display:inline-flex;
+    align-items:center;
+    gap:.35rem;
+    font-weight:600;
+    color:#107A57;
+}
+
+.saasify-compare-yes svg { flex:none; }
+.saasify-compare-no { display:inline-flex; color:#B1B1B1; }
+
+.saasify-compare-note {
+    margin:1rem 0 0;
+    font-size:.79rem;
+    line-height:1.55;
+    color:#585A63;
 }
 .marketing-feature, .marketing-steps > li, .marketing-plan { padding:clamp(1.2rem, 2.4vw, 1.85rem); }
 .saasify-plan,
@@ -2742,6 +2902,35 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .saasify-plan-card--featured .saasify-plan-features { border-top-color:rgba(255, 255, 255, .16); }
 .saasify-plan--featured .saasify-plan-list svg,
 .saasify-plan-card--featured .saasify-plan-features svg { color:#F9B095; flex:none; }
+
+/* Current subscription, in the app */
+.subscription-current {
+    display:grid;
+    grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);
+    gap:clamp(1rem, 2.5vw, 2rem);
+    align-items:center;
+    padding:clamp(1.2rem, 2.6vw, 1.9rem);
+}
+
+.subscription-current h2 { font-size:clamp(1.4rem, 2.6vw, 1.8rem); letter-spacing:-.035em; margin:.55rem 0 .4rem; }
+.subscription-current p { margin:0 0 1rem; color:var(--text-secondary); font-size:.9rem; line-height:1.6; }
+
+.subscription-facts {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));
+    gap:.75rem 1rem;
+    margin:0;
+}
+
+.subscription-facts span { display:block; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-muted); }
+.subscription-facts strong { display:block; margin-top:.15rem; font-size:.92rem; color:var(--text-primary); }
+
+.subscription-current-actions { display:flex; flex-direction:column; gap:.65rem; align-items:flex-start; }
+
+@media (max-width: 767.98px) {
+    .subscription-current { grid-template-columns:1fr; }
+    .subscription-current-actions .btn { width:100%; }
+}
 
 /* Solutions two-column split + chevron cards (IMG_6937 "Powerful Solutions for Growing Teams") */
 .saasify-solutions-head {
@@ -2917,6 +3106,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 991.98px) {
+    /* Pricing: two tiers side by side, the third full width below. */
+    .saasify-pricing-cards { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+    .saasify-plan-card--featured { transform:none; }
+    .saasify-pricing-cards > .saasify-plan-card:last-child { grid-column:1 / -1; }
     .dashboard-columns, .dashboard-columns.report-pair { grid-template-columns:1fr; }
     .public-nav-links { display:none; }
     /* Slim, single-line public header on phones and tablets. */
@@ -2938,6 +3131,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     /* Compact header means sections need less scroll offset to land below it. */
     .marketing-page section[id] { scroll-margin-top:4.5rem; }
     .marketing-offer, .marketing-faq, .marketing-demo-grid, .marketing-pricing, .marketing-benefits { grid-template-columns:1fr; }
+    .saasify-pricing-cards { grid-template-columns:1fr !important; }
+    .saasify-pricing-cards > .saasify-plan-card:last-child { grid-column:auto; }
+    .saasify-billing-toggle { width:100%; justify-content:center; }
+    .saasify-billing-option { flex:1 1 auto; justify-content:center; padding:.5rem .6rem; font-size:.79rem; }
+    .saasify-billing-bonus { display:none; }
+    .saasify-plan-compare { padding:.9rem; border-radius:18px; }
+    .saasify-compare-table { min-width:560px; font-size:.8rem; }
     .marketing-features, .marketing-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .saasify-stat-box--offset, .saasify-stat-card--mid, .saasify-stat-card--bottom { transform:none; }
     .trade-line { grid-template-columns:minmax(0,1fr) auto; }

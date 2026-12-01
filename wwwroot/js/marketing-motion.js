@@ -103,3 +103,29 @@
     initEntrances();
     initReadingProgress();
 })();
+
+// Monthly / yearly billing switch. Both prices are rendered server-side, so this
+// only toggles visibility and works on the landing page and in the app.
+(function () {
+    "use strict";
+    const groups = document.querySelectorAll("[data-billing-option]");
+    if (!groups.length) return;
+    const options = Array.from(groups);
+    const prices = document.querySelectorAll("[data-price-for]");
+
+    function show(period) {
+        options.forEach(function (option) {
+            const active = option.dataset.billingOption === period;
+            option.classList.toggle("is-active", active);
+            option.setAttribute("aria-pressed", String(active));
+        });
+        prices.forEach(function (price) {
+            price.hidden = !price.dataset.priceFor.split(" ").includes(period);
+        });
+    }
+
+    options.forEach(function (option) {
+        option.addEventListener("click", function () { show(option.dataset.billingOption); });
+    });
+    show("monthly");
+})();
