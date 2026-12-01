@@ -10,7 +10,7 @@ namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = "ShopMember")]
 public sealed class OnboardingController(ApplicationDbContext db, UserManager<ApplicationUser> users,
-    IBoutiqueService boutiques, CommerceWriter writer) : Controller
+    IBoutiqueService boutiques, CommerceWriter writer, IAppLocalizer localizer) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Terms()
@@ -28,9 +28,9 @@ public sealed class OnboardingController(ApplicationDbContext db, UserManager<Ap
         var userId = users.GetUserId(User);
         if (shop == null || userId == null) return Forbid();
         if (!string.Equals(version, LegalPublication.TermsVersion, StringComparison.Ordinal))
-            ModelState.AddModelError("", "La version des conditions a changé. Lisez et acceptez la version affichée ci-dessous.");
+            ModelState.AddModelError("", localizer.T("La version des conditions a changé. Lisez et acceptez la version affichée ci-dessous.", "The terms version has changed. Read and accept the version displayed below."));
         else if (!acceptTerms)
-            ModelState.AddModelError("", "Cochez la case pour accepter les conditions d’utilisation et continuer.");
+            ModelState.AddModelError("", localizer.T("Cochez la case pour accepter les conditions d’utilisation et continuer.", "Tick the box to accept the terms of use and continue."));
         if (!ModelState.IsValid) return View();
 
         try

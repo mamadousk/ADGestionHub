@@ -1,11 +1,11 @@
 @model Debt
-@{ ViewData["Title"] = "Créance historique"; }
-<div class="page-heading"><div><p class="section-eyebrow"><a asp-action="Index">Créances et dettes</a></p><h1>Créance historique @("#" + Model.Id)</h1><p>@Model.ClientName · @Model.DateCreated.ToString("dd/MM/yyyy")</p></div></div>
+@{ ViewData["Title"] = L.T("Créance historique", "Legacy receivable"); }
+<div class="page-heading"><div><p class="section-eyebrow"><a asp-action="Index">@L.T("Créances et dettes", "Receivables & debts")</a></p><h1>@L.T("Créance historique", "Legacy receivable") @("#" + Model.Id)</h1><p>@Model.ClientName · @Model.DateCreated.ToString("dd/MM/yyyy")</p></div></div>
 <section class="panel-card p-3 p-md-4 mb-3">
-    <h2 class="h6 mb-2">Montant dû</h2><p class="num">@Money.Display(Model.Amount, Model.CurrencyCode) · Reste : <strong>@Money.Display(Model.Balance, Model.CurrencyCode)</strong></p>
-    @if (Model.DueDate is DateTime due) { <p class="text-slate">Échéance : @due.ToString("dd/MM/yyyy")</p> }
+    <h2 class="h6 mb-2">@L.T("Montant dû", "Amount owed")</h2><p class="num">@Money.Display(Model.Amount, Model.CurrencyCode) · @L.T("Reste :", "Remaining:") <strong>@Money.Display(Model.Balance, Model.CurrencyCode)</strong></p>
+    @if (Model.DueDate is DateTime due) { <p class="text-slate">@L.T("Échéance :", "Due date:") @due.ToString("dd/MM/yyyy")</p> }
     @if (Model.Note != null) { <p class="mb-0">@Model.Note</p> }
-    @if (Model.IsArchived || Model.IsPaid) { <small class="text-slate">État repris de la version précédente.</small> }
+    @if (Model.IsArchived || Model.IsPaid) { <small class="text-slate">@L.T("État repris de la version précédente.", "Status carried over from the previous version.")</small> }
 </section>
 @if (!Model.IsArchived && Model.Balance > 0) { <partial name="_Settle" model="@(new NewPaymentForm("Debt", Model.Id, Model.CurrencyCode, Model.Balance))" /> }
-<section class="panel-card p-3 p-md-4"><h2 class="h6 mb-3">Historique des règlements V1</h2><partial name="_PaymentHistory" model="Model.Payments" /></section>
+<section class="panel-card p-3 p-md-4"><h2 class="h6 mb-3">@L.T("Historique des règlements V1", "V1 payment history")</h2><partial name="_PaymentHistory" model="Model.Payments" /></section>

@@ -1,4 +1,4 @@
 @model ContactInput
-@{ ViewData["Title"] = ViewData["ContactId"] == null ? "Nouveau client" : "Modifier le client"; }
-<div class="page-heading"><div><p class="section-eyebrow"><a asp-action="Index">Clients</a></p><h1>@ViewData["Title"]</h1><p>Associez une fiche client à ses ventes pour retrouver son historique et son solde.</p></div></div>
+@{ ViewData["Title"] = ViewData["ContactId"] == null ? L.T("Nouveau client", "New customer") : L.T("Modifier le client", "Edit customer"); }
+<div class="page-heading"><div><p class="section-eyebrow"><a asp-action="Index">@L["Nav.Clients"]</a></p><h1>@ViewData["Title"]</h1><p>@L.T("Associez une fiche client à ses ventes pour retrouver son historique et son solde.", "Link a customer record to their sales to find their history and balance.")</p></div></div>
 <partial name="_ContactForm" model="Model" />

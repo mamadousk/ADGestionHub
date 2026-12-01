@@ -1,6 +1,6 @@
 @model IReadOnlyList<DocumentBalance>
 @{
-    ViewData["Title"] = "Créances clients";
+    ViewData["Title"] = L.T("Créances clients", "Customer receivables");
     var currentCurrency = Context.Request.Query["currency"].ToString();
 }
 <div class="page-heading"><div><p class="section-eyebrow">@L.T("Trésorerie", "Cash flow")</p><h1>@L.T("Créances clients", "Customer receivables")</h1><p>@L.T("Retrouvez les montants qu’il vous reste à encaisser après les règlements déjà enregistrés.", "See the amounts still to collect after the payments already recorded.")</p></div></div>

@@ -3,7 +3,7 @@
     var count = Math.Max(1, Math.Min(Model.Items.Count, CommerceOperations.MaxLines));
 }
 <div class="pos-fallback">
-    <noscript><p class="form-text">Activez JavaScript pour la caisse rapide. Les montants sont calculés côté serveur dans la devise choisie.</p></noscript>
+    <noscript><p class="form-text">@L.T("Activez JavaScript pour la caisse rapide. Les montants sont calculés côté serveur dans la devise choisie.", "Enable JavaScript for the fast till. Amounts are computed on the server in the chosen currency.")</p></noscript>
     <div class="trade-lines" data-trade-lines>
         @for (var index = 0; index < count; index++)
         {

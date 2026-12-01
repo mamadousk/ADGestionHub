@@ -1,8 +1,8 @@
 @page
 @model ExternalLoginModel
-@{ ViewData["Title"] = "Connexion"; }
+@{ ViewData["Title"] = L["Nav.Login"]; }
 <div class="py-4">
-    <h1>Connexion à AD Gestion Hub</h1>
-    <p>Utilisez l’identifiant et le mot de passe de votre compte.</p>
-    <a asp-page="./Login" class="btn btn-accent">Se connecter</a>
+    <h1>@L.T("Connexion à AD Gestion Hub", "Sign in to AD Gestion Hub")</h1>
+    <p>@L.T("Utilisez l’identifiant et le mot de passe de votre compte.", "Use your account username and password.")</p>
+    <a asp-page="./Login" class="btn btn-accent">@L["Nav.Login"]</a>
 </div>

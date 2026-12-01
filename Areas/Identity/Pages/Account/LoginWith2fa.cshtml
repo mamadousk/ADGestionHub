@@ -1,12 +1,12 @@
 @page
 @model LoginWith2faModel
 @{
-    ViewData["Title"] = "Double authentification";
+    ViewData["Title"] = L.T("Double authentification", "Two-factor authentication");
 }
 
 <h1>@ViewData["Title"]</h1>
 <hr />
-<p>Saisissez le code temporaire affiché par votre application d’authentification.</p>
+<p>@L.T("Saisissez le code temporaire affiché par votre application d’authentification.", "Enter the temporary code shown by your authenticator app.")</p>
 <div class="row">
     <div class="col-md-4">
         <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
@@ -14,24 +14,24 @@
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.TwoFactorCode" class="form-control" autocomplete="off" />
-                <label asp-for="Input.TwoFactorCode" class="form-label">Code temporaire</label>
+                <label asp-for="Input.TwoFactorCode" class="form-label">@L.T("Code temporaire", "Temporary code")</label>
                 <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
             </div>
             <div class="checkbox mb-3">
                 <label asp-for="Input.RememberMachine" class="form-label">
                     <input asp-for="Input.RememberMachine" />
-                    Faire confiance à cet appareil
+                    @L.T("Faire confiance à cet appareil", "Trust this device")
                 </label>
             </div>
             <div>
-                <button type="submit" class="w-100 btn btn-lg btn-primary">Se connecter</button>
+                <button type="submit" class="w-100 btn btn-lg btn-primary">@L["Nav.Login"]</button>
             </div>
         </form>
     </div>
 </div>
 <p>
-    Vous n’avez pas votre appareil ? Vous pouvez
-    <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">vous connecter avec un code de secours</a>.
+    @L.T("Vous n’avez pas votre appareil ? Vous pouvez", "Don’t have your device? You can")
+    <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">@L.T("vous connecter avec un code de secours", "sign in with a recovery code")</a>.
 </p>
 
 @section Scripts {

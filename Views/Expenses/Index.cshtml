@@ -1,6 +1,6 @@
 @model IReadOnlyList<Expense>
 @{
-    ViewData["Title"] = "Dépenses";
+    ViewData["Title"] = L["Nav.Expenses"];
     var authors = ViewData["OperationAuthors"] as IReadOnlyDictionary<string, OperationAuthor>;
 }
 <div class="page-heading"><div><p class="section-eyebrow">@L.T("Trésorerie", "Cash flow")</p><h1>@L.T("Dépenses", "Expenses")</h1><p>@L.T("Retrouvez vos charges courantes par date et par devise.", "Find your running costs by date and currency.")</p></div><a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") @L.T("Nouvelle dépense", "New expense")</a></div>
@@ -14,7 +14,7 @@ else
         @foreach (var expense in Model)
         {
             <tr><td><a class="fw-semibold" asp-action="Details" asp-route-id="@expense.Id">@expense.Description</a><div class="text-slate small">@expense.Date.ToString("dd/MM/yyyy")</div>
-                <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(expense.UserId))" /></td><td>@expense.Category</td><td>@PaymentMeans.Display(expense.PaymentMethod)</td><td class="text-end text-nowrap">@Money.Display(expense.Amount, expense.CurrencyCode)</td></tr>
+                <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(expense.UserId))" /></td><td>@expense.Category</td><td>@PaymentMeans.Display(expense.PaymentMethod, L.IsEnglish)</td><td class="text-end text-nowrap">@Money.Display(expense.Amount, expense.CurrencyCode)</td></tr>
         }
     </tbody></table></div>
 }

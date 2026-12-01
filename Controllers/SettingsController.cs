@@ -10,7 +10,7 @@ namespace AdGestionHub.Controllers;
 
 [Authorize(Roles = "Admin")]
 public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService boutiques, ITenantContextService tenant,
-    CommerceWriter writer) : Controller
+    CommerceWriter writer, IAppLocalizer localizer) : Controller
 {
     [HttpGet]
     public Task<IActionResult> Index() => ShowAsync(false);
@@ -33,7 +33,7 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
                 .ExecuteUpdateAsync(u => u.SetProperty(b => b.SetupPending, false)));
         }
         catch (CommerceNotFoundException) { return NotFound(); }
-        TempData["SuccessMessage"] = "Vous pourrez personnaliser votre boutique à tout moment dans les paramètres.";
+        TempData["SuccessMessage"] = localizer.T("Vous pourrez personnaliser votre boutique à tout moment dans les paramètres.", "You can customise your store at any time in the settings.");
         return RedirectToAction("Index", "Home");
     }
 
@@ -69,7 +69,7 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
         if (boutique == null) return Forbid();
         if (setup && !boutique.SetupPending) return RedirectToAction(nameof(Index));
         if (model.Logo != null && model.RemoveLogo)
-            ModelState.AddModelError(nameof(model.Logo), "Choisissez soit une nouvelle image, soit la suppression du logo actuel.");
+            ModelState.AddModelError(nameof(model.Logo), localizer.T("Choisissez soit une nouvelle image, soit la suppression du logo actuel.", "Choose either a new image or the removal of the current logo."));
 
         byte[]? png = null;
         if (ModelState.IsValid && model.Logo != null)

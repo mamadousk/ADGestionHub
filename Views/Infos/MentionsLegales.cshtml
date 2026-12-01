@@ -1,39 +1,92 @@
 @{
-    ViewData["Title"] = "Mentions légales";
-    ViewData["LegalSummary"] = "Identification de l’éditeur, accès au service et modalités de contact.";
+    ViewData["Title"] = L.T("Mentions légales", "Legal notice");
+    ViewData["LegalSummary"] = L.T(
+        "Identification de l’éditeur, accès au service et modalités de contact.",
+        "Identification of the publisher, access to the service and how to get in touch.");
     ViewData["PublicShell"] = true;
 }
 <article class="legal-shell">
     <partial name="_LegalHeader" />
     <div class="legal-copy panel-card">
         <section>
-            <h2>1. Identification de l’éditeur</h2>
-            <p>Le site et le service AD Gestion Hub sont édités par <strong>@LegalPublication.Publisher</strong>.</p>
+            <h2>@L.T("1. Identification de l’éditeur", "1. Identification of the publisher")</h2>
+            <p>
+                @L.T("Le site et le service AD Gestion Hub sont édités par", "The AD Gestion Hub website and service are published by")
+                <strong>@LegalPublication.Publisher</strong>.
+            </p>
             <address class="mb-3">
-                <strong>Adresse :</strong> @LegalPublication.Address<br />
-                <strong>Courrier électronique :</strong> <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>
+                <strong>@L.T("Adresse :", "Address:")</strong> @(L.IsEnglish ? LegalPublication.AddressEn : LegalPublication.Address)<br />
+                <strong>@L.T("Courrier électronique :", "Email:")</strong> <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>
             </address>
-            <p>Cette adresse de courrier électronique est le point de contact pour les questions relatives au service, à la publication, à l’hébergement de cette instance et aux données personnelles. Les demandes sont traitées selon leur objet ; une demande concernant un espace d’entreprise peut nécessiter la vérification de la qualité du demandeur.</p>
+            <p>
+                @L.T(
+                    "Cette adresse de courrier électronique est le point de contact pour les questions relatives au service, à la publication, à l’hébergement de cette instance et aux données personnelles. Les demandes sont traitées selon leur objet ; une demande concernant un espace d’entreprise peut nécessiter la vérification de la qualité du demandeur.",
+                    "This email address is the contact point for questions about the service, the publication, the hosting of this instance and personal data. Requests are handled according to their subject; a request concerning a business workspace may require verifying who is asking.")
+            </p>
         </section>
         <section>
-            <h2>2. Nature de l’offre et accès au site</h2>
-            <p>AD Gestion Hub est un logiciel en ligne de gestion commerciale destiné notamment aux boutiques, aux commerçants et aux petites entreprises. La présentation publique peut être consultée sans compte. L’espace de gestion est accessible après création d’un compte ou mise à disposition d’un compte par l’entreprise, puis acceptation des <a asp-action="CGU">conditions d’utilisation</a>. L’inscription et l’utilisation du service sont gratuites, sans carte bancaire.</p>
-            <p>Le service nécessite une connexion à Internet et un navigateur compatible. Les captures et montants illustratifs servent à présenter les fonctionnalités ; ils ne décrivent ni des données de clients réels ni des résultats garantis.</p>
+            <h2>@L.T("2. Nature de l’offre et accès au site", "2. Nature of the offer and access to the site")</h2>
+            <p>
+                @L.T(
+                    "AD Gestion Hub est un logiciel en ligne de gestion commerciale destiné notamment aux boutiques, aux commerçants et aux petites entreprises. La présentation publique peut être consultée sans compte. L’espace de gestion est accessible après création d’un compte ou mise à disposition d’un compte par l’entreprise, puis acceptation des",
+                    "AD Gestion Hub is online business-management software intended in particular for shops, retailers and small businesses. The public presentation can be viewed without an account. The management workspace becomes available after creating an account or being given one by the business, and after accepting the")
+                <a asp-action="CGU">@L.T("conditions d’utilisation", "terms of use")</a>.
+                @L.T(
+                    "L’inscription et l’utilisation du service sont gratuites, sans carte bancaire.",
+                    "Registration and use of the service are free, with no bank card.")
+            </p>
+            <p>
+                @L.T(
+                    "Le service nécessite une connexion à Internet et un navigateur compatible. Les captures et montants illustratifs servent à présenter les fonctionnalités ; ils ne décrivent ni des données de clients réels ni des résultats garantis.",
+                    "The service requires an internet connection and a compatible browser. The screenshots and sample amounts illustrate the features; they describe neither real customer data nor guaranteed results.")
+            </p>
         </section>
         <section>
-            <h2>3. Informations, documents et liens</h2>
-            <p>L’éditeur veille à ce que la présentation publique corresponde aux fonctionnalités disponibles. Les explications générales ne constituent pas un conseil juridique, fiscal ou comptable. Les documents générés servent à la gestion commerciale et ne sont pas des factures normalisées DGI. L’entreprise doit vérifier les obligations qui s’appliquent à sa propre activité avant d’utiliser ces documents à l’extérieur du service.</p>
-            <p>Les éventuels liens vers des ressources tierces sont proposés à titre d’information. Après avoir suivi un lien externe, le visiteur doit consulter les règles du site de destination. Cette mention ne retire pas à l’éditeur les obligations qui lui incombent lorsqu’un prestataire intervient pour son compte.</p>
+            <h2>@L.T("3. Informations, documents et liens", "3. Information, documents and links")</h2>
+            <p>
+                @L.T(
+                    "L’éditeur veille à ce que la présentation publique corresponde aux fonctionnalités disponibles. Les explications générales ne constituent pas un conseil juridique, fiscal ou comptable. Les documents générés servent à la gestion commerciale et ne sont pas des factures normalisées DGI. L’entreprise doit vérifier les obligations qui s’appliquent à sa propre activité avant d’utiliser ces documents à l’extérieur du service.",
+                    "The publisher aims to keep the public presentation aligned with the available features. General explanations do not constitute legal, tax or accounting advice. The documents generated support business management and are not DGI-standardised invoices. The business must check the obligations that apply to its own activity before using these documents outside the service.")
+            </p>
+            <p>
+                @L.T(
+                    "Les éventuels liens vers des ressources tierces sont proposés à titre d’information. Après avoir suivi un lien externe, le visiteur doit consulter les règles du site de destination. Cette mention ne retire pas à l’éditeur les obligations qui lui incombent lorsqu’un prestataire intervient pour son compte.",
+                    "Any links to third-party resources are provided for information only. After following an external link, visitors must read the rules of the destination site. This notice does not remove the publisher’s obligations when a provider acts on its behalf.")
+            </p>
         </section>
         <section>
-            <h2>4. Droits sur le contenu du site</h2>
-            <p>Les textes, visuels, signes distinctifs, éléments d’interface et logiciels du site sont protégés au titre des droits qui leur sont applicables. Sauf autorisation, licence ou exception légale, ils ne peuvent être exploités, reproduits ou diffusés comme s’ils étaient ceux d’un tiers. Cela n’empêche pas d’imprimer ou de conserver les informations légales, ni d’utiliser les reçus, rapports et exports de son entreprise conformément aux conditions d’utilisation.</p>
-            <p>Les entreprises utilisatrices conservent leurs droits sur leurs noms, logos et contenus. Les composants distribués par des tiers sont utilisables suivant leurs licences, sans que la présente page ne restreigne ces licences.</p>
+            <h2>@L.T("4. Droits sur le contenu du site", "4. Rights over the site content")</h2>
+            <p>
+                @L.T(
+                    "Les textes, visuels, signes distinctifs, éléments d’interface et logiciels du site sont protégés au titre des droits qui leur sont applicables. Sauf autorisation, licence ou exception légale, ils ne peuvent être exploités, reproduits ou diffusés comme s’ils étaient ceux d’un tiers. Cela n’empêche pas d’imprimer ou de conserver les informations légales, ni d’utiliser les reçus, rapports et exports de son entreprise conformément aux conditions d’utilisation.",
+                    "The site’s texts, visuals, distinctive signs, interface elements and software are protected under the rights applicable to them. Unless authorised, licensed or covered by a legal exception, they may not be used, reproduced or distributed as if they belonged to a third party. This does not prevent printing or keeping the legal information, nor using your business’s receipts, reports and exports in accordance with the terms of use.")
+            </p>
+            <p>
+                @L.T(
+                    "Les entreprises utilisatrices conservent leurs droits sur leurs noms, logos et contenus. Les composants distribués par des tiers sont utilisables suivant leurs licences, sans que la présente page ne restreigne ces licences.",
+                    "Businesses using the service keep their rights over their names, logos and content. Third-party components may be used under their own licences, and this page does not restrict those licences.")
+            </p>
         </section>
         <section>
-            <h2>5. Signalements et documents de référence</h2>
-            <p>Pour signaler un contenu inexact, une atteinte à un droit ou un problème de sécurité, écrivez à <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>. Précisez la page ou la référence concernée, le motif du signalement et un moyen de vous répondre. Ne joignez pas d’identifiants secrets, de fichiers de clients complets ou de données qui ne sont pas nécessaires au traitement de votre demande.</p>
-            <p>Le traitement des données est décrit dans la <a asp-action="Confidentialite">politique de confidentialité</a> ; le rôle des traceurs du navigateur, dans la <a asp-action="Cookies">politique relative aux cookies</a>. Ces informations sont consultables sans accepter les conditions d’utilisation.</p>
+            <h2>@L.T("5. Signalements et documents de référence", "5. Reports and reference documents")</h2>
+            <p>
+                @L.T(
+                    "Pour signaler un contenu inexact, une atteinte à un droit ou un problème de sécurité, écrivez à",
+                    "To report inaccurate content, an infringement of rights or a security issue, write to")
+                <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>.
+                @L.T(
+                    "Précisez la page ou la référence concernée, le motif du signalement et un moyen de vous répondre. Ne joignez pas d’identifiants secrets, de fichiers de clients complets ou de données qui ne sont pas nécessaires au traitement de votre demande.",
+                    "Specify the page or reference concerned, the reason for the report and a way to reply to you. Do not attach secret credentials, complete customer files or data that is not needed to handle your request.")
+            </p>
+            <p>
+                @L.T("Le traitement des données est décrit dans la", "Data processing is described in the")
+                <a asp-action="Confidentialite">@L.T("politique de confidentialité", "privacy policy")</a>
+                @L.T("; le rôle des traceurs du navigateur, dans la", "; the role of browser trackers, in the")
+                <a asp-action="Cookies">@L.T("politique relative aux cookies", "cookie policy")</a>.
+                @L.T(
+                    "Ces informations sont consultables sans accepter les conditions d’utilisation.",
+                    "This information can be viewed without accepting the terms of use.")
+            </p>
         </section>
     </div>
 </article>

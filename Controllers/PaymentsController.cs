@@ -9,7 +9,7 @@ namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = "ShopMember")]
 public sealed class PaymentsController(ApplicationDbContext db, IBoutiqueService boutiques, ITenantContextService tenant,
-    CommerceOperations commerce, OperationJournal journal) : Controller
+    CommerceOperations commerce, OperationJournal journal, IAppLocalizer localizer) : Controller
 {
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Index()
@@ -33,7 +33,7 @@ public sealed class PaymentsController(ApplicationDbContext db, IBoutiqueService
             try
             {
                 await commerce.RecordPaymentAsync(shop, "Receipt", null, model);
-                TempData["SuccessMessage"] = "Encaissement enregistré.";
+                TempData["SuccessMessage"] = localizer.T("Encaissement enregistré.", "Receipt recorded.");
                 return RedirectToAction(nameof(Index));
             }
             catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }
@@ -53,13 +53,13 @@ public sealed class PaymentsController(ApplicationDbContext db, IBoutiqueService
             try
             {
                 await commerce.RecordPaymentAsync(shop, target, id, model);
-                TempData["SuccessMessage"] = "Règlement enregistré. Le solde a été actualisé.";
+                TempData["SuccessMessage"] = localizer.T("Règlement enregistré. Le solde a été actualisé.", "Payment recorded. The balance has been updated.");
             }
             catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         else
-            TempData["ErrorMessage"] = "Vérifiez le montant, la devise et le moyen de paiement.";
+            TempData["ErrorMessage"] = localizer.T("Vérifiez le montant, la devise et le moyen de paiement.", "Check the amount, the currency and the payment method.");
         return RedirectToAction("Details", target == "Sale" ? "Sales" : "Debts", new { id });
     }
 }

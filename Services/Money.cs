@@ -67,12 +67,30 @@ public static class PaymentMeans
         All(settings).FirstOrDefault(x => x.Equals(method?.Trim(), StringComparison.OrdinalIgnoreCase))
         ?? throw new CommerceRuleException("Sélectionnez un moyen de paiement valide.");
 
-    public static string Display(string? method) => method switch
+    public static string Display(string? method) => Display(method, false);
+
+    public static string Display(string? method, bool english)
     {
-        "Cash" => "Espèces",
-        "Bank Transfer" or "Virement Bancaire" => "Virement bancaire",
-        "Card" or "Carte Bancaire" => "Carte bancaire",
-        null or "" => "Non précisé",
-        _ => method
-    };
+        var normalized = method switch
+        {
+            "Cash" => "Espèces",
+            "Bank Transfer" or "Virement Bancaire" => "Virement bancaire",
+            "Card" or "Carte Bancaire" => "Carte bancaire",
+            _ => method
+        };
+        if (!english) return string.IsNullOrEmpty(normalized) ? "Non précisé" : normalized;
+        return normalized switch
+        {
+            "Espèces" => "Cash",
+            "Mobile Money" => "Mobile Money",
+            "M-Pesa" => "M-Pesa",
+            "Airtel Money" => "Airtel Money",
+            "Orange Money" => "Orange Money",
+            "Virement bancaire" => "Bank transfer",
+            "Carte bancaire" => "Bank card",
+            "Autre" => "Other",
+            null or "" => "Not specified",
+            _ => normalized
+        };
+    }
 }

@@ -1,20 +1,20 @@
 ﻿@page
 @model ErrorModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = L.T("Erreur", "Error");
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h1 class="text-danger">@L.T("Erreur.", "Error.")</h1>
+<h2 class="text-danger">@L.T("Une erreur s’est produite lors du traitement de votre requête.", "An error occurred while processing your request.")</h2>
 
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        <strong>@L.T("ID de la requête :", "Request ID:")</strong> <code>@Model.RequestId</code>
     </p>
 }
 
-<h3>Development Mode</h3>
+<h3>@L.T("Mode Développement", "Development mode")</h3>
 <p>
     Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
 </p>

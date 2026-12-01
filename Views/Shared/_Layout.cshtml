@@ -81,7 +81,7 @@
                     <a class="sidebar-brand" asp-area="" asp-controller="Home" asp-action="Index">
                         <partial name="_BrandLogo" model="false" />
                     </a>
-                    <button type="button" class="sidebar-close d-lg-none" data-sidebar-close aria-label="Fermer le menu">
+                    <button type="button" class="sidebar-close d-lg-none" data-sidebar-close aria-label="@L.T("Fermer le menu", "Close menu")">
                         @LucideIcons.Svg("x", 19)
                     </button>
                 </div>
@@ -113,11 +113,11 @@
                         </a>
                         <a class="sidebar-link @(ctrl == "SuperAdmin" && act == "ManageNotifications" ? "active" : "")" asp-area="" asp-controller="SuperAdmin" asp-action="ManageNotifications">
                             @LucideIcons.Svg("bell", 17)
-                            <span>Annonces système</span>
+                            <span>@L.T("Annonces système", "System notices")</span>
                         </a>
                         <a class="sidebar-link @(ctrl == "SuperAdmin" && (act == "ManagePopups" || act == "SavePopup") ? "active" : "")" asp-area="" asp-controller="SuperAdmin" asp-action="ManagePopups">
                             @LucideIcons.Svg("globe", 17)
-                            <span>Pop-ups publics</span>
+                            <span>@L.T("Pop-ups publics", "Public pop-ups")</span>
                         </a>
                         <a class="sidebar-link @(ctrl == "SuperAdmin" && act == "Logs" ? "active" : "")" asp-area="" asp-controller="SuperAdmin" asp-action="Logs">
                             @LucideIcons.Svg("alert-circle", 17)
@@ -201,12 +201,6 @@
                     }
                 </nav>
 
-                <div class="sidebar-footer d-flex justify-content-between align-items-center">
-                    <span class="brand-label"><partial name="_BrandMark" /> AD Gestion Hub</span>
-                    <button type="button" class="btn btn-link p-0 text-decoration-none sidebar-feedback-btn" data-bs-toggle="modal" data-bs-target="#feedbackModal">
-                        @L["Nav.Feedback"]
-                    </button>
-                </div>
             </aside>
 
             <!-- Zone principale -->
@@ -221,7 +215,6 @@
                             <form method="get" asp-area="" asp-controller="Products" asp-action="Index" class="topbar-search d-none d-md-flex" role="search">
                                 @LucideIcons.Svg("search", 16)
                                 <input type="text" name="search" placeholder="@L.T("Rechercher produits, ventes, catalogue...", "Search products, sales...")" aria-label="@L.T("Rechercher", "Search")" />
-                                <kbd class="topbar-search-kbd" aria-hidden="true">⌘ K</kbd>
                             </form>
                         }
                         else
@@ -248,10 +241,6 @@
                             <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="fr" asp-route-returnUrl="@returnPath" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-current="@(lang == "fr" ? "true" : null)" title="Français" hreflang="fr">FR</a>
                             <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="en" asp-route-returnUrl="@returnPath" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-current="@(lang == "en" ? "true" : null)" title="English" hreflang="en">EN</a>
                         </nav>
-
-                        <button type="button" class="topbar-icon-btn d-none d-sm-inline-grid" data-bs-toggle="modal" data-bs-target="#feedbackModal" title="@L["Nav.Feedback"]" aria-label="@L["Nav.Feedback"]">
-                            @LucideIcons.Svg("bell", 17)
-                        </button>
 
                         @{
                             var userName = User.Identity?.Name ?? "User";
@@ -311,8 +300,13 @@
                     @RenderBody()
                 </main>
                 <footer class="app-footer no-print">
-                    <a asp-area="" asp-controller="Infos" asp-action="MentionsLegales">Mentions légales</a>
-                    <a asp-area="" asp-controller="Infos" asp-action="Confidentialite">Confidentialité</a>
+                    <button type="button" class="app-footer-feedback" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                        @LucideIcons.Svg("message-square", 14)
+                        <span>@L["Nav.Feedback"]</span>
+                    </button>
+                    <span class="app-footer-sep" aria-hidden="true">·</span>
+                    <a asp-area="" asp-controller="Infos" asp-action="MentionsLegales">@L.T("Mentions légales", "Legal notice")</a>
+                    <a asp-area="" asp-controller="Infos" asp-action="Confidentialite">@L.T("Confidentialité", "Privacy")</a>
                 </footer>
             </div>
         </div>
@@ -379,20 +373,15 @@
             <div class="container">
                 @if (marketing)
                 {
-                    <div class="saasify-footer-bar mb-4">
+                    <div class="saasify-footer-brandline mb-4">
                         <a class="public-footer-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
                             <partial name="_BrandLogo" model="true" />
                         </a>
-                        <span class="saasify-footer-tab">@L.T("Tableau de bord", "Dashboard")</span>
-                        <div class="saasify-footer-search" aria-hidden="true">
-                            @LucideIcons.Svg("search", 14)
-                            <span>@L.T("Rechercher ventes, stock, clients...", "Search sales, stock, customers...")</span>
-                        </div>
-                        <div class="saasify-footer-icons" aria-hidden="true">
-                            <span>@LucideIcons.Svg("bell", 15)</span>
-                            <span>@LucideIcons.Svg("settings", 15)</span>
-                            <span class="saasify-footer-avatar">AD</span>
-                        </div>
+                        <p class="saasify-footer-tagline mb-0">
+                            @L.T(
+                                "Gestion commerciale, stocks et trésorerie pour les commerçants et PME en RDC.",
+                                "Commercial management, stock and cash flow for businesses in the DRC.")
+                        </p>
                     </div>
                 }
                 <div class="row g-4">
@@ -403,11 +392,14 @@
                                 <partial name="_BrandLogo" model="true" />
                             </a>
                         }
-                        <p class="mb-2">
-                            @L.T(
-                                "Gestion commerciale, stocks et trésorerie pour les commerçants et PME en RDC.",
-                                "Commercial management, stock and cash flow for businesses in the DRC.")
-                        </p>
+                        @if (!marketing)
+                        {
+                            <p class="mb-2">
+                                @L.T(
+                                    "Gestion commerciale, stocks et trésorerie pour les commerçants et PME en RDC.",
+                                    "Commercial management, stock and cash flow for businesses in the DRC.")
+                            </p>
+                        }
                         <span class="status-pill">@LegalPublication.Publisher</span>
                     </div>
                     <div class="col-md-4">
@@ -421,7 +413,7 @@
                     </div>
                     <div class="col-md-3">
                         <div class="fw-semibold text-dark mb-2">@L.T("Contact", "Contact")</div>
-                        <div class="mb-1">@LegalPublication.Address</div>
+                        <div class="mb-1">@(L.IsEnglish ? LegalPublication.AddressEn : LegalPublication.Address)</div>
                         <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a><br />
                         @if (ViewData["AccountFlow"] is not true)
                         {
@@ -451,7 +443,9 @@
                     <h6 class="modal-title fw-semibold mb-0">@L["Nav.Feedback"]</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <form id="globalFeedbackForm" asp-area="" asp-controller="Marketing" asp-action="SubmitFeedback" method="post">
+                <form id="globalFeedbackForm" asp-area="" asp-controller="Marketing" asp-action="SubmitFeedback" method="post"
+                      data-thanks="@L.T("Merci pour votre avis !", "Thank you for your feedback!")"
+                      data-invalid="@L.T("Veuillez saisir un commentaire valide avant d’envoyer.", "Please enter a valid comment before sending.")">
                     <div class="modal-body p-4">
                         <div id="feedbackFormAlert" class="d-none" role="alert"></div>
                         <div class="mb-3">

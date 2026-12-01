@@ -1,6 +1,6 @@
 @model SaleInput
 @{
-    ViewData["Title"] = "Nouvelle vente";
+    ViewData["Title"] = L.T("Nouvelle vente", "New sale");
     var contacts = (IReadOnlyList<ContactPick>)ViewData["TradeContacts"]!;
     var products = (IReadOnlyList<CatalogPick>)ViewData["TradeProducts"]!;
     var settings = (StoreSettings)ViewData["TradeSettings"]!;
@@ -11,36 +11,36 @@
 <div class="pos-page">
     <div class="page-heading pos-heading">
         <div>
-            <p class="section-eyebrow"><span></span>Point de vente</p>
-            <h1>Nouvelle vente</h1>
-            <p>Trouvez vos articles, composez le panier, puis encaissez.</p>
+            <p class="section-eyebrow"><span></span>@L.T("Point de vente", "Point of sale")</p>
+            <h1>@L.T("Nouvelle vente", "New sale")</h1>
+            <p>@L.T("Trouvez vos articles, composez le panier, puis encaissez.", "Find your items, build the basket, then take the payment.")</p>
         </div>
         @if (permissions.Has(StaffPermission.SalesHistory))
         {
-            <a asp-action="Index" class="btn btn-secondary-outline">@LucideIcons.Svg("clock", 17, "me-1") Historique des ventes</a>
+            <a asp-action="Index" class="btn btn-secondary-outline">@LucideIcons.Svg("clock", 17, "me-1") @L.T("Historique des ventes", "Sales history")</a>
         }
     </div>
     <div asp-validation-summary="All" class="validation-banner" role="alert" data-pos-server-errors></div>
     @if (products.Count == 0 && !Model.Items.Any(line => line.ProductId > 0))
     {
         <div class="panel-card empty-panel">
-            <p class="section-eyebrow">Catalogue</p><h2 class="h5">Aucun produit en stock</h2>
-            <p class="text-slate">Ajoutez un produit avec une quantité initiale ou réapprovisionnez votre stock.</p>
-            @if (isAdmin) { <a asp-controller="Products" asp-action="Create" class="btn btn-accent">Ajouter un produit</a> }
-            else if (permissions.Has(StaffPermission.Catalogue)) { <a asp-controller="Products" asp-action="Index" class="btn btn-secondary-outline">Voir le catalogue</a> }
-            else { <p class="small text-slate mb-0">Contactez votre responsable pour réapprovisionner le stock.</p> }
+            <p class="section-eyebrow">@L.T("Catalogue", "Catalogue")</p><h2 class="h5">@L.T("Aucun produit en stock", "No product in stock")</h2>
+            <p class="text-slate">@L.T("Ajoutez un produit avec une quantité initiale ou réapprovisionnez votre stock.", "Add a product with an opening quantity or replenish your stock.")</p>
+            @if (isAdmin) { <a asp-controller="Products" asp-action="Create" class="btn btn-accent">@L.T("Ajouter un produit", "Add a product")</a> }
+            else if (permissions.Has(StaffPermission.Catalogue)) { <a asp-controller="Products" asp-action="Index" class="btn btn-secondary-outline">@L.T("Voir le catalogue", "See the catalogue")</a> }
+            else { <p class="small text-slate mb-0">@L.T("Contactez votre responsable pour réapprovisionner le stock.", "Contact your manager to replenish the stock.")</p> }
         </div>
     }
     else
     {
-        <form asp-action="Create" method="post" class="pos-workspace" data-pos data-maximum="@Money.MaximumText" data-max-lines="@CommerceOperations.MaxLines">
+        <form asp-action="Create" method="post" class="pos-workspace" data-pos data-maximum="@Money.MaximumText" data-max-lines="@CommerceOperations.MaxLines" data-language="@L.CurrentLanguage">
             <partial name="_PosCatalog" />
             <section class="pos-ticket panel-card" id="pos-ticket" aria-labelledby="pos-ticket-title">
                 <header class="pos-ticket-head">
                     <div class="pos-ticket-icon">@LucideIcons.Svg("shopping-bag", 23)</div>
-                    <div><p>Ticket en cours</p><h2 id="pos-ticket-title" tabindex="-1">Panier</h2></div>
+                    <div><p>@L.T("Ticket en cours", "Current ticket")</p><h2 id="pos-ticket-title" tabindex="-1">@L.T("Panier", "Basket")</h2></div>
                     <div class="pos-currency">
-                        <label asp-for="CurrencyCode">Devise</label>
+                        <label asp-for="CurrencyCode">@L.T("Devise", "Currency")</label>
                         <select asp-for="CurrencyCode" class="form-select num" data-trade-currency>
                             @foreach (var code in Money.AvailableCurrencies(settings)) { <option value="@code">@code</option> }
                         </select>
@@ -49,64 +49,64 @@
                 <div class="pos-ticket-body">
                     <div class="pos-basket" data-pos-basket hidden>
                         <div class="pos-basket-head">
-                            <span class="pos-label" data-pos-count>0 article</span>
-                            <button class="btn pos-return" type="button" data-pos-back aria-controls="pos-catalog">@LucideIcons.Svg("arrow-left", 16) Catalogue</button>
+                            <span class="pos-label" data-pos-count>@L.T("0 article", "0 item")</span>
+                            <button class="btn pos-return" type="button" data-pos-back aria-controls="pos-catalog">@LucideIcons.Svg("arrow-left", 16) @L.T("Catalogue", "Catalogue")</button>
                         </div>
                         <div class="pos-basket-empty" data-pos-cart-empty>
                             @LucideIcons.Svg("package", 25)
-                            <strong>Le panier est vide</strong>
-                            <span>Choisissez un produit dans le catalogue.</span>
+                            <strong>@L.T("Le panier est vide", "The basket is empty")</strong>
+                            <span>@L.T("Choisissez un produit dans le catalogue.", "Choose a product from the catalogue.")</span>
                         </div>
                         <div class="pos-cart" data-pos-cart></div>
                         <div data-pos-adjustments hidden>
-                            <div class="pos-subtotal"><span>Sous-total</span><strong class="num" data-pos-subtotal>—</strong></div>
-                            <div class="pos-subtotal"><span>Remise</span><strong class="num" data-pos-discount-value>—</strong></div>
+                            <div class="pos-subtotal"><span>@L.T("Sous-total", "Subtotal")</span><strong class="num" data-pos-subtotal>—</strong></div>
+                            <div class="pos-subtotal"><span>@L.T("Remise", "Discount")</span><strong class="num" data-pos-discount-value>—</strong></div>
                         </div>
                     </div>
                     <div data-pos-fallback><partial name="_TradeLines" model="Model" /></div>
                     <details class="pos-options" data-pos-options open>
-                        <summary><span class="pos-options-icon">@LucideIcons.Svg("users", 17)</span><span data-pos-client-label>Client de passage</span><span class="pos-options-action">@(isAdmin ? "Client / remise" : "Modifier")</span></summary>
+                        <summary><span class="pos-options-icon">@LucideIcons.Svg("users", 17)</span><span data-pos-client-label>@L.T("Client de passage", "Walk-in customer")</span><span class="pos-options-action">@(isAdmin ? L.T("Client / remise", "Customer / discount") : L.T("Modifier", "Change"))</span></summary>
                         <div class="pos-options-body">
                             @if (canUseDirectory)
                             {
                                 <div>
-                                    <label asp-for="ClientId" class="form-label">Client du répertoire</label>
+                                    <label asp-for="ClientId" class="form-label">@L.T("Client du répertoire", "Customer from the directory")</label>
                                     <select asp-for="ClientId" class="form-select">
-                                        <option value="">Client de passage</option>
+                                        <option value="">@L.T("Client de passage", "Walk-in customer")</option>
                                         @foreach (var contact in contacts) { <option value="@contact.Id">@contact.Name</option> }
                                     </select>
-                                    <a asp-controller="Clients" asp-action="Create" target="_blank" rel="noopener" class="form-text">Ajouter un client (nouvel onglet)</a>
+                                    <a asp-controller="Clients" asp-action="Create" target="_blank" rel="noopener" class="form-text">@L.T("Ajouter un client (nouvel onglet)", "Add a customer (new tab)")</a>
                                 </div>
                             }
-                            <div><label asp-for="CustomerName" class="form-label">@(canUseDirectory ? "Ou nom du client" : "Nom du client")</label><input asp-for="CustomerName" class="form-control" maxlength="150" autocomplete="off" placeholder="Nom à inscrire sur le document" /></div>
+                            <div><label asp-for="CustomerName" class="form-label">@(canUseDirectory ? L.T("Ou nom du client", "Or customer name") : L.T("Nom du client", "Customer name"))</label><input asp-for="CustomerName" class="form-control" maxlength="150" autocomplete="off" placeholder="@L.T("Nom à inscrire sur le document", "Name to print on the document")" /></div>
                             @if (isAdmin)
                             {
-                                <div><label asp-for="Discount" class="form-label">Remise sur la vente</label><input asp-for="Discount" class="form-control num" inputmode="decimal" data-trade-discount /></div>
+                                <div><label asp-for="Discount" class="form-label">@L.T("Remise sur la vente", "Discount on the sale")</label><input asp-for="Discount" class="form-control num" inputmode="decimal" data-trade-discount /></div>
                             }
                         </div>
                     </details>
                     <p class="pos-rate" data-pos-rate>
                         @if (settings.CdfPerUsd is decimal rate && rate > 0)
                         {
-                            <span>@Money.RateLabel(rate) · taux de la vente</span>
+                            <span>@Money.RateLabel(rate) · @L.T("taux de la vente", "sale rate")</span>
                         }
                         else
                         {
-                            <span>Une seule devise tant que le taux CDF/USD n’est pas configuré.</span>
-                            @if (isAdmin) { <a asp-controller="Settings" asp-action="Index">Configurer le taux</a> }
+                            <span>@L.T("Une seule devise tant que le taux CDF/USD n’est pas configuré.", "A single currency until the CDF/USD rate is configured.")</span>
+                            @if (isAdmin) { <a asp-controller="Settings" asp-action="Index">@L.T("Configurer le taux", "Set the rate")</a> }
                         }
                     </p>
                     <partial name="_InitialPayment" model="Model" />
                 </div>
                 <div class="pos-ticket-footer">
                     <p class="pos-notice" data-pos-message aria-live="polite" hidden></p>
-                    <div class="pos-balance" data-pos-balance-row hidden><span>Reste à régler</span><strong class="num" data-pos-balance>—</strong></div>
-                    <div class="pos-total"><span>Total de la vente</span><strong class="num" data-trade-total>—</strong></div>
+                    <div class="pos-balance" data-pos-balance-row hidden><span>@L.T("Reste à régler", "Balance due")</span><strong class="num" data-pos-balance>—</strong></div>
+                    <div class="pos-total"><span>@L.T("Total de la vente", "Sale total")</span><strong class="num" data-trade-total>—</strong></div>
                     <input type="hidden" name="ExpectedTotal" data-expected-total />
                     <button type="submit" class="btn btn-accent pos-charge" data-pos-submit>
-                        @LucideIcons.Svg("wallet", 20)<span data-pos-submit-label>Enregistrer la vente</span>@LucideIcons.Svg("arrow-right", 19)
+                        @LucideIcons.Svg("wallet", 20)<span data-pos-submit-label>@L.T("Enregistrer la vente", "Record the sale")</span>@LucideIcons.Svg("arrow-right", 19)
                     </button>
-                    <p class="pos-save-hint">L’application n’effectue aucun débit.</p>
+                    <p class="pos-save-hint">@L.T("L’application n’effectue aucun débit.", "The app does not take any payment.")</p>
                 </div>
             </section>
             <span class="visually-hidden" role="status" data-pos-announcement></span>

@@ -1,44 +1,103 @@
 @{
-    ViewData["Title"] = "Politique relative aux cookies";
-    ViewData["LegalSummary"] = "Une information sur les cookies techniques de connexion et de sécurité utilisés par le service.";
+    ViewData["Title"] = L.T("Politique relative aux cookies", "Cookie policy");
+    ViewData["LegalSummary"] = L.T(
+        "Une information sur les cookies techniques de connexion et de sécurité utilisés par le service.",
+        "Information about the technical sign-in and security cookies used by the service.");
     ViewData["PublicShell"] = true;
 }
 <article class="legal-shell">
     <partial name="_LegalHeader" />
     <div class="legal-copy panel-card">
         <section>
-            <h2>1. À quoi sert un cookie ?</h2>
-            <p>Un cookie est une petite donnée conservée par votre navigateur pour un site et renvoyée avec certaines requêtes. AD Gestion Hub, édité par <strong>@LegalPublication.Publisher</strong>, utilise des cookies pour assurer la continuité d’une session, protéger les formulaires et afficher certaines confirmations. Ils ne servent pas à enregistrer vos ventes dans le navigateur ni à constituer un profil publicitaire.</p>
+            <h2>@L.T("1. À quoi sert un cookie ?", "1. What is a cookie for?")</h2>
+            <p>
+                @L.T(
+                    "Un cookie est une petite donnée conservée par votre navigateur pour un site et renvoyée avec certaines requêtes. AD Gestion Hub, édité par",
+                    "A cookie is a small piece of data kept by your browser for a site and sent back with certain requests. AD Gestion Hub, published by")
+                <strong>@LegalPublication.Publisher</strong>,
+                @L.T(
+                    "utilise des cookies pour assurer la continuité d’une session, protéger les formulaires et afficher certaines confirmations. Ils ne servent pas à enregistrer vos ventes dans le navigateur ni à constituer un profil publicitaire.",
+                    "uses cookies to keep a session going, protect forms and display certain confirmations. They are not used to store your sales in the browser or to build an advertising profile.")
+            </p>
         </section>
         <section>
-            <h2>2. Cookies susceptibles d’être déposés</h2>
-            <div class="table-responsive" role="region" aria-label="Détail des cookies techniques" tabindex="0">
+            <h2>@L.T("2. Cookies susceptibles d’être déposés", "2. Cookies that may be set")</h2>
+            <div class="table-responsive" role="region" aria-label="@L.T("Détail des cookies techniques", "Technical cookie details")" tabindex="0">
                 <table class="table table-bordered align-middle mb-2">
-                    <caption>Cookies de la plateforme selon les fonctions utilisées</caption>
-                    <thead><tr><th scope="col">Cookie ou catégorie</th><th scope="col">Utilité</th><th scope="col">Durée indicative</th></tr></thead>
+                    <caption>@L.T("Cookies de la plateforme selon les fonctions utilisées", "Platform cookies depending on the features used")</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@L.T("Cookie ou catégorie", "Cookie or category")</th>
+                            <th scope="col">@L.T("Utilité", "Purpose")</th>
+                            <th scope="col">@L.T("Durée indicative", "Indicative lifetime")</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><th scope="row">AdGestionHub.Auth</th><td>Maintenir la connexion et appliquer le rôle du compte.</td><td>Cookie de session sauf choix « Se souvenir de moi ». Le ticket a une validité de 12 heures, renouvelable lors d’une utilisation active.</td></tr>
-                        <tr><th scope="row">Protection des formulaires <span class="fw-normal">(préfixe .AspNetCore.Antiforgery.)</span></th><td>Associer le formulaire au navigateur qui l’a ouvert pour éviter des actions initiées à votre insu.</td><td>Cookie de session, utilisé lors des formulaires protégés.</td></tr>
-                        <tr><th scope="row">Messages temporaires <span class="fw-normal">(.AspNetCore.Mvc.CookieTempDataProvider)</span></th><td>Afficher une confirmation ou une erreur après une redirection.</td><td>Temporaire, en principe retiré après lecture du message.</td></tr>
-                        <tr><th scope="row">Cookies liés à la double authentification</th><td>Conserver provisoirement une vérification en cours ou reconnaître un appareil si vous le demandez, lorsque la double authentification est utilisée.</td><td>Temporaire pour la vérification ; persistant si vous choisissez de mémoriser l’appareil, jusqu’à expiration ou suppression.</td></tr>
+                        <tr>
+                            <th scope="row">AdGestionHub.Auth</th>
+                            <td>@L.T("Maintenir la connexion et appliquer le rôle du compte.", "Keep the sign-in active and apply the account role.")</td>
+                            <td>@L.T("Cookie de session sauf choix « Se souvenir de moi ». Le ticket a une validité de 12 heures, renouvelable lors d’une utilisation active.", "Session cookie unless “Remember me” is selected. The ticket is valid for 12 hours and renewed during active use.")</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">@L.T("Protection des formulaires", "Form protection") <span class="fw-normal">(@L.T("préfixe", "prefix") .AspNetCore.Antiforgery.)</span></th>
+                            <td>@L.T("Associer le formulaire au navigateur qui l’a ouvert pour éviter des actions initiées à votre insu.", "Link the form to the browser that opened it to prevent actions started without your knowledge.")</td>
+                            <td>@L.T("Cookie de session, utilisé lors des formulaires protégés.", "Session cookie, used on protected forms.")</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">@L.T("Messages temporaires", "Temporary messages") <span class="fw-normal">(.AspNetCore.Mvc.CookieTempDataProvider)</span></th>
+                            <td>@L.T("Afficher une confirmation ou une erreur après une redirection.", "Display a confirmation or an error after a redirect.")</td>
+                            <td>@L.T("Temporaire, en principe retiré après lecture du message.", "Temporary, as a rule removed once the message has been read.")</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">@L.T("Cookies liés à la double authentification", "Two-factor authentication cookies")</th>
+                            <td>@L.T("Conserver provisoirement une vérification en cours ou reconnaître un appareil si vous le demandez, lorsque la double authentification est utilisée.", "Temporarily hold an ongoing verification or recognise a device if you ask for it, when two-factor authentication is used.")</td>
+                            <td>@L.T("Temporaire pour la vérification ; persistant si vous choisissez de mémoriser l’appareil, jusqu’à expiration ou suppression.", "Temporary for the verification; persistent if you choose to remember the device, until it expires or is deleted.")</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
-            <p>L’utilisation réelle de ces cookies dépend des pages ouvertes et des options de connexion choisies. La fermeture du navigateur et la suppression des cookies de session peuvent varier selon ses réglages, notamment s’il restaure les onglets ou les sessions.</p>
+            <p>
+                @L.T(
+                    "L’utilisation réelle de ces cookies dépend des pages ouvertes et des options de connexion choisies. La fermeture du navigateur et la suppression des cookies de session peuvent varier selon ses réglages, notamment s’il restaure les onglets ou les sessions.",
+                    "Actual use of these cookies depends on the pages opened and the sign-in options chosen. Whether session cookies are cleared when the browser closes may vary with its settings, in particular if it restores tabs or sessions.")
+            </p>
         </section>
         <section>
-            <h2>3. Mémorisation de la fermeture des pop-ups</h2>
-            <p>Quand vous fermez un pop-up public, le navigateur conserve la référence de cette publication pour ne pas vous la réafficher. Cette information est stockée sur cet appareil, dans le navigateur, et n’est pas envoyée au serveur. Elle n’identifie pas de compte et ne sert pas à suivre les visites. Vous pouvez l’effacer en supprimant les données de ce site dans les réglages du navigateur.</p>
+            <h2>@L.T("3. Mémorisation de la fermeture des pop-ups", "3. Remembering closed pop-ups")</h2>
+            <p>
+                @L.T(
+                    "Quand vous fermez un pop-up public, le navigateur conserve la référence de cette publication pour ne pas vous la réafficher. Cette information est stockée sur cet appareil, dans le navigateur, et n’est pas envoyée au serveur. Elle n’identifie pas de compte et ne sert pas à suivre les visites. Vous pouvez l’effacer en supprimant les données de ce site dans les réglages du navigateur.",
+                    "When you close a public pop-up, the browser keeps the reference of that publication so it is not shown to you again. This information is stored on this device, in the browser, and is not sent to the server. It does not identify an account and is not used to track visits. You can clear it by deleting this site’s data in your browser settings.")
+            </p>
         </section>
         <section>
-            <h2>4. Pas de traceur publicitaire ou d’audience</h2>
-            <p>Le service ne dépose pas de cookie publicitaire, de reciblage ou de mesure d’audience. Il ne charge pas de régie publicitaire ni de service tiers de suivi des visites. Les cookies nécessaires aux actions que vous demandez n’appellent pas un choix dans un bandeau publicitaire. L’acceptation des conditions d’utilisation est une démarche distincte et ne constitue pas un accord pour des traceurs facultatifs.</p>
-            <p>Si la plateforme introduit par la suite des traceurs non nécessaires, leur usage sera expliqué avant leur activation. Un choix distinct vous sera proposé lorsque le consentement est requis, avec la possibilité de revenir sur ce choix.</p>
+            <h2>@L.T("4. Pas de traceur publicitaire ou d’audience", "4. No advertising or analytics trackers")</h2>
+            <p>
+                @L.T(
+                    "Le service ne dépose pas de cookie publicitaire, de reciblage ou de mesure d’audience. Il ne charge pas de régie publicitaire ni de service tiers de suivi des visites. Les cookies nécessaires aux actions que vous demandez n’appellent pas un choix dans un bandeau publicitaire. L’acceptation des conditions d’utilisation est une démarche distincte et ne constitue pas un accord pour des traceurs facultatifs.",
+                    "The service sets no advertising, retargeting or audience-measurement cookie. It loads no ad network or third-party visit-tracking service. The cookies needed for the actions you request do not require a choice in an advertising banner. Accepting the terms of use is a separate step and does not amount to consent to optional trackers.")
+            </p>
+            <p>
+                @L.T(
+                    "Si la plateforme introduit par la suite des traceurs non nécessaires, leur usage sera expliqué avant leur activation. Un choix distinct vous sera proposé lorsque le consentement est requis, avec la possibilité de revenir sur ce choix.",
+                    "If the platform later introduces non-essential trackers, their use will be explained before they are activated. A separate choice will be offered where consent is required, with the option to change it later.")
+            </p>
         </section>
         <section>
-            <h2>5. Gérer ces données sur votre appareil</h2>
-            <p>Vous pouvez consulter, bloquer ou supprimer les cookies de ce site depuis les réglages de confidentialité du navigateur. Supprimer le cookie d’authentification met fin à la session sur cet appareil. Bloquer tous les cookies peut empêcher de se connecter ou d’envoyer un formulaire, y compris l’inscription. Sur un appareil partagé, déconnectez-vous et évitez de sélectionner les options de mémorisation.</p>
-            <p>Vous pouvez consulter la <a asp-action="Confidentialite">politique de confidentialité</a> pour les informations enregistrées côté service, ou contacter @LegalPublication.Publisher, @LegalPublication.Address, à <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>.</p>
+            <h2>@L.T("5. Gérer ces données sur votre appareil", "5. Managing this data on your device")</h2>
+            <p>
+                @L.T(
+                    "Vous pouvez consulter, bloquer ou supprimer les cookies de ce site depuis les réglages de confidentialité du navigateur. Supprimer le cookie d’authentification met fin à la session sur cet appareil. Bloquer tous les cookies peut empêcher de se connecter ou d’envoyer un formulaire, y compris l’inscription. Sur un appareil partagé, déconnectez-vous et évitez de sélectionner les options de mémorisation.",
+                    "You can view, block or delete this site’s cookies from your browser’s privacy settings. Deleting the authentication cookie ends the session on this device. Blocking all cookies may prevent you from signing in or submitting a form, including registration. On a shared device, sign out and avoid selecting the remember options.")
+            </p>
+            <p>
+                @L.T("Vous pouvez consulter la", "You can read the")
+                <a asp-action="Confidentialite">@L.T("politique de confidentialité", "privacy policy")</a>
+                @L.T("pour les informations enregistrées côté service, ou contacter", "for the information stored on the service side, or contact")
+                @LegalPublication.Publisher, @(L.IsEnglish ? LegalPublication.AddressEn : LegalPublication.Address),
+                @L.T("à", "at")
+                <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>.
+            </p>
         </section>
     </div>
 </article>

@@ -1,11 +1,11 @@
 @model EditUserViewModel
 @{
-    ViewData["Title"] = "Modifier les accès";
+    ViewData["Title"] = L.T("Modifier les accès", "Edit access");
 }
 <div class="staff-page">
     <div class="page-heading staff-heading">
-        <div><p class="section-eyebrow"><span></span> Équipe et accès</p><h1>Modifier les accès</h1><p>@Model.UserName · Les nouveaux accès s’appliquent à la prochaine requête, sans nouvelle connexion.</p></div>
-        <a asp-action="Index" class="btn btn-secondary-outline">@LucideIcons.Svg("arrow-left", 17, "me-1") Retour à l’équipe</a>
+        <div><p class="section-eyebrow"><span></span> @L.T("Équipe et accès", "Team & access")</p><h1>@L.T("Modifier les accès", "Edit access")</h1><p>@Model.UserName · @L.T("Les nouveaux accès s’appliquent à la prochaine requête, sans nouvelle connexion.", "New access applies to the next request, without signing in again.")</p></div>
+        <a asp-action="Index" class="btn btn-secondary-outline">@LucideIcons.Svg("arrow-left", 17, "me-1") @L.T("Retour à l’équipe", "Back to the team")</a>
     </div>
     <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
         <input type="hidden" asp-for="Id" />
@@ -14,11 +14,11 @@
             <section class="panel-card staff-editor-panel staff-identity" aria-labelledby="staff-account-title">
                 <div class="staff-section-heading">
                     <span class="staff-symbol">@LucideIcons.Svg("user-check", 21)</span>
-                    <div><p class="section-eyebrow">01 · Compte</p><h2 id="staff-account-title">Informations du compte</h2></div>
+                    <div><p class="section-eyebrow">01 · @L.T("Compte", "Account")</p><h2 id="staff-account-title">@L.T("Informations du compte", "Account information")</h2></div>
                 </div>
                 <div class="staff-fields"><partial name="_AccountFields" model="Model" /></div>
                 <details class="staff-password-fields">
-                    <summary>Réinitialiser le mot de passe</summary>
+                    <summary>@L.T("Réinitialiser le mot de passe", "Reset the password")</summary>
                     <div class="staff-fields mt-3">
                         <div><label asp-for="NewPassword" class="form-label"></label><input asp-for="NewPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="NewPassword" class="text-sober-red small"></span></div>
                         <div><label asp-for="ConfirmNewPassword" class="form-label"></label><input asp-for="ConfirmNewPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="ConfirmNewPassword" class="text-sober-red small"></span></div>
@@ -28,8 +28,8 @@
             <partial name="_AccessEditor" model="Model" />
         </div>
         <div class="staff-form-actions">
-            <a asp-action="Index" class="btn btn-secondary-outline">Annuler</a>
-            <button type="submit" class="btn btn-accent">@LucideIcons.Svg("check", 17, "me-1") Enregistrer les accès</button>
+            <a asp-action="Index" class="btn btn-secondary-outline">@L["Action.Cancel"]</a>
+            <button type="submit" class="btn btn-accent">@LucideIcons.Svg("check", 17, "me-1") @L.T("Enregistrer les accès", "Save access")</button>
         </div>
     </form>
 </div>

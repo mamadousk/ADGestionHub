@@ -11,7 +11,7 @@ namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = StaffAccessRules.Expenses)]
 public sealed class ExpensesController(ApplicationDbContext db, IBoutiqueService boutiques, ITenantContextService tenant,
-    CommerceWriter writer, OperationJournal journal) : Controller
+    CommerceWriter writer, OperationJournal journal, IAppLocalizer localizer) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -69,7 +69,7 @@ public sealed class ExpensesController(ApplicationDbContext db, IBoutiqueService
                 db.Expenses.Remove(expense);
                 return true;
             });
-            TempData["SuccessMessage"] = "Dépense supprimée. La correction a été journalisée.";
+            TempData["SuccessMessage"] = localizer.T("Dépense supprimée. La correction a été journalisée.", "Expense deleted. The correction has been journaled.");
             return RedirectToAction(nameof(Index));
         }
         catch (CommerceNotFoundException) { return NotFound(); }
@@ -122,7 +122,7 @@ public sealed class ExpensesController(ApplicationDbContext db, IBoutiqueService
                         id.HasValue ? null : OperationSubject.Expense, id.HasValue ? null : row.Id);
                     return row;
                 });
-                TempData["SuccessMessage"] = "Dépense enregistrée.";
+                TempData["SuccessMessage"] = localizer.T("Dépense enregistrée.", "Expense saved.");
                 return RedirectToAction(nameof(Details), new { id = expense.Id });
             }
             catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }

@@ -14,14 +14,16 @@ public sealed class PdfReportService : IPdfReportService
     private const string Muted = "#475569";
     private static readonly CultureInfo French = CultureInfo.GetCultureInfo("fr-FR");
 
-    public byte[] SalePdf(Sale sale, StoreSettings settings, byte[]? logo = null) => Commercial(settings, logo,
-        sale.DocumentType == "Invoice" ? "Facture commerciale" : "Reçu commercial", sale.Number, sale.SaleDate,
-        sale.CustomerName ?? "Client de passage", sale.CurrencyCode, sale.IsCancelled ? "ANNULÉE" : sale.PaymentStatus,
+    public byte[] SalePdf(Sale sale, StoreSettings settings, byte[]? logo = null, bool english = false) => Commercial(settings, logo, english,
+        sale.DocumentType == "Invoice" ? T(english, "Facture commerciale", "Commercial invoice") : T(english, "Reçu commercial", "Commercial receipt"), sale.Number, sale.SaleDate,
+        sale.CustomerName ?? T(english, "Client de passage", "Walk-in customer"), sale.CurrencyCode, sale.IsCancelled ? T(english, "ANNULÉE", "CANCELLED") : sale.PaymentStatus,
         sale.Items.Select(i => (i.ProductName, i.Quantity, i.UnitPrice, i.EffectiveLineTotal)), sale.EffectiveSubtotalNet,
         sale.Discount, sale.TaxAmount, sale.FinalPrice, sale.IsCancelled ? null : sale.Paid, sale.IsCancelled ? null : sale.Balance,
         HistoricalRate(sale.CdfPerUsd, sale.SecondaryCurrencyCode, sale.ExchangeRateToSecondary, sale.CurrencyCode), sale.CancellationReason);
 
-    public byte[] ReportPdf(BusinessReport report) => Document.Create(container =>
+    public byte[] ReportPdf(BusinessReport report) => ReportPdf(report, false);
+
+    public byte[] ReportPdf(BusinessReport report, bool english) => Document.Create(container =>
     {
         container.Page(page =>
         {
@@ -31,7 +33,7 @@ public sealed class PdfReportService : IPdfReportService
             page.Header().PaddingBottom(14).Column(title =>
             {
                 title.Item().Text(report.Settings.StoreName).Bold().FontSize(14);
-                title.Item().Text($"Rapport d'activité | {report.Currency} | {report.Period.Start:dd/MM/yyyy} – {report.Period.End:dd/MM/yyyy}").FontColor(Muted);
+                title.Item().Text($"{T(english, "Rapport d'activité", "Activity report")} | {report.Currency} | {report.Period.Start:dd/MM/yyyy} – {report.Period.End:dd/MM/yyyy}").FontColor(Muted);
             });
             page.Content().Table(table =>
             {
@@ -44,9 +46,9 @@ public sealed class PdfReportService : IPdfReportService
                 });
                 table.Header(h =>
                 {
-                    foreach (var heading in ReportExport.Columns) h.Cell().Element(HeaderCell).Text(heading).SemiBold();
+                    foreach (var heading in ReportExport.ColumnsFor(english)) h.Cell().Element(HeaderCell).Text(heading).SemiBold();
                 });
-                foreach (var row in ReportExport.Rows(report))
+                foreach (var row in ReportExport.Rows(report, english))
                     foreach (var entry in row)
                         table.Cell().Element(BodyCell).Text(entry switch
                         {
@@ -59,7 +61,9 @@ public sealed class PdfReportService : IPdfReportService
         });
     }).GeneratePdf();
 
-    private static byte[] Commercial(StoreSettings settings, byte[]? logo, string title, string reference, DateTime date, string customer,
+    private static string T(bool english, string fr, string en) => english ? en : fr;
+
+    private static byte[] Commercial(StoreSettings settings, byte[]? logo, bool english, string title, string reference, DateTime date, string customer,
         string currency, string status, IEnumerable<(string Name, int Quantity, decimal Price, decimal Total)> lines, decimal subtotal,
         decimal discount, decimal tax, decimal total, decimal? paid, decimal? balance, string? exchange, string? notes) => Document.Create(container =>
     {
@@ -81,7 +85,7 @@ public sealed class PdfReportService : IPdfReportService
                 content.Item().Text(title).FontSize(24).Bold();
                 content.Item().Text($"{reference} · {date:dd/MM/yyyy} · {currency}").FontColor(Muted);
                 content.Item().PaddingTop(3).Text(status).SemiBold().FontColor(Accent);
-                content.Item().PaddingTop(12).Text($"Client : {customer}");
+                content.Item().PaddingTop(12).Text($"{T(english, "Client", "Customer")} : {customer}");
                 content.Item().PaddingVertical(12).Table(table =>
                 {
                     table.ColumnsDefinition(c =>
@@ -90,10 +94,10 @@ public sealed class PdfReportService : IPdfReportService
                     });
                     table.Header(h =>
                     {
-                        h.Cell().Element(HeaderCell).Text("Produit").SemiBold();
-                        h.Cell().Element(HeaderCell).AlignRight().Text("Qté").SemiBold();
-                        h.Cell().Element(HeaderCell).AlignRight().Text("Prix unitaire").SemiBold();
-                        h.Cell().Element(HeaderCell).AlignRight().Text("Total").SemiBold();
+                        h.Cell().Element(HeaderCell).Text(T(english, "Produit", "Product")).SemiBold();
+                        h.Cell().Element(HeaderCell).AlignRight().Text(T(english, "Qté", "Qty")).SemiBold();
+                        h.Cell().Element(HeaderCell).AlignRight().Text(T(english, "Prix unitaire", "Unit price")).SemiBold();
+                        h.Cell().Element(HeaderCell).AlignRight().Text(T(english, "Total", "Total")).SemiBold();
                     });
                     foreach (var line in lines)
                     {
@@ -105,19 +109,19 @@ public sealed class PdfReportService : IPdfReportService
                 });
                 content.Item().AlignRight().Column(totals =>
                 {
-                    if (discount != 0 || tax != 0) totals.Item().AlignRight().Text($"Sous-total : {Money.Display(subtotal, currency)}");
-                    if (discount != 0) totals.Item().AlignRight().Text($"Remise : {Money.Display(discount, currency)}");
-                    if (tax != 0) totals.Item().AlignRight().Text($"Taxe historique : {Money.Display(tax, currency)}");
-                    totals.Item().AlignRight().Text($"Total : {Money.Display(total, currency)}").Bold().FontSize(14);
-                    if (paid.HasValue) totals.Item().AlignRight().Text($"Réglé : {Money.Display(paid.Value, currency)}");
-                    if (balance.HasValue) totals.Item().AlignRight().Text($"Reste à régler : {Money.Display(balance.Value, currency)}").SemiBold();
-                    if (exchange != null) totals.Item().AlignRight().Text($"Taux enregistré : {exchange}").FontColor(Muted);
+                    if (discount != 0 || tax != 0) totals.Item().AlignRight().Text($"{T(english, "Sous-total", "Subtotal")} : {Money.Display(subtotal, currency)}");
+                    if (discount != 0) totals.Item().AlignRight().Text($"{T(english, "Remise", "Discount")} : {Money.Display(discount, currency)}");
+                    if (tax != 0) totals.Item().AlignRight().Text($"{T(english, "Taxe historique", "Historical tax")} : {Money.Display(tax, currency)}");
+                    totals.Item().AlignRight().Text($"{T(english, "Total", "Total")} : {Money.Display(total, currency)}").Bold().FontSize(14);
+                    if (paid.HasValue) totals.Item().AlignRight().Text($"{T(english, "Réglé", "Paid")} : {Money.Display(paid.Value, currency)}");
+                    if (balance.HasValue) totals.Item().AlignRight().Text($"{T(english, "Reste à régler", "Balance due")} : {Money.Display(balance.Value, currency)}").SemiBold();
+                    if (exchange != null) totals.Item().AlignRight().Text($"{T(english, "Taux enregistré", "Recorded rate")} : {exchange}").FontColor(Muted);
                 });
                 if (!string.IsNullOrWhiteSpace(notes)) content.Item().PaddingTop(10).Text(notes);
                 if (!string.IsNullOrWhiteSpace(settings.FooterMessage)) content.Item().PaddingTop(10).Text(settings.FooterMessage).FontColor(Muted);
-                content.Item().PaddingTop(15).Text("Document commercial ordinaire — non normalisé DGI.").FontSize(9).SemiBold().FontColor(Muted);
+                content.Item().PaddingTop(15).Text(T(english, "Document commercial ordinaire — non normalisé DGI.", "Ordinary commercial document — not DGI-standardised.")).FontSize(9).SemiBold().FontColor(Muted);
             });
-            Footer(page, "Généré par AdGestionHub");
+            Footer(page, T(english, "Généré par AdGestionHub", "Generated by AdGestionHub"));
         });
     }).GeneratePdf();
 

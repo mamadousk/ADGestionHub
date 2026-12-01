@@ -6,21 +6,22 @@
     var settings = (StoreSettings)ViewData["TradeSettings"]!;
     var prefix = $"Items[{Model.Index}]";
     var htmlId = $"line-{Model.Index}";
+    var stockLabel = L.T("stock :", "stock:");
 }
 <div class="trade-line pos-fallback-line" data-trade-line>
     <div class="trade-item">
-        <label class="form-label" for="@($"{htmlId}-product")">Produit</label>
+        <label class="form-label" for="@($"{htmlId}-product")">@L.T("Produit", "Product")</label>
         <select id="@($"{htmlId}-product")" name="@($"{prefix}.ProductId")" class="form-select" data-role="product" required>
-            <option value="">Sélectionner un produit</option>
+            <option value="">@L.T("Sélectionner un produit", "Select a product")</option>
             @if (Model.Line.ProductId > 0 && !products.Any(p => p.Id == Model.Line.ProductId))
             {
-                <option value="@Model.Line.ProductId" selected>Produit indisponible</option>
+                <option value="@Model.Line.ProductId" selected>@L.T("Produit indisponible", "Product unavailable")</option>
             }
             @foreach (var product in choices)
             {
                 var label = product.Prices.TryGetValue(settings.PrimaryCurrencyCode, out var price)
-                    ? $"{product.Name} · {Money.Display(price, settings.PrimaryCurrencyCode)} · stock : {product.Stock}"
-                    : $"{product.Name} · stock : {product.Stock}";
+                    ? $"{product.Name} · {Money.Display(price, settings.PrimaryCurrencyCode)} · {stockLabel} {product.Stock}"
+                    : $"{product.Name} · {stockLabel} {product.Stock}";
                 <option value="@product.Id" selected="@(product.Id == Model.Line.ProductId)"
                         data-name="@product.Name" data-sku="@product.Sku" data-category="@product.Category"
                         data-stock="@product.Stock" data-low="@product.StockAlertThreshold"
@@ -30,7 +31,7 @@
         </select>
     </div>
     <div>
-        <label class="form-label" for="@($"{htmlId}-quantity")">Quantité</label>
+        <label class="form-label" for="@($"{htmlId}-quantity")">@L.T("Quantité", "Quantity")</label>
         <input id="@($"{htmlId}-quantity")" name="@($"{prefix}.Quantity")" class="form-control num" type="number" inputmode="numeric" min="1" max="100000" value="@Model.Line.Quantity" data-role="quantity" required />
     </div>
 </div>

@@ -26,25 +26,36 @@
         return results.length === 1 ? results[0] : null;
     }
 
-    function paymentPreview(total, mode, deposit, tendered) {
+    const frMessages = {
+        partial: 'Indiquez un acompte supérieur à zéro et inférieur au total.',
+        mode: 'Choisissez le type de règlement.',
+        tenderedFormat: 'Vérifiez la somme remise (deux décimales au maximum).',
+        tenderedShort: 'La somme remise ne couvre pas le total.'
+    };
+    const enMessages = {
+        partial: 'Enter a deposit greater than zero and less than the total.',
+        mode: 'Choose how the sale will be settled.',
+        tenderedFormat: 'Check the amount received (two decimals at most).',
+        tenderedShort: 'The amount received does not cover the total.'
+    };
+
+    function paymentPreview(total, mode, deposit, tendered, messages = frMessages) {
         if (mode === 'Unpaid') return { balance: total, change: null, error: null };
         if (mode === 'Partial') {
             const amount = cents(deposit);
             return amount != null && amount > 0n && amount < total
                 ? { balance: total - amount, change: null, error: null }
-                : { balance: null, change: null, error: 'Indiquez un acompte supérieur à zéro et inférieur au total.' };
+                : { balance: null, change: null, error: messages.partial };
         }
-        if (mode !== 'Full') return { balance: null, change: null, error: 'Choisissez le type de règlement.' };
+        if (mode !== 'Full') return { balance: null, change: null, error: messages.mode };
         if (!tendered?.trim()) return { balance: 0n, change: null, error: null };
         const received = cents(tendered);
         return received != null && received >= total
             ? { balance: 0n, change: received - total, error: null }
-            : { balance: 0n, change: null, error: received == null
-                ? 'Vérifiez la somme remise (deux décimales au maximum).'
-                : 'La somme remise ne couvre pas le total.' };
+            : { balance: 0n, change: null, error: received == null ? messages.tenderedFormat : messages.tenderedShort };
     }
 
-    const trade = { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview };
+    const trade = { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview, messages: frMessages, enMessages };
     if (typeof module !== 'undefined' && module.exports) module.exports = trade;
     if (typeof window !== 'undefined') window.AdghTrade = trade;
 })();

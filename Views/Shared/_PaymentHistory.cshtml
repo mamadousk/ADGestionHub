@@ -4,17 +4,17 @@
 }
 @if (!Model.Any())
 {
-    <p class="text-slate mb-0">Aucun règlement enregistré.</p>
+    <p class="text-slate mb-0">@L.T("Aucun règlement enregistré.", "No payment recorded.")</p>
 }
 else
 {
     <div class="table-responsive"><table class="table table-ledger">
-        <thead><tr><th scope="col">Date</th><th scope="col">Moyen</th><th scope="col" class="text-end">Montant réglé</th><th scope="col" class="text-end">Imputé au document</th></tr></thead>
+        <thead><tr><th scope="col">@L.T("Date", "Date")</th><th scope="col">@L.T("Moyen", "Method")</th><th scope="col" class="text-end">@L.T("Montant réglé", "Amount paid")</th><th scope="col" class="text-end">@L.T("Imputé au document", "Applied to document")</th></tr></thead>
         <tbody>
         @foreach (var payment in Model.OrderByDescending(p => p.RecordedAt))
         {
             <tr><td class="text-nowrap">@payment.RecordedAt.ToString("dd/MM/yyyy HH:mm")</td>
-                <td>@PaymentMeans.Display(payment.Method)
+                <td>@PaymentMeans.Display(payment.Method, L.IsEnglish)
                     @if (payment.CdfPerUsd is decimal rate) { <div class="text-slate small">@Money.RateLabel(rate)</div> }
                     @if (payment.Description != null) { <div class="text-slate small">@payment.Description</div> }
                     <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(payment.CreatedByUserId ?? string.Empty))" />

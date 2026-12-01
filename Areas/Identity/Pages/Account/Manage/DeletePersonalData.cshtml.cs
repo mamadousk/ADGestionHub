@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using AdGestionHub.Models;
+using AdGestionHub.Services;
 
 namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
 {
@@ -14,15 +15,18 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ILogger<DeletePersonalDataModel> _logger;
+        private readonly IAppLocalizer _localizer;
 
         public DeletePersonalDataModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            ILogger<DeletePersonalDataModel> logger)
+            ILogger<DeletePersonalDataModel> logger,
+            IAppLocalizer localizer)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _logger = logger;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -50,7 +54,7 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
 
             if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
             {
-                TempData["ErrorMessage"] = "Contactez le support pour fermer un compte administrateur et organiser la conservation des données de votre entreprise.";
+                TempData["ErrorMessage"] = _localizer.T("Contactez le support pour fermer un compte administrateur et organiser la conservation des données de votre entreprise.", "Contact support to close an administrator account and arrange the retention of your business data.");
                 return RedirectToPage("./PersonalData");
             }
             RequirePassword = await _userManager.HasPasswordAsync(user);
@@ -67,7 +71,7 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
 
             if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
             {
-                TempData["ErrorMessage"] = "Contactez le support pour fermer un compte administrateur et organiser la conservation des données de votre entreprise.";
+                TempData["ErrorMessage"] = _localizer.T("Contactez le support pour fermer un compte administrateur et organiser la conservation des données de votre entreprise.", "Contact support to close an administrator account and arrange the retention of your business data.");
                 return RedirectToPage("./PersonalData");
             }
             RequirePassword = await _userManager.HasPasswordAsync(user);

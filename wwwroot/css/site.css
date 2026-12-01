@@ -313,22 +313,8 @@ input[type="number"],
     color: #F87941;
 }
 
-.sidebar-footer {
-    padding: 0.7rem 0.95rem;
-    border-top: 1px solid #E6E4E6;
-    font-size: 0.74rem;
-    color: #767882;
-    position: relative;
-    z-index: 1;
-}
-
-.sidebar-footer .sidebar-feedback-btn {
-    color: #585A63 !important;
-    font-size: 0.74rem;
-    font-weight: 600;
-}
-
-.sidebar-footer .sidebar-feedback-btn:hover { color: #2F3035 !important; text-decoration: underline !important; }
+/* Le pied de la barre latérale accueille l'avis : dans le flux, jamais épinglé. */
+.sidebar-nav { padding-bottom: 1rem; }
 
 .app-main-wrap {
     flex: 1;
@@ -396,6 +382,22 @@ input[type="number"],
 
 .app-footer a:hover { color: var(--text-primary); }
 
+.app-footer-feedback {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.app-footer-feedback:hover { color: var(--text-primary); text-decoration: underline; }
+
+.app-footer-sep { color: #C9C7CB; }
+
 @keyframes fadeUp {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
@@ -433,20 +435,6 @@ input[type="number"],
 }
 
 .topbar-search input::placeholder { color: #8A8C95; }
-
-.topbar-search-kbd {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.12rem 0.42rem;
-    border-radius: 6px;
-    background: #FFFFFF;
-    border: 1px solid #E6E4E6;
-    color: #585A63;
-    font-size: 0.68rem;
-    font-weight: 700;
-    font-family: inherit;
-    white-space: nowrap;
-}
 
 .topbar-icon-btn {
     width: 36px;
@@ -568,58 +556,25 @@ input[type="number"],
 
 .public-footer .border-top { border-color: rgba(255, 255, 255, 0.12) !important; }
 
-.saasify-footer-bar {
+.saasify-footer-brandline {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem 1.15rem;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    gap: 0.65rem 1.5rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.saasify-footer-bar .brand-logo {
+.saasify-footer-brandline .brand-logo {
     width: 10.2rem;
 }
 
-.saasify-footer-tab {
-    color: #FFFFFF;
-    font-weight: 650;
-    font-size: 0.83rem;
-}
-
-.saasify-footer-search {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.38rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    color: rgba(255, 255, 255, 0.56);
-    font-size: 0.77rem;
-    min-width: min(100%, 240px);
-}
-
-.saasify-footer-icons {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: rgba(255, 255, 255, 0.76);
-}
-
-.saasify-footer-avatar {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: #F87941;
-    color: #18191D;
-    font-size: 0.7rem;
-    font-weight: 800;
+.saasify-footer-tagline {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.78rem;
+    max-width: 30rem;
 }
 
 /* Hero marketing */
@@ -672,6 +627,85 @@ input[type="number"],
 /* Cartes d'authentification */
 .auth-shell {
     position: relative;
+}
+
+/* Écrans de connexion / inscription : carte centrée, message d'accueil lisible */
+.auth-shell--centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 12rem);
+    padding: 1.5rem 0;
+}
+
+.auth-shell--centered .auth-card {
+    width: min(100%, 29rem);
+}
+
+.auth-welcome {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color, #E6E4E6);
+}
+
+.auth-welcome-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #F6F5F7;
+    border: 1px solid #E6E4E6;
+    color: #2F3035;
+    margin-bottom: 0.9rem;
+}
+
+.auth-welcome-brand {
+    margin: 0 0 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8A8C95;
+}
+
+.auth-welcome-title {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.4rem, 1.4vw + 1rem, 1.75rem);
+    line-height: 1.2;
+    color: #18191D;
+}
+
+.auth-welcome-copy {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #585A63;
+}
+
+.auth-card-foot {
+    margin: 1.35rem 0 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border-color, #E6E4E6);
+    text-align: center;
+    font-size: 0.82rem;
+    color: #585A63;
+}
+
+.auth-card-foot a {
+    color: var(--accent-text, #C2410C);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 0.3rem;
+}
+
+.auth-card-foot a:hover { text-decoration: underline; }
+
+.auth-card-foot--plain {
+    margin-top: 0.6rem;
+    padding-top: 0;
+    border-top: 0;
 }
 
 .auth-card {
@@ -868,17 +902,18 @@ nav.lang-switcher > a {
 
 .btn:active { transform: scale(0.99); }
 
+/* Action principale : charbon plein, texte blanc (le persimmon reste un accent). */
 .btn-accent,
 .btn-primary,
 .btn-primary-gradient,
 .btn-orange,
 .btn-orange-gradient {
-    background-color: #F87941 !important;
-    background-image: linear-gradient(180deg, #F87941 0%, #F87941 100%) !important;
-    border: 1px solid #EA6B34 !important;
-    color: #18191D !important;
+    background-color: #2F3035 !important;
+    background-image: linear-gradient(180deg, #2F3035 0%, #2F3035 100%) !important;
+    border: 1px solid #2F3035 !important;
+    color: #FFFFFF !important;
     border-radius: 10px !important;
-    box-shadow: var(--shadow-accent) !important;
+    box-shadow: 0 1px 2px rgba(24, 25, 29, 0.10) !important;
 }
 
 .btn-accent:hover,
@@ -886,12 +921,36 @@ nav.lang-switcher > a {
 .btn-primary-gradient:hover,
 .btn-orange:hover,
 .btn-orange-gradient:hover {
-    background-color: #E96B33 !important;
-    background-image: linear-gradient(180deg, #E96B33 0%, #E96B33 100%) !important;
-    border-color: #D85E28 !important;
-    color: #18191D !important;
-    box-shadow: 0 5px 14px rgba(248, 121, 65, 0.28) !important;
+    background-color: #18191D !important;
+    background-image: linear-gradient(180deg, #18191D 0%, #18191D 100%) !important;
+    border-color: #18191D !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(24, 25, 29, 0.18) !important;
 }
+
+.btn-accent:disabled,
+.btn-primary:disabled,
+.btn-accent.disabled,
+.btn-primary.disabled {
+    background-color: #B1B1B1 !important;
+    background-image: linear-gradient(180deg, #B1B1B1 0%, #B1B1B1 100%) !important;
+    border-color: #B1B1B1 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Sur les surfaces sombres, l'action principale repasse en persimmon lisible. */
+.saasify-plan-card--featured .btn-accent,
+.marketing-dark .btn-accent,
+.public-footer .btn-accent,
+.bg-dark .btn-accent {
+    background-color: #F87941 !important;
+    background-image: linear-gradient(180deg, #F87941 0%, #F87941 100%) !important;
+    border-color: #F87941 !important;
+    color: #18191D !important;
+}
+
+.saasify-plan-card--featured .btn-accent:hover { background-color: #F9B095 !important; background-image: linear-gradient(180deg, #F9B095 0%, #F9B095 100%) !important; border-color: #F9B095 !important; }
 
 a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 2px solid #9E3E14 !important;
@@ -904,20 +963,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .btn-login-pill {
-    background-color: #F87941 !important;
-    background-image: linear-gradient(180deg, #F87941 0%, #F87941 100%) !important;
-    border: 1px solid #EA6B34 !important;
-    color: #18191D !important;
+    background-color: #FFFFFF !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
+    border: 1px solid #E6E4E6 !important;
+    color: #2F3035 !important;
     border-radius: 999px !important;
     padding: 0.42rem 1.05rem !important;
     font-weight: 700;
-    box-shadow: var(--shadow-accent) !important;
+    box-shadow: var(--shadow-xs) !important;
 }
 
 .btn-login-pill:hover {
-    background-color: #E96B33 !important;
-    background-image: linear-gradient(180deg, #E96B33 0%, #E96B33 100%) !important;
-    color: #18191D !important;
+    background-color: #F6F5F7 !important;
+    background-image: linear-gradient(180deg, #F6F5F7 0%, #F6F5F7 100%) !important;
+    border-color: #CECBCE !important;
+    color: #2F3035 !important;
 }
 
 .btn-hero-ghost {
@@ -1502,10 +1562,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .hero-shell::before {
         display: none !important;
     }
+}
 
+@media print {
     .btn-accent,
     .btn-primary {
         background: #FFFFFF !important;
+        background-image: none !important;
         color: #2F3035 !important;
         border: 1px solid #2F3035 !important;
         box-shadow: none !important;

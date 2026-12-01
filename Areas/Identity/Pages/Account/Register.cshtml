@@ -1,48 +1,59 @@
 @page
 @model RegisterModel
 @{
-    ViewData["Title"] = "Créer mon entreprise";
+    ViewData["Title"] = L.T("Créer mon entreprise", "Create my business");
 }
-<div class="auth-surface mx-auto py-3">
-    <div class="panel-card auth-card p-4 p-md-5">
-        <p class="section-eyebrow">@L.T("Inscription gratuite · Première étape", "Free registration · Step 1")</p>
-        <h1 class="h3 mb-2">Créer mon entreprise</h1>
-        <p class="text-slate mb-4">Créez votre compte administrateur sans carte bancaire. Vous pourrez ensuite lire et accepter les conditions d’utilisation, puis configurer votre boutique maintenant ou plus tard.</p>
-        <p class="small mb-4"><a asp-area="" asp-controller="Infos" asp-action="CGU">Conditions d’utilisation</a> · <a asp-area="" asp-controller="Infos" asp-action="Confidentialite">Confidentialité</a></p>
+<div class="auth-shell auth-shell--centered">
+    <div class="auth-card panel-card p-4 p-md-5 mx-auto">
+        <div class="auth-welcome">
+            <span class="auth-welcome-mark" aria-hidden="true">@LucideIcons.Svg("building-2", 20)</span>
+            <p class="auth-welcome-brand">AD Gestion Hub</p>
+            <h1 class="auth-welcome-title">@L.T("Créer mon entreprise", "Create my business")</h1>
+            <p class="auth-welcome-copy">
+                @L.T("Ouvrez votre espace de gestion : catalogue, ventes, clients et trésorerie au même endroit.",
+                     "Open your management workspace: catalog, sales, customers and cash flow in one place.")
+            </p>
+        </div>
+
         <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
             <div asp-validation-summary="All" class="validation-banner" role="alert"></div>
             <div class="row g-3">
                 <div class="col-12">
-                    <label asp-for="Input.StoreName" class="form-label">Nom de l’entreprise</label>
+                    <label asp-for="Input.StoreName" class="form-label">@L.T("Nom de l’entreprise", "Business name")</label>
                     <input asp-for="Input.StoreName" class="form-control" autocomplete="organization" required />
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="Input.PrimaryCurrencyCode" class="form-label">Devise du catalogue</label>
+                    <label asp-for="Input.PrimaryCurrencyCode" class="form-label">@L.T("Devise du catalogue", "Catalog currency")</label>
                     <select asp-for="Input.PrimaryCurrencyCode" class="form-select">
-                        <option value="CDF">Franc congolais (CDF)</option><option value="USD">Dollar américain (USD)</option>
+                        <option value="CDF">@L.T("Franc congolais (CDF)", "Congolese franc (CDF)")</option>
+                        <option value="USD">@L.T("Dollar américain (USD)", "US dollar (USD)")</option>
                     </select>
-                    <div class="form-text">Choisissez la devise de vos prix habituels.</div>
+                    <div class="form-text">@L.T("Choisissez la devise de vos prix habituels.", "Pick the currency of your usual prices.")</div>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="Input.PhoneNumber" class="form-label">Téléphone <small class="text-slate">(facultatif)</small></label>
+                    <label asp-for="Input.PhoneNumber" class="form-label">@L.T("Téléphone", "Phone") <small class="text-slate">@L.T("(facultatif)", "(optional)")</small></label>
                     <input asp-for="Input.PhoneNumber" type="tel" class="form-control" autocomplete="tel" placeholder="+243" />
                 </div>
                 <div class="col-12">
-                    <label asp-for="Input.Email" class="form-label">Adresse e-mail</label>
+                    <label asp-for="Input.Email" class="form-label">@L.T("Adresse e-mail", "Email address")</label>
                     <input asp-for="Input.Email" class="form-control" type="email" autocomplete="email" required />
                 </div>
                 <div class="col-12">
-                    <label asp-for="Input.Password" class="form-label">Mot de passe</label>
+                    <label asp-for="Input.Password" class="form-label">@L.T("Mot de passe", "Password")</label>
                     <input asp-for="Input.Password" class="form-control" autocomplete="new-password" minlength="8" required />
-                    <div class="form-text">8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</div>
+                    <div class="form-text">@L.T("8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.", "At least 8 characters, with upper case, lower case, a digit and a special character.")</div>
                 </div>
                 <div class="col-12">
-                    <label asp-for="Input.ConfirmPassword" class="form-label">Confirmer le mot de passe</label>
+                    <label asp-for="Input.ConfirmPassword" class="form-label">@L.T("Confirmer le mot de passe", "Confirm password")</label>
                     <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" required />
                 </div>
             </div>
-            <button type="submit" class="btn btn-accent w-100 mt-4">Créer mon entreprise</button>
+            <button type="submit" class="btn btn-accent w-100 mt-4">@L.T("Créer mon entreprise", "Create my business")</button>
         </form>
-        <p class="text-slate text-center small mb-0 mt-4">Déjà un compte ? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Se connecter</a></p>
+
+        <p class="auth-card-foot auth-card-foot--plain">
+            @L.T("Déjà un compte ?", "Already have an account?")
+            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">@L["Nav.Login"]</a>
+        </p>
     </div>
 </div>

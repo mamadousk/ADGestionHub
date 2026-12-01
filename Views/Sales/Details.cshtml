@@ -1,6 +1,6 @@
 @model Sale
 @{
-    ViewData["Title"] = $"Vente {Model.Number}";
+    ViewData["Title"] = L.T($"Vente {Model.Number}", $"Sale {Model.Number}");
     var permissions = await StaffCtx.CurrentAsync();
     var authors = ViewData["OperationAuthors"] as IReadOnlyDictionary<string, OperationAuthor>;
     var profit = ViewData["SaleProfit"] as decimal?;
@@ -8,34 +8,34 @@
     var lines = new CommercialTable(Model.Items.Select(i => new CommercialLine(i.ProductName, i.Quantity, i.UnitPrice, i.EffectiveLineTotal)), Model.CurrencyCode);
 }
 <div class="page-heading">
-    <div><p class="section-eyebrow">@if (permissions.Has(StaffPermission.SalesHistory)) { <a asp-action="Index">Ventes et factures</a> } else { <span>Point de vente</span> }</p><h1>Vente @Model.Number</h1><p>@(Model.CustomerName ?? "Client de passage") · @Model.SaleDate.ToString("dd/MM/yyyy HH:mm")</p>
+    <div><p class="section-eyebrow">@if (permissions.Has(StaffPermission.SalesHistory)) { <a asp-action="Index">@L.T("Ventes et factures", "Sales & invoices")</a> } else { <span>@L.T("Point de vente", "Point of sale")</span> }</p><h1>@L.T("Vente", "Sale") @Model.Number</h1><p>@(Model.CustomerName ?? L.T("Client de passage", "Walk-in customer")) · @Model.SaleDate.ToString("dd/MM/yyyy HH:mm")</p>
         <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(Model.CreatedByUserId ?? string.Empty))" /></div>
-    <div class="d-flex flex-wrap gap-2"><a asp-action="Receipt" asp-route-id="@Model.Id" class="btn btn-secondary-outline">Imprimer le document</a><a asp-action="Receipt" asp-route-id="@Model.Id" asp-route-format="pdf" class="btn btn-secondary-outline">Télécharger le PDF</a>@if (permissions.Has(StaffPermission.Sell)) { <a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") Nouvelle vente</a> }</div>
+    <div class="d-flex flex-wrap gap-2"><a asp-action="Receipt" asp-route-id="@Model.Id" class="btn btn-secondary-outline">@L.T("Imprimer le document", "Print document")</a><a asp-action="Receipt" asp-route-id="@Model.Id" asp-route-format="pdf" class="btn btn-secondary-outline">@L.T("Télécharger le PDF", "Download PDF")</a>@if (permissions.Has(StaffPermission.Sell)) { <a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") @L.T("Nouvelle vente", "New sale")</a> }</div>
 </div>
 @if (TempData["StockNotice"] is string alert)
 {
-    <div class="alert alert-warning d-flex flex-wrap justify-content-between gap-2" role="status"><span>@alert</span>@if (permissions.Has(StaffPermission.Catalogue)) { <a asp-controller="Products" asp-action="Index" asp-route-status="low" class="alert-link">Voir les alertes stock</a> }</div>
+    <div class="alert alert-warning d-flex flex-wrap justify-content-between gap-2" role="status"><span>@alert</span>@if (permissions.Has(StaffPermission.Catalogue)) { <a asp-controller="Products" asp-action="Index" asp-route-status="low" class="alert-link">@L.T("Voir les alertes stock", "See stock alerts")</a> }</div>
 }
-@if (Model.IsCancelled) { <div class="alert alert-warning">Vente annulée. @Model.CancellationReason</div> }
+@if (Model.IsCancelled) { <div class="alert alert-warning">@L.T("Vente annulée.", "Sale voided.") @Model.CancellationReason</div> }
 <section class="panel-card mb-3">
-    <div class="p-3 p-md-4 pb-md-2"><h2 class="h6 mb-1">Articles vendus</h2><p class="text-slate small mb-0">Document commercial ordinaire — non normalisé DGI.</p></div>
+    <div class="p-3 p-md-4 pb-md-2"><h2 class="h6 mb-1">@L.T("Articles vendus", "Items sold")</h2><p class="text-slate small mb-0">@L.T("Document commercial ordinaire — non normalisé DGI.", "Ordinary commercial document — not DGI-standardised.")</p></div>
     <partial name="_CommercialLines" model="lines" />
     <div class="doc-totals p-3 p-md-4">
-        @if (Model.Discount != 0) { <div><span>Sous-total</span><b>@Money.Display(Model.SubtotalNet, Model.CurrencyCode)</b></div><div><span>Remise</span><b>@Money.Display(Model.Discount, Model.CurrencyCode)</b></div> }
-        @if (Model.TaxAmount != 0) { <div><span>Taxe historique</span><b>@Money.Display(Model.TaxAmount, Model.CurrencyCode)</b></div> }
-        <div><span>Total de la vente</span><b>@Money.Display(Model.FinalPrice, Model.CurrencyCode)</b></div>
+        @if (Model.Discount != 0) { <div><span>@L.T("Sous-total", "Subtotal")</span><b>@Money.Display(Model.SubtotalNet, Model.CurrencyCode)</b></div><div><span>@L.T("Remise", "Discount")</span><b>@Money.Display(Model.Discount, Model.CurrencyCode)</b></div> }
+        @if (Model.TaxAmount != 0) { <div><span>@L.T("Taxe historique", "Historical tax")</span><b>@Money.Display(Model.TaxAmount, Model.CurrencyCode)</b></div> }
+        <div><span>@L.T("Total de la vente", "Sale total")</span><b>@Money.Display(Model.FinalPrice, Model.CurrencyCode)</b></div>
         @if (ViewData.ContainsKey("SaleProfit"))
         {
-            <div><span>Bénéfice</span><b title="@(profit == null ? (Model.IsCancelled ? "Vente annulée" : "Coût d’achat non disponible") : null)">@(profit is decimal amount ? Money.Display(amount, Model.CurrencyCode) : "—")</b></div>
+            <div><span>@L.T("Bénéfice", "Profit")</span><b title="@(profit == null ? (Model.IsCancelled ? L.T("Vente annulée", "Sale voided") : L.T("Coût d’achat non disponible", "Purchase cost unavailable")) : null)">@(profit is decimal amount ? Money.Display(amount, Model.CurrencyCode) : "—")</b></div>
         }
         @if (!Model.IsCancelled)
         {
-            <div><span>Déjà réglé</span><b>@Money.Display(Model.Paid, Model.CurrencyCode)</b></div>
-            <div class="total-line"><span>Reste à régler</span><b>@Money.Display(Model.Balance, Model.CurrencyCode)</b></div>
+            <div><span>@L.T("Déjà réglé", "Already paid")</span><b>@Money.Display(Model.Paid, Model.CurrencyCode)</b></div>
+            <div class="total-line"><span>@L.T("Reste à régler", "Balance due")</span><b>@Money.Display(Model.Balance, Model.CurrencyCode)</b></div>
         }
-        @if (rate != null) { <p class="text-slate small mt-2 mb-0">Taux de la vente : @rate</p> }
+        @if (rate != null) { <p class="text-slate small mt-2 mb-0">@L.T("Taux de la vente :", "Sale rate:") @rate</p> }
     </div>
 </section>
 @if (permissions.Has(StaffPermission.SalePayments) && !Model.IsCancelled && Model.Balance > 0) { <partial name="_Settle" model="@(new NewPaymentForm("Sale", Model.Id, Model.CurrencyCode, Model.Balance))" /> }
-<section class="panel-card p-3 p-md-4 mb-3"><h2 class="h6 mb-3">Historique des règlements</h2><partial name="_PaymentHistory" model="Model.Payments" /></section>
-@if (!Model.IsCancelled && Model.Payments.Count == 0 && User.IsInRole("Admin")) { <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger-outline">Annuler cette vente</a> }
+<section class="panel-card p-3 p-md-4 mb-3"><h2 class="h6 mb-3">@L.T("Historique des règlements", "Payment history")</h2><partial name="_PaymentHistory" model="Model.Payments" /></section>
+@if (!Model.IsCancelled && Model.Payments.Count == 0 && User.IsInRole("Admin")) { <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger-outline">@L.T("Annuler cette vente", "Void this sale")</a> }

@@ -1,16 +1,21 @@
+@{
+    var legalLang = L.CurrentLanguage;
+    var publishedLabel = L.T("Publié le", "Published on");
+    var versionLabel = L.T("Version", "Version");
+}
 <header class="legal-heading">
-    <p class="section-eyebrow">Informations légales · AD Gestion Hub</p>
+    <p class="section-eyebrow">@L.T("Informations légales", "Legal information") · AD Gestion Hub</p>
     <h1>@ViewData["Title"]</h1>
     <p class="text-slate">@ViewData["LegalSummary"]</p>
     <p class="small text-slate mb-0">
-        @if (ViewData["LegalVersion"] is string version) { <span>Version @version · </span> }
-        Publié le <time datetime="@LegalPublication.PublishedOn">@LegalPublication.DisplayDate</time>
+        @if (ViewData["LegalVersion"] is string version) { <span>@versionLabel @version · </span> }
+        @publishedLabel <time datetime="@LegalPublication.PublishedOn">@(legalLang == "en" ? LegalPublication.DisplayDateEn : LegalPublication.DisplayDate)</time>
     </p>
 </header>
-<nav class="legal-nav" aria-label="Documents légaux">
+<nav class="legal-nav" aria-label="@L.T("Documents légaux", "Legal documents")">
     @{ var current = ViewContext.RouteData.Values["action"]?.ToString(); }
-    <a asp-controller="Infos" asp-action="CGU" aria-current="@(current == "CGU" ? "page" : null)">Conditions d’utilisation</a>
-    <a asp-controller="Infos" asp-action="MentionsLegales" aria-current="@(current == "MentionsLegales" ? "page" : null)">Mentions légales</a>
-    <a asp-controller="Infos" asp-action="Confidentialite" aria-current="@(current == "Confidentialite" ? "page" : null)">Confidentialité</a>
-    <a asp-controller="Infos" asp-action="Cookies" aria-current="@(current == "Cookies" ? "page" : null)">Cookies</a>
+    <a asp-controller="Infos" asp-action="CGU" aria-current="@(current == "CGU" ? "page" : null)">@L.T("Conditions d’utilisation", "Terms of use")</a>
+    <a asp-controller="Infos" asp-action="MentionsLegales" aria-current="@(current == "MentionsLegales" ? "page" : null)">@L.T("Mentions légales", "Legal notice")</a>
+    <a asp-controller="Infos" asp-action="Confidentialite" aria-current="@(current == "Confidentialite" ? "page" : null)">@L.T("Confidentialité", "Privacy")</a>
+    <a asp-controller="Infos" asp-action="Cookies" aria-current="@(current == "Cookies" ? "page" : null)">@L.T("Cookies", "Cookies")</a>
 </nav>

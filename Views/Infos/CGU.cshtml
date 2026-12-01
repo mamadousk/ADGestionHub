@@ -1,6 +1,8 @@
 @{
-    ViewData["Title"] = "Conditions générales d’utilisation";
-    ViewData["LegalSummary"] = "Les règles qui encadrent l’accès à AD Gestion Hub et son utilisation à titre professionnel.";
+    ViewData["Title"] = L.T("Conditions générales d’utilisation", "Terms of use");
+    ViewData["LegalSummary"] = L.T(
+        "Les règles qui encadrent l’accès à AD Gestion Hub et son utilisation à titre professionnel.",
+        "The rules that govern access to AD Gestion Hub and its professional use.");
     ViewData["LegalVersion"] = LegalPublication.TermsVersion;
     ViewData["PublicShell"] = true;
 }
@@ -8,53 +10,138 @@
     <partial name="_LegalHeader" />
     <div class="legal-copy panel-card">
         <section>
-            <h2>1. Éditeur et objet des conditions</h2>
-            <p>AD Gestion Hub est un service en ligne édité par <strong>@LegalPublication.Publisher</strong>, établi à @LegalPublication.Address et joignable à l’adresse <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>. Les présentes conditions s’appliquent au compte administrateur de l’entreprise et aux utilisateurs qu’elle autorise. La personne qui crée un espace au nom d’une entreprise déclare être habilitée à le faire et à organiser les accès de ses collaborateurs.</p>
-            <p>Le service est destiné au suivi opérationnel des ventes, des clients et de leurs règlements, des produits et de leur stock, ainsi que des dépenses. Il propose également des documents commerciaux, des rapports et des exports. Le détail des fonctionnalités accessibles dépend du rôle de l’utilisateur.</p>
+            <h2>@L.T("1. Éditeur et objet des conditions", "1. Publisher and purpose of the terms")</h2>
+            <p>
+                @L.T("AD Gestion Hub est un service en ligne édité par", "AD Gestion Hub is an online service published by")
+                <strong>@LegalPublication.Publisher</strong>@L.T(", établi à", ", established at") @(L.IsEnglish ? LegalPublication.AddressEn : LegalPublication.Address)
+                @L.T("et joignable à l’adresse", "and reachable at")
+                <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>.
+                @L.T(
+                    "Les présentes conditions s’appliquent au compte administrateur de l’entreprise et aux utilisateurs qu’elle autorise. La personne qui crée un espace au nom d’une entreprise déclare être habilitée à le faire et à organiser les accès de ses collaborateurs.",
+                    "These terms apply to the business administrator account and to the users it authorises. Anyone creating a workspace on behalf of a business declares that they are entitled to do so and to organise their team’s access.")
+            </p>
+            <p>
+                @L.T(
+                    "Le service est destiné au suivi opérationnel des ventes, des clients et de leurs règlements, des produits et de leur stock, ainsi que des dépenses. Il propose également des documents commerciaux, des rapports et des exports. Le détail des fonctionnalités accessibles dépend du rôle de l’utilisateur.",
+                    "The service is intended for the day-to-day tracking of sales, customers and their payments, products and stock, as well as expenses. It also provides commercial documents, reports and exports. The features available to each user depend on their role.")
+            </p>
         </section>
         <section>
-            <h2>2. Inscription et acceptation électronique</h2>
-            <p>L’inscription crée un compte administrateur et un espace au nom indiqué. Avant l’envoi du formulaire, vous pouvez relire et corriger les informations saisies. Une fois le compte créé, vous pouvez lire ces conditions, les imprimer ou en conserver une copie. Vous devez ensuite cocher la case prévue à cet effet et valider votre choix. Créer un compte, consulter le site ou ignorer la configuration de la boutique ne vaut pas acceptation.</p>
-            <p>L’accès aux fonctionnalités s’ouvre après validation. À titre de preuve, l’éditeur conserve l’identifiant du compte, la version acceptée et la date et l’heure de la validation. Une copie des conditions applicables au compte peut être demandée par e-mail. Si vous ne souhaitez pas accepter, vous pouvez vous déconnecter ; aucun usage de l’espace de gestion n’est alors possible.</p>
+            <h2>@L.T("2. Inscription et acceptation électronique", "2. Registration and electronic acceptance")</h2>
+            <p>
+                @L.T(
+                    "L’inscription crée un compte administrateur et un espace au nom indiqué. Avant l’envoi du formulaire, vous pouvez relire et corriger les informations saisies. Une fois le compte créé, vous pouvez lire ces conditions, les imprimer ou en conserver une copie. Vous devez ensuite cocher la case prévue à cet effet et valider votre choix. Créer un compte, consulter le site ou ignorer la configuration de la boutique ne vaut pas acceptation.",
+                    "Registration creates an administrator account and a workspace under the name provided. Before submitting the form, you can review and correct the information you entered. Once the account exists, you can read these terms, print them or keep a copy. You must then tick the dedicated box and confirm your choice. Creating an account, browsing the site or skipping the store setup does not count as acceptance.")
+            </p>
+            <p>
+                @L.T(
+                    "L’accès aux fonctionnalités s’ouvre après validation. À titre de preuve, l’éditeur conserve l’identifiant du compte, la version acceptée et la date et l’heure de la validation. Une copie des conditions applicables au compte peut être demandée par e-mail. Si vous ne souhaitez pas accepter, vous pouvez vous déconnecter ; aucun usage de l’espace de gestion n’est alors possible.",
+                    "Access to the features opens after confirmation. As evidence, the publisher keeps the account identifier, the accepted version and the date and time of confirmation. A copy of the terms that apply to the account can be requested by email. If you do not wish to accept, you can sign out; the management workspace then cannot be used.")
+            </p>
         </section>
         <section>
-            <h2>3. Gratuité du service</h2>
-            <p>L’inscription et l’utilisation du service sont gratuites : aucun abonnement, engagement tarifaire ou moyen de paiement n’est demandé. Les coûts de connexion à Internet ou d’équipement restent à la charge de l’utilisateur. Si une offre payante distincte est proposée ultérieurement, son prix, sa durée et ses conditions seront indiqués avant toute souscription. Aucun débit ni passage à une offre payante ne résultera de la seule création du compte ou de l’acceptation des présentes conditions.</p>
+            <h2>@L.T("3. Gratuité du service", "3. Free nature of the service")</h2>
+            <p>
+                @L.T(
+                    "L’inscription et l’utilisation du service sont gratuites : aucun abonnement, engagement tarifaire ou moyen de paiement n’est demandé. Les coûts de connexion à Internet ou d’équipement restent à la charge de l’utilisateur. Si une offre payante distincte est proposée ultérieurement, son prix, sa durée et ses conditions seront indiqués avant toute souscription. Aucun débit ni passage à une offre payante ne résultera de la seule création du compte ou de l’acceptation des présentes conditions.",
+                    "Registration and use of the service are free: no subscription, pricing commitment or payment method is required. Internet access and equipment costs remain the user’s responsibility. If a separate paid offer is introduced later, its price, duration and conditions will be shown before any subscription. Creating an account or accepting these terms alone will never trigger a charge or a move to a paid offer.")
+            </p>
         </section>
         <section>
-            <h2>4. Compte, accès et utilisation autorisée</h2>
-            <p>Les identifiants sont personnels. L’utilisateur doit maintenir ses coordonnées à jour, choisir un mot de passe robuste et préserver sa confidentialité. L’administrateur est chargé d’attribuer les accès selon les besoins de chaque collaborateur et de les retirer dès qu’ils ne sont plus justifiés. Toute suspicion de compromission doit être signalée rapidement à l’éditeur.</p>
-            <p>Il est interdit d’utiliser le service pour porter atteinte aux droits de tiers, traiter des données sans droit, introduire des fichiers nuisibles, usurper une identité, accéder à un espace sans autorisation ou perturber la disponibilité du service. Les contenus partagés, notamment les logos, données de clients et commentaires, doivent être licites. N’utilisez pas les champs libres pour stocker des secrets, des moyens d’authentification ou des données sensibles sans nécessité.</p>
+            <h2>@L.T("4. Compte, accès et utilisation autorisée", "4. Account, access and permitted use")</h2>
+            <p>
+                @L.T(
+                    "Les identifiants sont personnels. L’utilisateur doit maintenir ses coordonnées à jour, choisir un mot de passe robuste et préserver sa confidentialité. L’administrateur est chargé d’attribuer les accès selon les besoins de chaque collaborateur et de les retirer dès qu’ils ne sont plus justifiés. Toute suspicion de compromission doit être signalée rapidement à l’éditeur.",
+                    "Credentials are personal. Users must keep their details up to date, choose a strong password and keep it confidential. The administrator is responsible for granting access according to each team member’s needs and for removing it as soon as it is no longer justified. Any suspected compromise must be reported to the publisher promptly.")
+            </p>
+            <p>
+                @L.T(
+                    "Il est interdit d’utiliser le service pour porter atteinte aux droits de tiers, traiter des données sans droit, introduire des fichiers nuisibles, usurper une identité, accéder à un espace sans autorisation ou perturber la disponibilité du service. Les contenus partagés, notamment les logos, données de clients et commentaires, doivent être licites. N’utilisez pas les champs libres pour stocker des secrets, des moyens d’authentification ou des données sensibles sans nécessité.",
+                    "Using the service to infringe third-party rights, process data without authorisation, introduce harmful files, impersonate someone, access a workspace without permission or disrupt availability is prohibited. Shared content, including logos, customer data and comments, must be lawful. Do not use free-text fields to store secrets, authentication factors or sensitive data unless necessary.")
+            </p>
         </section>
         <section>
-            <h2>5. Enregistrements, taux et documents commerciaux</h2>
-            <p>L’entreprise vérifie les prix, quantités, clients, taux de change et versements saisis. Un encaissement est l’enregistrement d’une somme reçue en dehors du service : AD Gestion Hub ne transfère ni ne détient de fonds et ne vérifie pas les transactions effectuées auprès d’une banque ou d’un opérateur de paiement. Le taux est renseigné par l’entreprise ; ce n’est pas un cours officiel fourni ou garanti par l’éditeur.</p>
-            <p>Les reçus et factures générés sont des documents commerciaux ordinaires, <strong>non normalisés DGI</strong>. Le service ne remplace ni une comptabilité réglementaire, ni les déclarations, livres et justificatifs exigés pour votre activité. Les montants et taux enregistrés ne sont pas recalculés à la suite d’un changement de configuration. Les coordonnées et le logo affichés lors d’une réimpression sont ceux actuellement configurés : conservez une copie du document remis au client si vous devez en garder l’apparence exacte.</p>
+            <h2>@L.T("5. Enregistrements, taux et documents commerciaux", "5. Records, rates and commercial documents")</h2>
+            <p>
+                @L.T(
+                    "L’entreprise vérifie les prix, quantités, clients, taux de change et versements saisis. Un encaissement est l’enregistrement d’une somme reçue en dehors du service : AD Gestion Hub ne transfère ni ne détient de fonds et ne vérifie pas les transactions effectuées auprès d’une banque ou d’un opérateur de paiement. Le taux est renseigné par l’entreprise ; ce n’est pas un cours officiel fourni ou garanti par l’éditeur.",
+                    "The business verifies the prices, quantities, customers, exchange rates and payments entered. A collection records money received outside the service: AD Gestion Hub neither transfers nor holds funds and does not verify transactions made with a bank or a payment operator. The rate is entered by the business; it is not an official rate provided or guaranteed by the publisher.")
+            </p>
+            <p>
+                @L.T(
+                    "Les reçus et factures générés sont des documents commerciaux ordinaires,",
+                    "The receipts and invoices generated are ordinary commercial documents,")
+                <strong>@L.T("non normalisés DGI", "not DGI-standardised")</strong>.
+                @L.T(
+                    "Le service ne remplace ni une comptabilité réglementaire, ni les déclarations, livres et justificatifs exigés pour votre activité. Les montants et taux enregistrés ne sont pas recalculés à la suite d’un changement de configuration. Les coordonnées et le logo affichés lors d’une réimpression sont ceux actuellement configurés : conservez une copie du document remis au client si vous devez en garder l’apparence exacte.",
+                    "The service does not replace statutory accounting, nor the returns, ledgers and supporting documents required for your activity. Recorded amounts and rates are not recalculated after a settings change. The details and logo shown on a reprint are the ones currently configured: keep a copy of the document given to the customer if you need its exact appearance.")
+            </p>
         </section>
         <section>
-            <h2>6. Données et propriété intellectuelle</h2>
-            <p>L’entreprise conserve ses droits sur ses données, fichiers et signes distinctifs. Elle autorise l’éditeur à les stocker, les traiter et les restituer dans la mesure nécessaire au fonctionnement, à la sécurité et à l’assistance du service. Elle doit disposer des droits nécessaires sur les informations et logos déposés et ne pas retirer ou altérer la mention d’origine d’un document dans le but d’en tromper le destinataire.</p>
-            <p>L’accès au service confère un droit d’utilisation non exclusif pour les besoins de l’entreprise et de ses utilisateurs autorisés. Il n’emporte aucun transfert de droits sur le logiciel, la marque ou les éléments graphiques de l’éditeur. Les composants tiers restent soumis à leurs licences respectives. Les rôles de chacun pour les données personnelles sont décrits dans la <a asp-action="Confidentialite">politique de confidentialité</a>.</p>
+            <h2>@L.T("6. Données et propriété intellectuelle", "6. Data and intellectual property")</h2>
+            <p>
+                @L.T(
+                    "L’entreprise conserve ses droits sur ses données, fichiers et signes distinctifs. Elle autorise l’éditeur à les stocker, les traiter et les restituer dans la mesure nécessaire au fonctionnement, à la sécurité et à l’assistance du service. Elle doit disposer des droits nécessaires sur les informations et logos déposés et ne pas retirer ou altérer la mention d’origine d’un document dans le but d’en tromper le destinataire.",
+                    "The business keeps its rights over its data, files and distinctive signs. It authorises the publisher to store, process and return them as far as needed to run, secure and support the service. It must hold the necessary rights over the information and logos it uploads and must not remove or alter a document’s origin notice in order to mislead its recipient.")
+            </p>
+            <p>
+                @L.T(
+                    "L’accès au service confère un droit d’utilisation non exclusif pour les besoins de l’entreprise et de ses utilisateurs autorisés. Il n’emporte aucun transfert de droits sur le logiciel, la marque ou les éléments graphiques de l’éditeur. Les composants tiers restent soumis à leurs licences respectives. Les rôles de chacun pour les données personnelles sont décrits dans la",
+                    "Access to the service grants a non-exclusive right of use for the needs of the business and its authorised users. It transfers no rights over the publisher’s software, brand or graphic elements. Third-party components remain subject to their own licences. Each party’s role regarding personal data is described in the")
+                <a asp-action="Confidentialite">@L.T("politique de confidentialité", "privacy policy")</a>.
+            </p>
         </section>
         <section>
-            <h2>7. Disponibilité, assistance et sauvegarde</h2>
-            <p>L’éditeur prend des mesures raisonnables pour exploiter et maintenir le service. Des interruptions peuvent être nécessaires pour corriger un incident, effectuer une maintenance ou protéger les données. Lorsque cela est raisonnablement possible, l’éditeur informe les utilisateurs concernés d’une interruption planifiée. L’accès gratuit ne comprend pas d’engagement contractuel de disponibilité continue, de délai d’intervention ou de rétablissement.</p>
-            <p>Pour signaler une difficulté, indiquez par e-mail le nom de votre boutique, la date du problème et le parcours concerné, sans transmettre de mot de passe. Il est recommandé d’exporter régulièrement les rapports utiles et d’archiver hors du service les pièces dont vous dépendez pour vos obligations ou la continuité de votre activité.</p>
+            <h2>@L.T("7. Disponibilité, assistance et sauvegarde", "7. Availability, support and backups")</h2>
+            <p>
+                @L.T(
+                    "L’éditeur prend des mesures raisonnables pour exploiter et maintenir le service. Des interruptions peuvent être nécessaires pour corriger un incident, effectuer une maintenance ou protéger les données. Lorsque cela est raisonnablement possible, l’éditeur informe les utilisateurs concernés d’une interruption planifiée. L’accès gratuit ne comprend pas d’engagement contractuel de disponibilité continue, de délai d’intervention ou de rétablissement.",
+                    "The publisher takes reasonable steps to operate and maintain the service. Interruptions may be needed to fix an incident, carry out maintenance or protect data. Where reasonably possible, the publisher informs affected users of planned downtime. Free access does not include a contractual commitment to continuous availability, response time or recovery time.")
+            </p>
+            <p>
+                @L.T(
+                    "Pour signaler une difficulté, indiquez par e-mail le nom de votre boutique, la date du problème et le parcours concerné, sans transmettre de mot de passe. Il est recommandé d’exporter régulièrement les rapports utiles et d’archiver hors du service les pièces dont vous dépendez pour vos obligations ou la continuité de votre activité.",
+                    "To report a problem, email the name of your store, the date of the issue and the relevant journey, without sending any password. You are advised to export useful reports regularly and to archive outside the service the documents you rely on for your obligations or business continuity.")
+            </p>
         </section>
         <section>
-            <h2>8. Suspension, fermeture et restitution</h2>
-            <p>L’éditeur peut restreindre un compte ou un espace lorsqu’il existe un risque sérieux pour la sécurité, une utilisation illicite, un manquement substantiel aux présentes conditions ou une obligation légale. Il privilégie une mesure proportionnée et informe l’entreprise de son motif et des suites possibles lorsque la sécurité et les obligations légales le permettent. L’administrateur peut demander le réexamen d’une suspension par e-mail.</p>
-            <p>L’entreprise peut cesser d’utiliser le service et demander la fermeture de son espace. Elle est invitée à effectuer ses exports avant cette fermeture. Lorsque l’accès a été coupé, une demande de restitution peut être examinée après vérification du demandeur, dans la limite des données encore conservées et sous réserve des restrictions légales ou de sécurité. La fermeture ne fait pas obstacle à la conservation strictement nécessaire au respect d’une obligation ou à la défense de droits.</p>
+            <h2>@L.T("8. Suspension, fermeture et restitution", "8. Suspension, closure and data return")</h2>
+            <p>
+                @L.T(
+                    "L’éditeur peut restreindre un compte ou un espace lorsqu’il existe un risque sérieux pour la sécurité, une utilisation illicite, un manquement substantiel aux présentes conditions ou une obligation légale. Il privilégie une mesure proportionnée et informe l’entreprise de son motif et des suites possibles lorsque la sécurité et les obligations légales le permettent. L’administrateur peut demander le réexamen d’une suspension par e-mail.",
+                    "The publisher may restrict an account or workspace where there is a serious security risk, unlawful use, a material breach of these terms or a legal obligation. It favours a proportionate measure and informs the business of the reason and possible next steps where security and legal obligations allow. The administrator may request a review of a suspension by email.")
+            </p>
+            <p>
+                @L.T(
+                    "L’entreprise peut cesser d’utiliser le service et demander la fermeture de son espace. Elle est invitée à effectuer ses exports avant cette fermeture. Lorsque l’accès a été coupé, une demande de restitution peut être examinée après vérification du demandeur, dans la limite des données encore conservées et sous réserve des restrictions légales ou de sécurité. La fermeture ne fait pas obstacle à la conservation strictement nécessaire au respect d’une obligation ou à la défense de droits.",
+                    "The business may stop using the service and request that its workspace be closed. It is invited to run its exports before closure. Once access has been cut, a request for data return may be reviewed after verifying the requester, within the limit of the data still retained and subject to legal or security restrictions. Closure does not prevent retention strictly required to meet an obligation or defend rights.")
+            </p>
         </section>
         <section>
-            <h2>9. Responsabilité</h2>
-            <p>Chaque partie répond des manquements qui lui sont imputables. Dans les limites permises par le droit applicable, l’éditeur ne répond pas des conséquences d’une erreur de saisie, d’un taux renseigné par l’entreprise, d’un accès partagé à son initiative ou d’une transaction réalisée hors du service, lorsque le dommage est exclusivement imputable à ces faits. Aucun résultat commercial ou financier particulier n’est garanti.</p>
-            <p>Sous réserve des règles impératives, seuls les dommages directs, personnels et établis résultant d’un manquement imputable à l’éditeur peuvent être mis à sa charge ; sont notamment exclus les gains espérés et les préjudices indirects. Cette clause ne couvre ni la fraude, ni la faute intentionnelle ou lourde, ni tout autre cas dans lequel la responsabilité ne peut être limitée. Les effets d’un cas de force majeure sont appréciés selon le droit applicable.</p>
+            <h2>@L.T("9. Responsabilité", "9. Liability")</h2>
+            <p>
+                @L.T(
+                    "Chaque partie répond des manquements qui lui sont imputables. Dans les limites permises par le droit applicable, l’éditeur ne répond pas des conséquences d’une erreur de saisie, d’un taux renseigné par l’entreprise, d’un accès partagé à son initiative ou d’une transaction réalisée hors du service, lorsque le dommage est exclusivement imputable à ces faits. Aucun résultat commercial ou financier particulier n’est garanti.",
+                    "Each party is liable for breaches attributable to it. Within the limits allowed by applicable law, the publisher is not liable for the consequences of a data-entry error, a rate entered by the business, access shared on its initiative or a transaction carried out outside the service, where the damage is exclusively attributable to those facts. No particular business or financial result is guaranteed.")
+            </p>
+            <p>
+                @L.T(
+                    "Sous réserve des règles impératives, seuls les dommages directs, personnels et établis résultant d’un manquement imputable à l’éditeur peuvent être mis à sa charge ; sont notamment exclus les gains espérés et les préjudices indirects. Cette clause ne couvre ni la fraude, ni la faute intentionnelle ou lourde, ni tout autre cas dans lequel la responsabilité ne peut être limitée. Les effets d’un cas de force majeure sont appréciés selon le droit applicable.",
+                    "Subject to mandatory rules, only direct, personal and established damage resulting from a breach attributable to the publisher may be charged to it; expected profits and indirect loss are notably excluded. This clause covers neither fraud, intentional or gross misconduct, nor any other case in which liability cannot be limited. The effects of force majeure are assessed under applicable law.")
+            </p>
         </section>
         <section>
-            <h2>10. Évolutions des conditions et différends</h2>
-            <p>L’éditeur peut faire évoluer le service pour des raisons techniques, de sécurité ou d’organisation. En cas de modification substantielle des conditions, la nouvelle version est présentée avant la poursuite de l’utilisation et fait l’objet d’une nouvelle acceptation. Elle ne modifie pas rétroactivement les conditions déjà acceptées. L’utilisateur qui refuse une nouvelle version peut contacter l’éditeur au sujet de la fermeture de son compte et de ses données.</p>
-            <p>Les conditions sont rédigées en français et soumises au droit applicable en République démocratique du Congo. En cas de désaccord, les parties sont invitées à rechercher une solution amiable par écrit, sans que cette démarche ne prive quiconque de son droit de saisir l’autorité ou la juridiction compétente. Si une disposition est inapplicable, les autres clauses restent en vigueur dans la mesure permise par le droit applicable.</p>
+            <h2>@L.T("10. Évolutions des conditions et différends", "10. Changes to the terms and disputes")</h2>
+            <p>
+                @L.T(
+                    "L’éditeur peut faire évoluer le service pour des raisons techniques, de sécurité ou d’organisation. En cas de modification substantielle des conditions, la nouvelle version est présentée avant la poursuite de l’utilisation et fait l’objet d’une nouvelle acceptation. Elle ne modifie pas rétroactivement les conditions déjà acceptées. L’utilisateur qui refuse une nouvelle version peut contacter l’éditeur au sujet de la fermeture de son compte et de ses données.",
+                    "The publisher may evolve the service for technical, security or organisational reasons. If the terms change substantially, the new version is presented before use continues and is subject to a new acceptance. It does not retroactively change terms already accepted. A user who refuses a new version may contact the publisher about closing their account and data.")
+            </p>
+            <p>
+                @L.T(
+                    "Les conditions sont rédigées en français et soumises au droit applicable en République démocratique du Congo. En cas de désaccord, les parties sont invitées à rechercher une solution amiable par écrit, sans que cette démarche ne prive quiconque de son droit de saisir l’autorité ou la juridiction compétente. Si une disposition est inapplicable, les autres clauses restent en vigueur dans la mesure permise par le droit applicable.",
+                    "These terms are drafted in French and governed by the law applicable in the Democratic Republic of the Congo. In the event of disagreement, the parties are invited to seek an amicable written solution, without this depriving anyone of the right to refer the matter to the competent authority or court. If a provision is unenforceable, the other clauses remain in force to the extent permitted by applicable law.")
+            </p>
         </section>
     </div>
 </article>

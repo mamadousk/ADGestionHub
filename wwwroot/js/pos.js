@@ -2,7 +2,10 @@
     'use strict';
     const form = document.querySelector('form[data-pos]');
     if (!form || !window.AdghTrade) return;
-    const { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview } = window.AdghTrade;
+    const { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview, messages: frMessages, enMessages } = window.AdghTrade;
+    const english = form.dataset.language === 'en';
+    const copy = english ? enMessages : frMessages;
+    const t = (fr, en) => english ? en : fr;
     const find = selector => form.querySelector(selector);
     const fallback = find('[data-pos-fallback]');
     const cart = find('[data-pos-cart]');
@@ -53,7 +56,7 @@
     let displayed = [];
     let previousCurrency = currency.value;
     const mode = () => find('input[name="PaymentMode"]:checked')?.value;
-    const articleCount = value => `${value} article${value > 1 ? 's' : ''}`;
+    const articleCount = value => `${value} ${value > 1 ? t('articles', 'items') : t('article', 'item')}`;
     const remaining = product => Math.max(0, product.stock - (quantities.get(product.id) || 0));
     const getPrice = product => product?.prices[currency.value] ?? null;
     const announce = message => text('[data-pos-announcement]', message);
@@ -65,7 +68,7 @@
 
     function appendLine(id, rawQuantity) {
         const product = products.get(id);
-        const name = product?.name || 'Produit indisponible';
+        const name = product?.name || t('Produit indisponible', 'Product unavailable');
         const node = find('[data-pos-line-template]').content.firstElementChild.cloneNode(true);
         const idInput = node.querySelector('[data-pos-product-id]');
         const input = node.querySelector('[data-pos-quantity]');
@@ -75,10 +78,10 @@
         idInput.value = id;
         input.value = rawQuantity;
         input.max = Math.min(product?.stock || 1, 100000);
-        input.setAttribute('aria-label', `Quantité : ${name}`);
-        more.setAttribute('aria-label', `Augmenter la quantité : ${name}`);
-        less.setAttribute('aria-label', `Diminuer la quantité : ${name}`);
-        remove.setAttribute('aria-label', `Retirer : ${name}`);
+        input.setAttribute('aria-label', `${t('Quantité', 'Quantity')} : ${name}`);
+        more.setAttribute('aria-label', `${t('Augmenter la quantité', 'Increase quantity')} : ${name}`);
+        less.setAttribute('aria-label', `${t('Diminuer la quantité', 'Decrease quantity')} : ${name}`);
+        remove.setAttribute('aria-label', `${t('Retirer', 'Remove')} : ${name}`);
         text('[data-pos-name]', name, node);
         lines.push({ id, product, node, idInput, input, more, less, remove, warning: node.querySelector('[data-pos-line-error]') });
         cart.append(node);
@@ -105,9 +108,9 @@
             const left = remaining(product);
             const price = getPrice(product);
             const stock = tile.querySelector('[data-pos-stock]');
-            stock.textContent = left ? `${left} en stock` : 'Stock au panier';
+            stock.textContent = left ? `${left} ${t('en stock', 'in stock')}` : t('Stock au panier', 'All remaining stock in basket');
             stock.classList.toggle('is-low', left <= product.low);
-            text('[data-pos-tile-price]', price == null ? 'Devise indisponible' : display(price, currency.value), tile);
+            text('[data-pos-tile-price]', price == null ? t('Devise indisponible', 'Currency unavailable') : display(price, currency.value), tile);
             tile.disabled = !canAdd(product);
         }
     }
@@ -134,14 +137,14 @@
             });
             tile.setAttribute('aria-describedby', descriptionIds.join(' '));
             text('[data-pos-tile-name]', product.name, tile);
-            text('[data-pos-tile-ref]', [product.category, product.sku].filter(Boolean).join(' · ') || 'Article du catalogue', tile);
+            text('[data-pos-tile-ref]', [product.category, product.sku].filter(Boolean).join(' · ') || t('Article du catalogue', 'Catalogue item'), tile);
             fragment.append(tile);
             return { product, tile };
         });
         grid.replaceChildren(fragment);
         find('[data-pos-no-results]').hidden = matches.length > 0;
         find('[data-pos-more-area]').hidden = matches.length <= limit;
-        text('[data-pos-result-count]', `${matches.length} référence${matches.length > 1 ? 's' : ''}`);
+        text('[data-pos-result-count]', `${matches.length} ${matches.length > 1 ? t('références', 'references') : t('référence', 'reference')}`);
         updateTiles();
     }
 
@@ -168,16 +171,16 @@
             const product = line.product;
             const price = getPrice(product);
             const units = quantity(line.input.value);
-            const warning = !product ? 'Ce produit n’est plus disponible. Retirez-le du panier.'
-                : units == null ? 'Indiquez une quantité entre 1 et 100 000.'
-                : quantities.get(line.id) > product.stock ? `Il reste ${product.stock} en stock pour ce produit.`
-                : price == null ? 'Ce produit ne peut pas être vendu dans cette devise.' : '';
+            const warning = !product ? t('Ce produit n’est plus disponible. Retirez-le du panier.', 'This product is no longer available. Remove it from the basket.')
+                : units == null ? t('Indiquez une quantité entre 1 et 100 000.', 'Enter a quantity between 1 and 100,000.')
+                : quantities.get(line.id) > product.stock ? `${t('Il reste', 'Only')} ${product.stock} ${t('en stock pour ce produit.', 'left in stock for this product.')}`
+                : price == null ? t('Ce produit ne peut pas être vendu dans cette devise.', 'This product cannot be sold in this currency.') : '';
             line.warning.hidden = !warning;
             line.warning.textContent = warning;
             line.input.setAttribute('aria-invalid', String(!!warning));
             line.less.disabled = units == null || units <= 1;
             line.more.disabled = !product || !canAdd(product) || units == null || units >= 100000;
-            text('[data-pos-unit]', price == null ? '' : `${display(price, currency.value)} / unité`, line.node);
+            text('[data-pos-unit]', price == null ? '' : `${display(price, currency.value)} / ${t('unité', 'unit')}`, line.node);
             const lineTotal = price != null && units != null ? price * BigInt(units) : null;
             text('[data-pos-line-total]', lineTotal == null ? '—' : display(lineTotal, currency.value), line.node);
             if (warning) issue ||= warning;
@@ -185,8 +188,8 @@
         }
         const enteredDiscount = cents(discount?.value.trim() || '0');
         if (lines.length && !issue) {
-            if (subtotal > maximum) issue = 'Le montant dépasse la limite d’une vente.';
-            else if (enteredDiscount == null || enteredDiscount > subtotal) issue = 'La remise doit être un montant valide inférieur ou égal au sous-total.';
+            if (subtotal > maximum) issue = t('Le montant dépasse la limite d’une vente.', 'The amount exceeds the limit for a single sale.');
+            else if (enteredDiscount == null || enteredDiscount > subtotal) issue = t('La remise doit être un montant valide inférieur ou égal au sous-total.', 'The discount must be a valid amount, less than or equal to the subtotal.');
         }
         const total = issue ? null : subtotal - (lines.length ? enteredDiscount : 0n);
         expected.value = lines.length && total != null ? decimalInput(total) : '';
@@ -199,14 +202,14 @@
         find('[data-pos-adjustments]').hidden = !lines.length || enteredDiscount == null || enteredDiscount === 0n;
         text('[data-pos-subtotal]', total == null ? '—' : display(subtotal, currency.value));
         text('[data-pos-discount-value]', total == null ? '—' : `−${display(enteredDiscount ?? 0n, currency.value)}`);
-        text('[data-pos-client-label]', (client?.value && client.selectedOptions[0]?.textContent) || clientName.value.trim() || 'Client de passage');
+        text('[data-pos-client-label]', (client?.value && client.selectedOptions[0]?.textContent) || clientName.value.trim() || t('Client de passage', 'Walk-in customer'));
         setPaymentFields();
         const selected = mode();
         const payment = lines.length && total != null ? paymentPreview(total, selected, deposit.value,
-            cash.hidden || !cash.open ? '' : tendered.value) : { balance: null, change: null, error: null };
+            cash.hidden || !cash.open ? '' : tendered.value, copy) : { balance: null, change: null, error: null };
         const requiresClient = payment.balance != null && payment.balance > 0n;
         issue ||= payment.error || '';
-        if (requiresClient && !client?.value && !clientName.value.trim()) issue ||= 'Indiquez un client pour suivre le reste à régler.';
+        if (requiresClient && !client?.value && !clientName.value.trim()) issue ||= t('Indiquez un client pour suivre le reste à régler.', 'Select a customer to track the remaining balance.');
         find('[data-pos-balance-row]').hidden = !lines.length || selected === 'Full' || payment.balance == null;
         text('[data-pos-balance]', payment.balance == null ? '—' : display(payment.balance, currency.value));
         text('[data-pos-change]', payment.change == null ? '—' : display(payment.change, currency.value));
@@ -217,15 +220,15 @@
         text('[data-pos-message]', message);
         const ready = lines.length > 0 && !issue;
         submit.disabled = !ready || !!form.dataset.submitted;
-        text('[data-pos-submit-label]', form.dataset.submitted ? 'Enregistrement…'
-            : selected === 'Unpaid' ? 'Enregistrer à crédit' : selected === 'Partial' ? 'Enregistrer l’acompte' : 'Encaisser');
+        text('[data-pos-submit-label]', form.dataset.submitted ? t('Enregistrement…', 'Saving…')
+            : selected === 'Unpaid' ? t('Enregistrer à crédit', 'Save on credit') : selected === 'Partial' ? t('Enregistrer l’acompte', 'Save the deposit') : t('Encaisser', 'Take payment'));
         updateTiles();
         return ready;
     }
 
     function addProduct(product) {
         if (!canAdd(product)) {
-            catalogNotice('Impossible d’ajouter cet article : vérifiez le stock, la quantité ou la devise.');
+            catalogNotice(t('Impossible d’ajouter cet article : vérifiez le stock, la quantité ou la devise.', 'This item cannot be added: check the stock, the quantity or the currency.'));
             return false;
         }
         const line = lines.find(item => item.id === product.id);
@@ -233,7 +236,7 @@
         else { appendLine(product.id, '1'); reindex(); }
         catalogNotice('');
         update();
-        announce(`${product.name} ajouté. ${articleCount(quantities.get(product.id))} de ce produit au panier.`);
+        announce(english ? `${product.name} added. ${quantities.get(product.id)} of this product in the basket.` : `${product.name} ajouté. ${articleCount(quantities.get(product.id))} de ce produit au panier.`);
         return true;
     }
 
@@ -265,7 +268,7 @@
         event.preventDefault();
         const product = quickMatch(matches, search.value);
         if (product && addProduct(product)) { search.value = ''; newSearch(); }
-        else if (!product && search.value.trim()) catalogNotice(matches.length ? 'Plusieurs articles correspondent. Choisissez un article.' : 'Aucun article ne correspond à cette recherche.');
+        else if (!product && search.value.trim()) catalogNotice(matches.length ? t('Plusieurs articles correspondent. Choisissez un article.', 'Several items match. Choose one item.') : t('Aucun article ne correspond à cette recherche.', 'No item matches this search.'));
     });
     cart.addEventListener('click', event => {
         const button = event.target.closest('button');
@@ -279,7 +282,7 @@
             update();
             (lines[index] || lines.at(-1))?.remove.focus();
             if (!lines.length) find('#pos-ticket-title').focus({ preventScroll: true });
-            announce(`${line.product?.name || 'Article'} retiré du panier.`);
+            announce(english ? `${line.product?.name || 'Item'} removed from the basket.` : `${line.product?.name || 'Article'} retiré du panier.`);
         } else if (button === line.more || button === line.less) {
             const next = quantity(line.input.value) + Number(button.dataset.posAdjust);
             if (next < 1 || next > 100000 || button.disabled) return;
@@ -322,7 +325,7 @@
             const changedAmounts = (discount && discount.value !== '' && cents(discount.value) !== 0n) || deposit.value || tendered.value;
             if (discount) discount.value = '0';
             deposit.value = tendered.value = '';
-            currencyNotice = changedAmounts ? 'Devise modifiée : les montants saisis ont été réinitialisés.' : '';
+            currencyNotice = changedAmounts ? t('Devise modifiée : les montants saisis ont été réinitialisés.', 'Currency changed: the amounts you entered were reset.') : '';
             previousCurrency = currency.value;
         }
         if (event.target.matches('input[name="PaymentMode"]') && mode() !== 'Full' && !client?.value && !clientName.value.trim()) options.open = true;

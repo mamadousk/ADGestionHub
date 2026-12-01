@@ -22,8 +22,8 @@ public enum StaffPermission
     Profit = 1 << 8
 }
 
-public sealed record StaffFeature(string Code, StaffPermission Permission, string Name, string Description, string Icon, bool Sensitive = false);
-public sealed record StaffProfile(string Name, string Description, string Icon, StaffPermission Permissions);
+public sealed record StaffFeature(string Code, StaffPermission Permission, string Name, string Description, string Icon, bool Sensitive = false, string? NameEn = null, string? DescriptionEn = null);
+public sealed record StaffProfile(string Name, string Description, string Icon, StaffPermission Permissions, string? NameEn = null, string? DescriptionEn = null);
 
 public static class StaffAccessRules
 {
@@ -49,34 +49,53 @@ public static class StaffAccessRules
 
     public static IReadOnlyList<StaffFeature> Features { get; } = Array.AsReadOnly(new StaffFeature[]
     {
-        new(Sell, StaffPermission.Sell, "Réaliser des ventes", "Utiliser la caisse et imprimer les reçus de ses propres ventes.", "shopping-bag"),
-        new(SalesHistory, StaffPermission.SalesHistory, "Historique des ventes", "Consulter les ventes et reçus de toute l’entreprise, avec leurs montants.", "receipt", true),
-        new(Catalogue, StaffPermission.Catalogue, "Catalogue et stock", "Consulter les produits, les quantités et les mouvements, sans prix d’achat.", "package"),
-        new(Clients, StaffPermission.Clients, "Répertoire clients", "Consulter, créer et modifier les fiches clients, et les sélectionner en caisse.", "users"),
-        new(SalePayments, StaffPermission.SalePayments, "Règlements sur ventes", "Enregistrer un versement après la vente. Nécessite l’historique des ventes.", "wallet"),
-        new(Expenses, StaffPermission.Expenses, "Dépenses", "Saisir et consulter les dépenses, sans les corriger ni les supprimer.", "wallet", true),
-        new(Dashboard, StaffPermission.Dashboard, "Tableau de bord", "Voir le chiffre d’affaires et les tendances des ventes de l’entreprise.", "layout-dashboard", true),
-        new(Reports, StaffPermission.Reports, "Rapports et exports", "Consulter et exporter les chiffres, dont les dépenses, créances et coûts de stock.", "bar-chart-3", true),
-        new(Profit, StaffPermission.Profit, "Voir les bénéfices", "Voir le bénéfice dans les rubriques autorisées. Nécessite le tableau de bord, l’historique des ventes ou les rapports.", "bar-chart-3", true)
+        new(Sell, StaffPermission.Sell, "Réaliser des ventes", "Utiliser la caisse et imprimer les reçus de ses propres ventes.", "shopping-bag",
+            NameEn: "Make sales", DescriptionEn: "Use the till and print receipts for their own sales."),
+        new(SalesHistory, StaffPermission.SalesHistory, "Historique des ventes", "Consulter les ventes et reçus de toute l’entreprise, avec leurs montants.", "receipt", true,
+            NameEn: "Sales history", DescriptionEn: "View the whole business’s sales and receipts, with their amounts."),
+        new(Catalogue, StaffPermission.Catalogue, "Catalogue et stock", "Consulter les produits, les quantités et les mouvements, sans prix d’achat.", "package",
+            NameEn: "Catalogue and stock", DescriptionEn: "View products, quantities and movements, without purchase prices."),
+        new(Clients, StaffPermission.Clients, "Répertoire clients", "Consulter, créer et modifier les fiches clients, et les sélectionner en caisse.", "users",
+            NameEn: "Customer directory", DescriptionEn: "View, create and edit customer records, and pick them at the till."),
+        new(SalePayments, StaffPermission.SalePayments, "Règlements sur ventes", "Enregistrer un versement après la vente. Nécessite l’historique des ventes.", "wallet",
+            NameEn: "Payments on sales", DescriptionEn: "Record a payment after the sale. Requires sales history."),
+        new(Expenses, StaffPermission.Expenses, "Dépenses", "Saisir et consulter les dépenses, sans les corriger ni les supprimer.", "wallet", true,
+            NameEn: "Expenses", DescriptionEn: "Enter and view expenses, without correcting or deleting them."),
+        new(Dashboard, StaffPermission.Dashboard, "Tableau de bord", "Voir le chiffre d’affaires et les tendances des ventes de l’entreprise.", "layout-dashboard", true,
+            NameEn: "Dashboard", DescriptionEn: "See the business’s revenue and sales trends."),
+        new(Reports, StaffPermission.Reports, "Rapports et exports", "Consulter et exporter les chiffres, dont les dépenses, créances et coûts de stock.", "bar-chart-3", true,
+            NameEn: "Reports and exports", DescriptionEn: "View and export figures, including expenses, receivables and stock costs."),
+        new(Profit, StaffPermission.Profit, "Voir les bénéfices", "Voir le bénéfice dans les rubriques autorisées. Nécessite le tableau de bord, l’historique des ventes ou les rapports.", "bar-chart-3", true,
+            NameEn: "View profit", DescriptionEn: "See profit in the sections allowed. Requires the dashboard, sales history or reports.")
     });
 
     public static IReadOnlyList<StaffProfile> Profiles { get; } = Array.AsReadOnly(new StaffProfile[]
     {
-        new("Caisse uniquement", "Ventes et reçus personnels, sans historique global ni chiffre d’affaires.", "shopping-bag", Cashier),
-        new("Vente et stock", "La caisse, le catalogue en lecture seule et le répertoire clients.", "package", SalesAndStock),
-        new("Responsable des ventes", "Ventes, clients, stock, règlements et chiffre d’affaires.", "bar-chart-3", SalesLead)
+        new("Caisse uniquement", "Ventes et reçus personnels, sans historique global ni chiffre d’affaires.", "shopping-bag", Cashier,
+            "Till only", "Own sales and receipts, without global history or revenue."),
+        new("Vente et stock", "La caisse, le catalogue en lecture seule et le répertoire clients.", "package", SalesAndStock,
+            "Sales and stock", "The till, the catalogue in read-only mode and the customer directory."),
+        new("Responsable des ventes", "Ventes, clients, stock, règlements et chiffre d’affaires.", "bar-chart-3", SalesLead,
+            "Sales lead", "Sales, customers, stock, payments and revenue.")
     });
 
     public static bool Has(this StaffPermission granted, StaffPermission required) => (granted & required) == required;
 
     public static IEnumerable<string> Codes(StaffPermission permissions) => Features.Where(feature => permissions.Has(feature.Permission)).Select(feature => feature.Code);
 
-    public static string ProfileName(StaffPermission permissions) => permissions switch
+    public static string ProfileName(StaffPermission permissions, bool english = false) => permissions switch
     {
-        StaffPermission.None => "Aucun accès métier",
-        Legacy => "Équipe polyvalente",
-        _ => Profiles.FirstOrDefault(profile => profile.Permissions == permissions)?.Name ?? "Sur mesure"
+        StaffPermission.None => english ? "No business access" : "Aucun accès métier",
+        Legacy => english ? "Multi-skilled team" : "Équipe polyvalente",
+        _ => Profiles.FirstOrDefault(profile => profile.Permissions == permissions) is { } profile
+            ? (english ? profile.NameEn ?? profile.Name : profile.Name)
+            : english ? "Custom" : "Sur mesure"
     };
+
+    public static string FeatureName(this StaffFeature feature, bool english = false) => english ? feature.NameEn ?? feature.Name : feature.Name;
+    public static string FeatureDescription(this StaffFeature feature, bool english = false) => english ? feature.DescriptionEn ?? feature.Description : feature.Description;
+    public static string DisplayName(this StaffProfile profile, bool english = false) => english ? profile.NameEn ?? profile.Name : profile.Name;
+    public static string DisplayDescription(this StaffProfile profile, bool english = false) => english ? profile.DescriptionEn ?? profile.Description : profile.Description;
 
     // NULL is reserved for accounts created before configurable access. An explicit zero never falls back.
     public static StaffPermission FromStored(int? mask)

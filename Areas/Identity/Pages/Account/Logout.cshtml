@@ -1,7 +1,7 @@
 ﻿@page
 @model LogoutModel
 @{
-    ViewData["Title"] = "Déconnexion";
+    ViewData["Title"] = L["Nav.Logout"];
 }
 
 <div class="mt-5">
@@ -11,16 +11,16 @@
             if (User.Identity?.IsAuthenticated ?? false)
             {
                 <div class="card shadow-sm p-4 mt-4">
-                    <p>Voulez-vous vraiment vous déconnecter de AdGestionHub ?</p>
+                    <p>@L.T("Voulez-vous vraiment vous déconnecter de AdGestionHub ?", "Do you really want to sign out of AdGestionHub?")</p>
                     <form class="form-inline justify-content-center" asp-area="Identity" asp-page="/Account/Logout" method="post">
-                        <button type="submit" class="btn btn-danger btn-lg">Confirmer la déconnexion</button>
+                        <button type="submit" class="btn btn-danger btn-lg">@L.T("Confirmer la déconnexion", "Confirm sign out")</button>
                     </form>
                 </div>
             }
             else
             {
                 <div class="alert alert-success mt-4">
-                    <p class="mb-0">Vous avez été déconnecté avec succès. <a asp-page="/Account/Login">Cliquez ici pour vous reconnecter.</a></p>
+                    <p class="mb-0">@L.T("Vous avez été déconnecté avec succès.", "You have been signed out.") <a asp-page="/Account/Login">@L.T("Cliquez ici pour vous reconnecter.", "Click here to sign in again.")</a></p>
                 </div>
             }
         }

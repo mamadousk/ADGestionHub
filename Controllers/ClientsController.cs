@@ -9,7 +9,8 @@ using Microsoft.EntityFrameworkCore;
 namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = StaffAccessRules.Clients)]
-public sealed class ClientsController(ApplicationDbContext db, IBoutiqueService boutiques, CommerceWriter writer, StaffAccess access, OperationJournal journal) : Controller
+public sealed class ClientsController(ApplicationDbContext db, IBoutiqueService boutiques, CommerceWriter writer, StaffAccess access, OperationJournal journal,
+    IAppLocalizer localizer) : Controller
 {
     public async Task<IActionResult> Index(string? search)
     {
@@ -79,12 +80,12 @@ public sealed class ClientsController(ApplicationDbContext db, IBoutiqueService 
                 await writer.AuditAsync(shop, $"Suppression de la fiche client #{id}");
                 return true;
             });
-            TempData["SuccessMessage"] = "Client supprimé.";
+            TempData["SuccessMessage"] = localizer.T("Client supprimé.", "Customer deleted.");
             return RedirectToAction(nameof(Index));
         }
         catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
         catch (CommerceNotFoundException) { return NotFound(); }
-        catch (DbUpdateException) { TempData["ErrorMessage"] = "La fiche ne peut pas être supprimée car elle est liée à un document."; }
+        catch (DbUpdateException) { TempData["ErrorMessage"] = localizer.T("La fiche ne peut pas être supprimée car elle est liée à un document.", "This record cannot be deleted because it is linked to a document."); }
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -113,7 +114,7 @@ public sealed class ClientsController(ApplicationDbContext db, IBoutiqueService 
                         OperationSubject.Client, contact.Id);
                     return contact;
                 });
-                TempData["SuccessMessage"] = "Fiche client enregistrée.";
+                TempData["SuccessMessage"] = localizer.T("Fiche client enregistrée.", "Customer record saved.");
                 return RedirectToAction(nameof(Details), new { id = client.Id });
             }
             catch (CommerceNotFoundException) { return NotFound(); }

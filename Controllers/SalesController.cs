@@ -11,7 +11,8 @@ namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = "ShopMember")]
 public sealed class SalesController(ApplicationDbContext db, IBoutiqueService boutiques, ITenantContextService tenant,
-    CommerceOperations commerce, IPdfReportService pdf, StaffAccess access, OperationJournal journal) : TradeController(db, boutiques, tenant)
+    CommerceOperations commerce, IPdfReportService pdf, StaffAccess access, OperationJournal journal,
+    IAppLocalizer localizer) : TradeController(db, boutiques, tenant)
 {
     [Authorize(Policy = StaffAccessRules.SalesHistory)]
     public async Task<IActionResult> Index()
@@ -84,7 +85,8 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
         var settings = (await Tenant.GetContextAsync()).Settings;
         var logo = await Db.StoreLogos.AsNoTracking().Where(l => l.BoutiqueId == shop).Select(l => l.Png).SingleOrDefaultAsync();
         if (string.Equals(format, "pdf", StringComparison.OrdinalIgnoreCase))
-            return File(pdf.SalePdf(sale, settings, logo), "application/pdf", $"vente-{sale.Id}.pdf");
+            return File(pdf.SalePdf(sale, settings, logo, localizer.IsEnglish), "application/pdf",
+                $"{(localizer.IsEnglish ? "sale" : "vente")}-{sale.Id}.pdf");
         ViewData["StoreSettings"] = settings;
         if (logo != null) ViewData["LogoDataUrl"] = StoreLogoImages.DataUrl(logo);
         return View(sale);
@@ -105,7 +107,7 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
         try
         {
             if (await commerce.CancelSaleAsync(shop, id, reason))
-                TempData["SuccessMessage"] = "Vente annulée. Les quantités ont été remises en stock.";
+                TempData["SuccessMessage"] = localizer.T("Vente annulée. Les quantités ont été remises en stock.", "Sale voided. The quantities were returned to stock.");
         }
         catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
         catch (CommerceNotFoundException) { return NotFound(); }

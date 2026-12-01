@@ -1,6 +1,6 @@
 @model IEnumerable<AdGestionHub.Models.UserFeedback>
 @{
-    ViewData["Title"] = "Marketing & Feedback";
+    ViewData["Title"] = L.T("Marketing et retours", "Marketing & feedback");
     var waitingList = (ViewBag.WaitingList as IEnumerable<AdGestionHub.Models.WaitingListPro>)?.ToList()
                       ?? new List<AdGestionHub.Models.WaitingListPro>();
     var feedbacks = Model?.ToList() ?? new List<AdGestionHub.Models.UserFeedback>();
@@ -8,7 +8,7 @@
 
 <div class="page-heading dash-heading flowhub-header mb-4">
     <div>
-        <p class="section-eyebrow">Marketing &amp; retours</p>
+        <p class="section-eyebrow">@L.T("Marketing et retours", "Marketing & feedback")</p>
         <h1>@L.T("Suivi des inscriptions Pro & avis", "Pro Signups & User Feedback")</h1>
         <p class="num">@waitingList.Count @L.T("lead(s)", "lead(s)") · @feedbacks.Count @L.T("avis", "review(s)")</p>
     </div>

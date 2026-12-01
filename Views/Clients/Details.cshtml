@@ -2,12 +2,13 @@
 @{
     ViewData["Title"] = Model.Contact.Name;
     var authors = ViewData["ClientAuthors"] as IReadOnlyDictionary<int, OperationAuthor>;
+    var deleteConfirm = L.T("Supprimer cette fiche client ?", "Delete this customer record?");
 }
 <div class="page-heading">
-    <div><p class="section-eyebrow"><a asp-action="Index">Clients</a></p><h1>@Model.Contact.Name</h1><p>@(Model.Contact.Phone ?? "Sans téléphone") · @(Model.Contact.Email ?? "Sans e-mail")</p>
+    <div><p class="section-eyebrow"><a asp-action="Index">@L["Nav.Clients"]</a></p><h1>@Model.Contact.Name</h1><p>@(Model.Contact.Phone ?? L.T("Sans téléphone", "No phone")) · @(Model.Contact.Email ?? L.T("Sans e-mail", "No email"))</p>
         @if (Model.Contact.Address != null) { <p>@Model.Contact.Address</p> }
         <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(Model.Contact.Id))" /></div>
-    <a asp-action="Edit" asp-route-id="@Model.Contact.Id" class="btn btn-secondary-outline">Modifier la fiche</a>
+    <a asp-action="Edit" asp-route-id="@Model.Contact.Id" class="btn btn-secondary-outline">@L.T("Modifier la fiche", "Edit record")</a>
 </div>
 @if ((await StaffCtx.CurrentAsync()).Has(StaffPermission.SalesHistory))
 {
@@ -15,5 +16,5 @@
 }
 @if (Model.Documents.Count == 0 && User.IsInRole("Admin"))
 {
-    <form asp-action="Delete" asp-route-id="@Model.Contact.Id" method="post" onsubmit="return confirm('Supprimer cette fiche client ?')"><button type="submit" class="btn btn-danger-outline">Supprimer la fiche</button></form>
+    <form asp-action="Delete" asp-route-id="@Model.Contact.Id" method="post" onsubmit="return confirm('@deleteConfirm')"><button type="submit" class="btn btn-danger-outline">@L.T("Supprimer la fiche", "Delete record")</button></form>
 }

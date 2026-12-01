@@ -1,15 +1,15 @@
 @{
-    ViewData["Title"] = "Votre espace";
+    ViewData["Title"] = L.T("Votre espace", "Your workspace");
 }
 <div class="page-heading dash-heading flowhub-header">
     <div>
-        <p class="section-eyebrow">Équipe</p>
-        <h1>Votre espace</h1>
+        <p class="section-eyebrow">@L["Nav.Staff"]</p>
+        <h1>@L.T("Votre espace", "Your workspace")</h1>
     </div>
 </div>
 <section class="panel-card empty-panel flowhub-panel">
     <div class="metric-icon orange-soft mb-3">@LucideIcons.Svg("lock", 21)</div>
-    <h2 class="h5">Aucun accès métier attribué</h2>
-    <p class="text-slate">Votre compte est actif, mais aucune fonctionnalité ne vous a été attribuée. Contactez votre administrateur si vous pensez qu’il manque un accès.</p>
-    <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-secondary-outline">Mon profil</a>
+    <h2 class="h5">@L.T("Aucun accès métier attribué", "No business access assigned")</h2>
+    <p class="text-slate">@L.T("Votre compte est actif, mais aucune fonctionnalité ne vous a été attribuée. Contactez votre administrateur si vous pensez qu’il manque un accès.", "Your account is active, but no feature has been assigned to you. Contact your administrator if you think an access is missing.")</p>
+    <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-secondary-outline">@L["Nav.Profile"]</a>
 </section>
