@@ -22,7 +22,7 @@ public sealed class LocalizedModelStateFilter(IAppLocalizer localizer) : IResult
                 var translated = UiTranslation.ToEnglish(error.ErrorMessage);
                 if (translated == error.ErrorMessage) continue;
                 errors.RemoveAt(index);
-                errors.Insert(index, new ModelError(translated, error.Exception));
+                errors.Insert(index, error.Exception is null ? new ModelError(translated) : new ModelError(error.Exception, translated));
             }
         }
     }

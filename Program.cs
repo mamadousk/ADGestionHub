@@ -143,10 +143,11 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-    options.Filters.Add<LocalizedModelStateFilter>();
     options.ModelBinderProviders.Insert(0, new FlexibleDecimalModelBinderProvider());
 });
-builder.Services.AddRazorPages(options => options.Filters.Add<LocalizedModelStateFilter>());
+// Applies to MVC views and Razor Pages: English pages get English validation messages.
+builder.Services.Configure<MvcOptions>(options => options.Filters.Add<LocalizedModelStateFilter>());
+builder.Services.AddRazorPages();
 
 // --- SÉCURITÉ HSTS ---
 builder.Services.AddHsts(options =>
