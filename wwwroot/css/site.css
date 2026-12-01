@@ -2869,6 +2869,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     color:#585A63;
 }
 .saasify-plan-card--featured .saasify-plan-price span { color:#D8D6DA; }
+/* The billing switch shows one price block at a time; display:flex above must not win. */
+[data-price-for][hidden] { display:none !important; }
 .saasify-plan-cta {
     min-height:46px;
     font-weight:750;
