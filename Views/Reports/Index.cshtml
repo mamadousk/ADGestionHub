@@ -11,7 +11,7 @@
     var exported = new[] { ("pdf", "PDF"), ("xlsx", "Excel"), ("csv", "CSV") };
 }
 <div class="page-heading">
-    <div><p class="section-eyebrow">Pilotage</p><h1>Rapports d’activité</h1><p>Consultez et exportez les chiffres de l’entreprise sur une période.</p></div>
+    <div><p class="section-eyebrow">@L.T("Pilotage", "Management")</p><h1>@L.T("Rapports d’activité", "Activity reports")</h1><p>@L.T("Consultez et exportez les chiffres de l’entreprise sur une période.", "Review and export the business figures for a period.")</p></div>
     <div class="d-flex flex-wrap gap-2">
         @foreach (var (format, label) in exported) { <a asp-action="Export" asp-route-format="@format" asp-route-startDate="@from" asp-route-endDate="@to" asp-route-currency="@Model.Currency" class="btn @(format == "pdf" ? "btn-accent" : "btn-secondary-outline")">@label</a> }
     </div>
@@ -19,35 +19,33 @@
 <partial name="_PeriodFilter" model="Model" />
 <div class="metric-grid flowhub-kpi-grid mb-4">
     @foreach (var item in new (string Label, decimal Value, string Icon, string Tone)[] {
-        ("Chiffre d’affaires", Model.Revenue, "bar-chart-3", "orange"),
-        ("Ventes", Model.Invoiced, "receipt", "orange-soft"),
-        ("Recettes encaissées", Model.Received, "wallet", "green"),
-        ("Dépenses", Model.Expensed, "wallet", "orange"),
-        ("Créances à la clôture", Model.Receivables, "clock", "amber")
+        (L.T("Chiffre d’affaires", "Revenue"), Model.Revenue, "bar-chart-3", "orange"),
+        (L.T("Ventes", "Sales"), Model.Invoiced, "receipt", "orange-soft"),
+        (L.T("Recettes encaissées", "Cash collected"), Model.Received, "wallet", "green"),
+        (L.T("Dépenses", "Expenses"), Model.Expensed, "wallet", "orange"),
+        (L.T("Créances à la clôture", "Receivables at close"), Model.Receivables, "clock", "amber")
     })
     {
         <article class="panel-card metric-tile flowhub-kpi-card">
-            <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble @item.Tone">@LucideIcons.Svg(item.Icon, 19)</span></div>
-            <div class="metric-title"><h2 class="h6 mb-0">@item.Label</h2></div>
+            <div class="metric-title"><span class="metric-icon @item.Tone">@LucideIcons.Svg(item.Icon, 18)</span><h2 class="h6 mb-0">@item.Label</h2></div>
             <strong class="metric-value num">@Display(item.Value)</strong>
         </article>
     }
     @if (Model.Profit is { } profit)
     {
         <article class="panel-card metric-tile flowhub-kpi-card">
-            <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble green">@LucideIcons.Svg("trending-up", 19)</span></div>
-            <div class="metric-title"><h2 class="h6 mb-0">Bénéfice</h2></div>
+            <div class="metric-title"><span class="metric-icon green">@LucideIcons.Svg("trending-up", 18)</span><h2 class="h6 mb-0">@L.T("Bénéfice", "Profit")</h2></div>
             <strong class="metric-value num">@(profit.Total is decimal amount ? Display(amount) : "—")</strong>
             <small>@profit.Note</small>
         </article>
     }
 </div>
 <div class="dashboard-columns report-pair mb-3">
-    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">Ventes de la période</h2><p class="text-slate small mb-0">Toutes devises · totaux de la période et exports en @Model.Currency</p></div>
-        @if (operations.Sales.Count == 0) { <p class="text-slate px-3 pb-3 mb-0">Aucune vente pour la période.</p> }
+    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">@L.T("Ventes de la période", "Sales in the period")</h2><p class="text-slate small mb-0">@L.T("Toutes devises · totaux de la période et exports en", "All currencies · period totals and exports in") @Model.Currency</p></div>
+        @if (operations.Sales.Count == 0) { <p class="text-slate px-3 pb-3 mb-0">@L.T("Aucune vente pour la période.", "No sale for the period.")</p> }
         else
         {
-            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>Vente</th><th>Client</th><th class="text-end">Total</th></tr></thead><tbody>
+            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>@L.T("Vente", "Sale")</th><th>@L.T("Client", "Customer")</th><th class="text-end">@L.T("Total", "Total")</th></tr></thead><tbody>
                 @foreach (var sale in operations.Sales)
                 {
                     <tr>
@@ -56,49 +54,49 @@
                             else { <span>@sale.Number</span> }
                             <div class="text-slate small">@sale.SaleDate.ToString("dd/MM/yyyy")</div>
                             <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(sale.CreatedByUserId ?? string.Empty))" />
-                            @if (sale.IsCancelled) { <span class="status-pill danger">Annulée</span> }
+                            @if (sale.IsCancelled) { <span class="status-pill danger">@L.T("Annulée", "Voided")</span> }
                         </td>
-                        <td>@(sale.CustomerName ?? "Client de passage")</td>
+                        <td>@(sale.CustomerName ?? L.T("Client de passage", "Walk-in customer"))</td>
                         <td class="text-end text-nowrap">@Money.Display(sale.FinalPrice, sale.CurrencyCode)</td>
                     </tr>
                 }
             </tbody></table></div>
         }
     </section>
-    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">Produits les plus vendus</h2><p class="text-slate small mb-0">Ventes en @Model.Currency</p></div>
-        @if (!Model.TopProducts.Any()) { <p class="px-3 pb-3 text-slate mb-0">Aucun produit vendu sur la période.</p> }
+    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">@L.T("Produits les plus vendus", "Best-selling products")</h2><p class="text-slate small mb-0">@L.T("Ventes en", "Sales in") @Model.Currency</p></div>
+        @if (!Model.TopProducts.Any()) { <p class="px-3 pb-3 text-slate mb-0">@L.T("Aucun produit vendu sur la période.", "No product sold in the period.")</p> }
         else
         {
-            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>Produit</th><th class="text-end">Unités vendues</th></tr></thead><tbody>
+            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>@L.T("Produit", "Product")</th><th class="text-end">@L.T("Unités vendues", "Units sold")</th></tr></thead><tbody>
                 @foreach (var product in Model.TopProducts) { <tr><td>@product.Name</td><td class="text-end">@product.Units</td></tr> }
             </tbody></table></div>
         }
     </section>
 </div>
 <div class="dashboard-columns report-pair mb-3">
-    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">État actuel du stock</h2><p class="text-slate small mb-0">Coût catalogue : @Money.Display(Model.StockValue, Model.Settings.PrimaryCurrencyCode)</p></div>
-        @if (Model.Stock.Count == 0) { <p class="px-3 pb-3 text-slate mb-0">Le catalogue est vide.</p> }
+    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">@L.T("État actuel du stock", "Current stock")</h2><p class="text-slate small mb-0">@L.T("Coût catalogue :", "Catalogue cost:") @Money.Display(Model.StockValue, Model.Settings.PrimaryCurrencyCode)</p></div>
+        @if (Model.Stock.Count == 0) { <p class="px-3 pb-3 text-slate mb-0">@L.T("Le catalogue est vide.", "The catalogue is empty.")</p> }
         else
         {
-            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>Produit</th><th class="text-end">Stock</th><th class="text-end">Valeur</th></tr></thead><tbody>
-                @foreach (var product in Model.Stock) { <tr><td>@if (permissions.Has(StaffPermission.Catalogue)) { <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">@product.Name</a> } else { <span>@product.Name</span> }@if (product.IsLow) { <div class="text-slate small">Sous le seuil</div> }</td><td class="text-end">@product.Quantity</td><td class="text-end text-nowrap">@Money.Display(product.Value, Model.Settings.PrimaryCurrencyCode)</td></tr> }
+            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>@L.T("Produit", "Product")</th><th class="text-end">@L.T("Stock", "Stock")</th><th class="text-end">@L.T("Valeur", "Value")</th></tr></thead><tbody>
+                @foreach (var product in Model.Stock) { <tr><td>@if (permissions.Has(StaffPermission.Catalogue)) { <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">@product.Name</a> } else { <span>@product.Name</span> }@if (product.IsLow) { <div class="text-slate small">@L.T("Sous le seuil", "Below threshold")</div> }</td><td class="text-end">@product.Quantity</td><td class="text-end text-nowrap">@Money.Display(product.Value, Model.Settings.PrimaryCurrencyCode)</td></tr> }
             </tbody></table></div>
         }
     </section>
     <section class="panel-card">
-        <div class="p-3 p-md-4"><h2 class="h6 mb-1">Créances clients</h2><p class="text-slate small mb-0">Soldes des documents au @Model.Period.End.ToString("dd/MM/yyyy") ; les paiements ultérieurs n’y sont pas inclus.</p></div>
+        <div class="p-3 p-md-4"><h2 class="h6 mb-1">@L.T("Créances clients", "Customer receivables")</h2><p class="text-slate small mb-0">@L.T("Soldes des documents au", "Document balances as of") @Model.Period.End.ToString("dd/MM/yyyy") ; @L.T("les paiements ultérieurs n’y sont pas inclus.", "later payments are not included.")</p></div>
         <partial name="_BalanceTable" model="balances" />
     </section>
 </div>
 <div class="dashboard-columns report-pair">
-    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">Encaissements</h2><p class="text-slate small mb-0">Toutes devises · date et devise réellement versées.</p></div>
-        @if (operations.Receipts.Count == 0) { <p class="px-3 pb-3 text-slate mb-0">Aucun règlement pour la période.</p> }
+    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">@L.T("Encaissements", "Receipts")</h2><p class="text-slate small mb-0">@L.T("Toutes devises · date et devise réellement versées.", "All currencies · actual payment date and currency.")</p></div>
+        @if (operations.Receipts.Count == 0) { <p class="px-3 pb-3 text-slate mb-0">@L.T("Aucun règlement pour la période.", "No payment for the period.")</p> }
         else
         {
-            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>Date</th><th>Type / moyen</th><th class="text-end">Montant</th></tr></thead><tbody>
+            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>@L.T("Date", "Date")</th><th>@L.T("Type / moyen", "Type / method")</th><th class="text-end">@L.T("Montant", "Amount")</th></tr></thead><tbody>
                 @foreach (var payment in operations.Receipts)
                 {
-                    var kind = payment.SaleId.HasValue ? "Vente" : payment.DebtId.HasValue ? "Créance manuelle" : "Recette diverse";
+                    var kind = payment.SaleId.HasValue ? L.T("Vente", "Sale") : payment.DebtId.HasValue ? L.T("Créance manuelle", "Manual receivable") : L.T("Recette diverse", "Other income");
                     <tr><td>@payment.RecordedAt.ToString("dd/MM/yyyy")</td><td>@kind<div class="small text-slate">@PaymentMeans.Display(payment.Method)</div>
                         <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(payment.CreatedByUserId ?? string.Empty))" />
                     </td><td class="text-end text-nowrap">@Money.Display(payment.Amount, payment.CurrencyCode)</td></tr>
@@ -106,11 +104,11 @@
             </tbody></table></div>
         }
     </section>
-    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">Dépenses de la période</h2><p class="text-slate small mb-0">Toutes devises</p></div>
-        @if (operations.Expenses.Count == 0) { <p class="px-3 pb-3 text-slate mb-0">Aucune dépense pour la période.</p> }
+    <section class="panel-card"><div class="p-3 p-md-4"><h2 class="h6 mb-1">@L.T("Dépenses de la période", "Expenses in the period")</h2><p class="text-slate small mb-0">@L.T("Toutes devises", "All currencies")</p></div>
+        @if (operations.Expenses.Count == 0) { <p class="px-3 pb-3 text-slate mb-0">@L.T("Aucune dépense pour la période.", "No expense for the period.")</p> }
         else
         {
-            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>Dépense</th><th>Catégorie</th><th class="text-end">Montant</th></tr></thead><tbody>
+            <div class="table-responsive"><table class="table table-ledger"><thead><tr><th>@L.T("Dépense", "Expense")</th><th>@L.T("Catégorie", "Category")</th><th class="text-end">@L.T("Montant", "Amount")</th></tr></thead><tbody>
                 @foreach (var expense in operations.Expenses)
                 {
                     <tr><td>@if (permissions.Has(StaffPermission.Expenses)) { <a asp-controller="Expenses" asp-action="Details" asp-route-id="@expense.Id">@expense.Description</a> }

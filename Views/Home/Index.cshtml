@@ -67,12 +67,12 @@
 }
 
 <div class="flowhub-dashboard">
-    <!-- EN-TÊTE STYLE FLOWHUB -->
+    <!-- EN-TÊTE ÉPURÉ -->
     <div class="page-heading dash-heading flowhub-header">
         <div>
-            <p class="section-eyebrow"><span class="tiny-dot"></span> Vue d’ensemble</p>
-            <h1>Tableau de bord</h1>
-            <p>Voici l’activité de <strong>@Model.Settings.StoreName</strong> sur la période sélectionnée.</p>
+            <p class="section-eyebrow">@L.T("Vue d’ensemble", "Overview")</p>
+            <h1>@L.T("Tableau de bord", "Dashboard")</h1>
+            <p>@L.T("Voici l’activité de", "Here is the activity of") <strong>@Model.Settings.StoreName</strong> @L.T("sur la période sélectionnée.", "for the selected period.")</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="flowhub-date-pill d-none d-md-inline-flex num">
@@ -86,7 +86,7 @@
             </button>
             @if (permissions.Has(StaffPermission.Sell))
             {
-                <a asp-controller="Sales" asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") Nouvelle vente</a>
+                <a asp-controller="Sales" asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") @L.T("Nouvelle vente", "New sale")</a>
             }
         </div>
     </div>
@@ -112,15 +112,15 @@
 
     <partial name="_PeriodFilter" model="Model" />
 
-    <!-- CARTES KPI STYLE FLOWHUB (ICÔNE EN HAUT EN CERCLE TINTÉ ORANGE, LIBELLÉ, VALEUR GRASSE, MÉTADONNÉES EN BAS) -->
+    <!-- CARTES KPI ÉPURÉES (PALETTE VESELTY : FOND BLANC, ICÔNES CARRéS ARRONDIS DISCRETS) -->
     <div class="metric-grid flowhub-kpi-grid mb-4">
         @foreach (var item in stats)
         {
             <article class="panel-card metric-tile flowhub-kpi-card">
-                <div class="flowhub-kpi-top">
-                    <span class="metric-icon flowhub-icon-bubble @item.Tone">@LucideIcons.Svg(item.Icon, 19)</span>
+                <div class="metric-title">
+                    <span class="metric-icon @item.Tone">@LucideIcons.Svg(item.Icon, 18)</span>
+                    <h2>@item.Label</h2>
                 </div>
-                <div class="metric-title"><h2>@item.Label</h2></div>
                 @if (item.Currency != null)
                 {
                     <strong class="metric-value num" data-dashboard-amount="@item.Currency">@item.Value</strong>
@@ -130,7 +130,6 @@
                     <strong class="metric-value num">@item.Value</strong>
                 }
                 <small class="flowhub-kpi-foot">
-                    <span class="flowhub-trend-dot" aria-hidden="true">@LucideIcons.Svg("trending-up", 13)</span>
                     <span>@item.Info
                         @if (item.DetailAmount is string detail)
                         {
@@ -147,8 +146,8 @@
         <section class="panel-card flowhub-panel p-3 p-md-4">
             <div class="d-flex flex-wrap justify-content-between gap-2 align-items-start mb-2">
                 <div>
-                    <h2 class="h6 mb-1">Évolution des ventes</h2>
-                    <p class="text-slate small mb-0">Montants des ventes par intervalle · @Model.Currency</p>
+                    <h2 class="h6 mb-1">@L.T("Évolution des ventes", "Sales trend")</h2>
+                    <p class="text-slate small mb-0">@L.T("Montants des ventes par intervalle", "Sales amounts per interval") · @Model.Currency</p>
                 </div>
                 <span class="status-pill orange-pill num">@Model.Period.Start.ToString("dd/MM") – @Model.Period.End.ToString("dd/MM")</span>
             </div>
@@ -156,8 +155,8 @@
             {
                 <div class="chart-empty">
                     <div class="metric-icon orange">@LucideIcons.Svg("bar-chart-3", 23)</div>
-                    <strong>Aucun montant vendu sur cette période</strong>
-                    <small>Le graphique se met à jour après vos ventes.</small>
+                    <strong>@L.T("Aucun montant vendu sur cette période", "No amount sold in this period")</strong>
+                    <small>@L.T("Le graphique se met à jour après vos ventes.", "The chart updates after your sales.")</small>
                 </div>
             }
             else
@@ -168,16 +167,16 @@
                         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
                             <defs>
                                 <linearGradient id="orangeAreaFill" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.24" />
-                                    <stop offset="100%" stop-color="#FF8A00" stop-opacity="0.0" />
+                                    <stop offset="0%" stop-color="#F87941" stop-opacity="0.22" />
+                                    <stop offset="100%" stop-color="#F9B095" stop-opacity="0.0" />
                                 </linearGradient>
                             </defs>
                             <polygon points="@string.Join(" ", svgAreaPoints)" fill="url(#orangeAreaFill)" />
-                            <polyline points="@string.Join(" ", svgPoints)" fill="none" stroke="#FF5A1F" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
+                            <polyline points="@string.Join(" ", svgPoints)" fill="none" stroke="#F87941" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </div>
                 }
-                <div class="trend-chart flowhub-trend-chart" style="--columns:@trend.Count" role="region" tabindex="0" aria-label="Graphique de l’évolution des ventes">
+                <div class="trend-chart flowhub-trend-chart" style="--columns:@trend.Count" role="region" tabindex="0" aria-label="@L.T("Graphique de l’évolution des ventes", "Sales trend chart")">
                     @foreach (var point in trend)
                     {
                         var height = (100m * point.Total / peak).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
@@ -189,9 +188,9 @@
                     }
                 </div>
                 <details class="mt-2 small">
-                    <summary class="fw-semibold">Voir les montants du graphique</summary>
+                    <summary class="fw-semibold">@L.T("Voir les montants du graphique", "See the chart amounts")</summary>
                     <table class="table table-ledger trend-values mb-0 mt-2">
-                        <thead><tr><th scope="col">Début de l’intervalle</th><th scope="col" class="text-end">Total des ventes</th></tr></thead>
+                        <thead><tr><th scope="col">@L.T("Début de l’intervalle", "Interval start")</th><th scope="col" class="text-end">@L.T("Total des ventes", "Total sales")</th></tr></thead>
                         <tbody>
                             @foreach (var point in trend)
                             {
@@ -208,19 +207,19 @@
             <section class="panel-card flowhub-panel p-3 p-md-4">
                 <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
                     <div>
-                        <h2 class="h6 mb-1">Alertes stock</h2>
-                        <p class="text-slate small mb-0">Quantités actuelles, hors filtre de période</p>
+                        <h2 class="h6 mb-1">@L.T("Alertes stock", "Stock alerts")</h2>
+                        <p class="text-slate small mb-0">@L.T("Quantités actuelles, hors filtre de période", "Current quantities, outside the period filter")</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <span class="status-pill @(low.Count > 0 ? "warning" : "success") num">@low.Count</span>
-                        <a asp-controller="Products" asp-action="Index" asp-route-status="low" class="flowhub-view-link">Voir le stock @LucideIcons.Svg("arrow-right", 14)</a>
+                        <a asp-controller="Products" asp-action="Index" asp-route-status="low" class="flowhub-view-link">@L.T("Voir le stock", "See stock") @LucideIcons.Svg("arrow-right", 14)</a>
                     </div>
                 </div>
                 @if (low.Count == 0)
                 {
                     <div class="flowhub-healthy-stock py-3">
                         <span class="metric-icon green mb-2">@LucideIcons.Svg("check", 19)</span>
-                        <p class="text-slate small mb-0">Aucun article sous son seuil d’alerte.</p>
+                        <p class="text-slate small mb-0">@L.T("Aucun article sous son seuil d’alerte.", "No item is below its alert threshold.")</p>
                     </div>
                 }
                 else
@@ -248,42 +247,47 @@
         }
     </div>
 
-    <!-- CHAÎNE D'OPÉRATIONS COMMERCIALE (STYLE SUPPLY CHAIN OVERVIEW DE FLOWHUB, AVEC VOS DONNÉES MÉTIER) -->
+    <!-- RÉSUMÉ OPÉRATIONNEL COMPACT EN GRILLE PROPRE (SANS PETITS CERCLES) -->
     @if (admin || canViewStock)
     {
         <section class="panel-card flowhub-panel flowhub-chain-panel p-3 p-md-4 mb-4" aria-label="Flux opérationnel de la boutique">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h2 class="h6 mb-0">Flux opérationnel de l’entreprise</h2>
-                <span class="status-pill @(low.Count == 0 ? "success" : "warning")">@(low.Count == 0 ? "Opérationnel" : $"{low.Count} alerte(s) stock")</span>
+                <h2 class="h6 mb-0">@L.T("Synthèse opérationnelle", "Operational summary")</h2>
+                <span class="status-pill @(low.Count == 0 ? "success" : "warning")">@(low.Count == 0 ? L.T("Opérationnel", "Up to date") : $"{low.Count} " + L.T("alerte(s) stock", "stock alert(s)"))</span>
             </div>
             <div class="flowhub-chain-steps">
                 @if (canViewStock)
                 {
                     <div class="flowhub-chain-node">
-                        <span class="flowhub-chain-circle orange">@LucideIcons.Svg("package", 20)</span>
-                        <strong>Catalogue</strong>
-                        <span class="num">@Model.Stock.Count article(s) · @Model.StockUnits u.</span>
+                        <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 18)</span>
+                        <div>
+                            <strong>@L.T("Catalogue", "Catalogue")</strong>
+                            <span class="num d-block">@Model.Stock.Count article(s) · @Model.StockUnits u.</span>
+                        </div>
                     </div>
-                    <span class="flowhub-chain-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 18)</span>
                 }
                 <div class="flowhub-chain-node">
-                    <span class="flowhub-chain-circle orange-soft">@LucideIcons.Svg("shopping-bag", 20)</span>
-                    <strong>Ventes période</strong>
-                    <span class="num">@Model.Sales.Count enregistrée(s)</span>
+                    <span class="metric-icon orange-soft">@LucideIcons.Svg("shopping-bag", 18)</span>
+                    <div>
+                        <strong>@L.T("Ventes période", "Period sales")</strong>
+                        <span class="num d-block">@Model.Sales.Count enregistrée(s)</span>
+                    </div>
                 </div>
                 @if (admin)
                 {
-                    <span class="flowhub-chain-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 18)</span>
                     <div class="flowhub-chain-node">
-                        <span class="flowhub-chain-circle green">@LucideIcons.Svg("wallet", 20)</span>
-                        <strong>Encaissements</strong>
-                        <span class="num" data-dashboard-amount="@Model.Currency">@Format(Model.Received)</span>
+                        <span class="metric-icon green">@LucideIcons.Svg("wallet", 18)</span>
+                        <div>
+                            <strong>@L.T("Encaissements", "Collections")</strong>
+                            <span class="num d-block" data-dashboard-amount="@Model.Currency">@Format(Model.Received)</span>
+                        </div>
                     </div>
-                    <span class="flowhub-chain-arrow" aria-hidden="true">@LucideIcons.Svg("arrow-right", 18)</span>
                     <div class="flowhub-chain-node">
-                        <span class="flowhub-chain-circle amber">@LucideIcons.Svg("clock", 20)</span>
-                        <strong>Créances ouvertes</strong>
-                        <span class="num" data-dashboard-amount="@Model.Currency">@Format(Model.Receivables)</span>
+                        <span class="metric-icon amber">@LucideIcons.Svg("clock", 18)</span>
+                        <div>
+                            <strong>@L.T("Créances ouvertes", "Open receivables")</strong>
+                            <span class="num d-block" data-dashboard-amount="@Model.Currency">@Format(Model.Receivables)</span>
+                        </div>
                     </div>
                 }
             </div>
@@ -298,30 +302,30 @@
             {
                 <section class="panel-card flowhub-panel p-3 p-md-4">
                     <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                        <h2 class="h6 mb-0">Suivi des règlements</h2>
+                        <h2 class="h6 mb-0">@L.T("Suivi des règlements", "Payment tracking")</h2>
                         <span class="flowhub-chip num">@Model.Currency</span>
                     </div>
                     <div class="flowhub-donut-wrap">
                         <div class="flowhub-donut" style="--donut-fill: @(collectedDeg)deg;" aria-hidden="true">
                             <div class="flowhub-donut-hole">
                                 <strong class="num">@Model.Sales.Count</strong>
-                                <small>Vente(s)</small>
+                                <small>@L.T("Vente(s)", "Sale(s)")</small>
                             </div>
                         </div>
                         <ul class="flowhub-donut-legend list-unstyled mb-0">
                             <li>
                                 <span class="legend-dot orange"></span>
-                                <span>Ventes encaissées</span>
+                                <span>@L.T("Ventes encaissées", "Sales collected")</span>
                                 <strong class="num ms-auto" data-dashboard-amount="@Model.Currency">@Format(Model.SalesReceipts)</strong>
                             </li>
                             <li>
                                 <span class="legend-dot amber"></span>
-                                <span>Créances fin de période</span>
+                                <span>@L.T("Créances fin de période", "Receivables at period end")</span>
                                 <strong class="num ms-auto" data-dashboard-amount="@Model.Currency">@Format(Model.Receivables)</strong>
                             </li>
                             <li>
                                 <span class="legend-dot slate"></span>
-                                <span>Dépenses période</span>
+                                <span>@L.T("Dépenses période", "Period expenses")</span>
                                 <strong class="num ms-auto" data-dashboard-amount="@Model.Currency">@Format(Model.Expensed)</strong>
                             </li>
                         </ul>
@@ -333,30 +337,30 @@
             {
                 <section class="panel-card flowhub-panel p-3 p-md-4">
                     <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                        <h2 class="h6 mb-0">Répartition du stock</h2>
-                        <a asp-controller="Products" asp-action="Index" class="flowhub-view-link">Catalogue @LucideIcons.Svg("arrow-right", 14)</a>
+                        <h2 class="h6 mb-0">@L.T("Répartition du stock", "Stock breakdown")</h2>
+                        <a asp-controller="Products" asp-action="Index" class="flowhub-view-link">@L.T("Catalogue", "Catalogue") @LucideIcons.Svg("arrow-right", 14)</a>
                     </div>
                     <div class="flowhub-donut-wrap">
                         <div class="flowhub-donut flowhub-donut--stock" style="--ok-end: @(okEndDeg)deg; --low-end: @(lowEndDeg)deg;" aria-hidden="true">
                             <div class="flowhub-donut-hole">
                                 <strong class="num">@Model.StockUnits</strong>
-                                <small>Unités</small>
+                                <small>@L.T("Unités", "Units")</small>
                             </div>
                         </div>
                         <ul class="flowhub-donut-legend list-unstyled mb-0">
                             <li>
                                 <span class="legend-dot green"></span>
-                                <span>Disponibles</span>
+                                <span>@L.T("Disponibles", "Available")</span>
                                 <strong class="num ms-auto">@okCount (@okPct.ToString("0")%)</strong>
                             </li>
                             <li>
                                 <span class="legend-dot orange"></span>
-                                <span>Sous le seuil</span>
+                                <span>@L.T("Sous le seuil", "Below threshold")</span>
                                 <strong class="num ms-auto">@lowOnlyCount</strong>
                             </li>
                             <li>
                                 <span class="legend-dot red"></span>
-                                <span>En rupture</span>
+                                <span>@L.T("En rupture", "Out of stock")</span>
                                 <strong class="num ms-auto">@outCount</strong>
                             </li>
                         </ul>
@@ -372,14 +376,14 @@
         <section class="panel-card flowhub-panel mb-2 overflow-hidden">
             <div class="p-3 p-md-4 d-flex flex-wrap justify-content-between gap-2 align-items-center border-bottom">
                 <div>
-                    <h2 class="h6 mb-1">Dernières ventes de la période</h2>
-                    <p class="text-slate small mb-0">Toutes devises · totaux de la période en @Model.Currency</p>
+                    <h2 class="h6 mb-1">@L.T("Dernières ventes de la période", "Latest sales in the period")</h2>
+                    <p class="text-slate small mb-0">@L.T("Toutes devises · totaux de la période en", "All currencies · period totals in") · @Model.Currency</p>
                 </div>
-                <a asp-controller="Sales" asp-action="Index" class="btn btn-secondary-outline btn-sm">Toutes les ventes @LucideIcons.Svg("arrow-right", 14)</a>
+                <a asp-controller="Sales" asp-action="Index" class="btn btn-secondary-outline btn-sm">@L.T("Toutes les ventes", "All sales") @LucideIcons.Svg("arrow-right", 14)</a>
             </div>
             @if (recent.Count == 0)
             {
-                <p class="text-slate px-3 px-md-4 py-4 mb-0">Aucune vente à afficher.</p>
+                <p class="text-slate px-3 px-md-4 py-4 mb-0">@L.T("Aucune vente à afficher.", "No sale to display.")</p>
             }
             else
             {
@@ -387,9 +391,9 @@
                     <table class="table table-ledger">
                         <thead>
                             <tr>
-                                <th scope="col">Vente</th>
-                                <th scope="col">Client</th>
-                                <th scope="col" class="text-end">Total</th>
+                                <th scope="col">@L.T("Vente", "Sale")</th>
+                                <th scope="col">@L.T("Client", "Customer")</th>
+                                <th scope="col" class="text-end">@L.T("Total", "Total")</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -407,12 +411,12 @@
                                                 <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(sale.CreatedByUserId ?? string.Empty))" />
                                                 @if (sale.IsCancelled)
                                                 {
-                                                    <span class="status-pill danger mt-1">Annulée</span>
+                                                    <span class="status-pill danger mt-1">@L.T("Annulée", "Voided")</span>
                                                 }
                                             </div>
                                         </div>
                                     </td>
-                                    <td>@(sale.CustomerName ?? "Client de passage")</td>
+                                    <td>@(sale.CustomerName ?? L.T("Client de passage", "Walk-in customer"))</td>
                                     <td class="text-end text-nowrap fw-bold num" data-dashboard-amount="@sale.CurrencyCode">@Money.Display(sale.FinalPrice, sale.CurrencyCode)</td>
                                 </tr>
                             }

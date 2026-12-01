@@ -1,4 +1,4 @@
-/* Scoped overrides — alignés sur le design system AD Gestion Hub (palette Orange #FF5A1F). */
+/* Scoped overrides — alignés sur le design system AD Gestion Hub (palette Persimmon #F87941 / Night Black #2F3035). */
 
 a.navbar-brand {
   white-space: normal;
@@ -11,38 +11,40 @@ a {
 }
 
 a:hover {
-  color: #9A3412;
+  color: #9E3E14;
 }
 
 .btn-primary {
-  color: #0F172A;
-  background: linear-gradient(135deg, #FF5A1F 0%, #FF8A00 100%);
-  border: 1px solid transparent;
-  box-shadow: 0 6px 20px rgba(255, 90, 31, 0.32);
+  color: #18191D;
+  background: #F87941;
+  background-image: linear-gradient(180deg, #F87941 0%, #F87941 100%);
+  border: 1px solid #F87941;
+  box-shadow: 0 6px 16px rgba(47, 48, 53, 0.14);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #FF6B35 0%, #FF9A3D 100%);
-  border-color: transparent;
+  background: #E96B33;
+  background-image: linear-gradient(180deg, #E96B33 0%, #E96B33 100%);
+  border-color: #E96B33;
   transform: translateY(-1px);
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #0F172A;
-  background: linear-gradient(135deg, #FF5A1F 0%, #FF8A00 100%);
+  color: #18191D;
+  background: #F87941;
   border-color: transparent;
 }
 
 .border-top {
-  border-top: 1px solid #EFE4DC;
+  border-top: 1px solid #E6E4E6;
 }
 
 .border-bottom {
-  border-bottom: 1px solid #EFE4DC;
+  border-bottom: 1px solid #E6E4E6;
 }
 
 .box-shadow {
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 14px rgba(47, 48, 53, 0.06);
 }
 
 button.accept-policy {

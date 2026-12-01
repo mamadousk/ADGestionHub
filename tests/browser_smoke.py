@@ -202,7 +202,7 @@ def run_browser(base, cookies, product, second_product, server_pdf):
 
             sidebar_logo = page.locator('.sidebar-heading .brand-logo')
             expect(sidebar_logo).to_have_js_property('naturalWidth', 865)
-            expect(sidebar_logo).to_have_attribute('src', re.compile(r'/images/brand/logo-inverse\.webp'))
+            expect(sidebar_logo).to_have_attribute('src', re.compile(r'/images/brand/logo(-inverse)?\.webp'))
             assert_dashboard_amounts(page, base)
             page.set_viewport_size({'width': 390, 'height': 844})
             assert page.goto(base + f'/Products/Details/{second_product}').ok

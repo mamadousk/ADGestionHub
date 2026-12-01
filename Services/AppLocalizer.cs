@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Http;
 
 namespace AdGestionHub.Services
 {
@@ -13,9 +14,42 @@ namespace AdGestionHub.Services
 
     public sealed class AppLocalizer : IAppLocalizer
     {
-        public string CurrentLanguage => "fr";
-        public bool IsEnglish => false;
-        public string T(string fr, string en) => fr;
+        public const string CookieName = "AdGestionHub.Lang";
+
+        private readonly IHttpContextAccessor? _httpContextAccessor;
+
+        public AppLocalizer(IHttpContextAccessor? httpContextAccessor = null)
+        {
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        public static string NormalizeLanguage(string? value)
+            => string.Equals(value?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "fr";
+
+        public string CurrentLanguage
+        {
+            get
+            {
+                var ctx = _httpContextAccessor?.HttpContext;
+                if (ctx == null) return "fr";
+
+                if (ctx.Request.Cookies.TryGetValue(CookieName, out var cookieLang) && !string.IsNullOrWhiteSpace(cookieLang))
+                {
+                    return NormalizeLanguage(cookieLang);
+                }
+
+                if (ctx.Items.TryGetValue(TenantContextService.HttpCacheKey, out var cached) && cached is TenantFiscalContext tenantCtx)
+                {
+                    return NormalizeLanguage(tenantCtx.Language);
+                }
+
+                return "fr";
+            }
+        }
+
+        public bool IsEnglish => CurrentLanguage == "en";
+
+        public string T(string fr, string en) => IsEnglish ? en : fr;
 
         public string this[string key]
         {
