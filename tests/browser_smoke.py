@@ -50,7 +50,7 @@ def assert_landing_entrances(page):
     # including content far from the animated illustration in the hero.
     targets = (
         '.public-topbar .public-nav', '#hero-title', '.marketing-hero .marketing-activity-line',
-        '#benefices .marketing-benefit', '#demo .marketing-demo-grid > li',
+        '#benefices .marketing-benefit', '#demo .marketing-film-chapters > li',
         '#fonctionnalites .marketing-feature', '.marketing-offer .marketing-currency > div',
         '#tarifs .marketing-plan', '#demarrage .marketing-steps > li', '#faq .marketing-faq-list > details',
         '.marketing-final a.btn', '.marketing-final .marketing-activity-line', '.public-footer .row > div',
@@ -276,7 +276,8 @@ def run_browser(base, cookies, product, second_product, server_pdf):
                 visitor.set_viewport_size({'width': width, 'height': height})
                 assert visitor.goto(base + '/').ok
 
-            expect(visitor.locator('#hero-title')).to_have_text('Pilotez votre entreprise, de la vente aux chiffres.')
+            expect(visitor.locator('#hero-title')).to_contain_text(
+                'Le logiciel qui dit combien vous encaissez.')
             preview = visitor.locator('.marketing-preview')
             expect(preview.locator('figcaption')).to_have_text('Aperçus illustrés · Données fictives')
             expect(preview.locator('figcaption').get_by_role('button')).to_have_count(0)
@@ -342,26 +343,39 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             expect(visitor.locator('#faq [data-test-entrance]')).to_have_count(0)
             assert visitor.evaluate('!document.getAnimations().some(a => a.animationName?.startsWith("marketing-"))')
 
+            # The film's anchor scrolls to the tour and its heading stays below the header.
+            visitor.get_by_role('link', name='Découvrir comment ça marche', exact=True).click()
+            assert urlparse(visitor.url).fragment == 'demo'
+            expect(visitor.get_by_role('heading', name='Voyez le logiciel travailler.')).to_be_in_viewport()
             visitor.set_viewport_size({'width': 320, 'height': 760})
             mobile = visitor.get_by_role('link', name='Agrandir la vue iPhone 18 Pro Max (nouvel onglet)', exact=True)
             with visitor.expect_popup() as mobile_tab:
                 mobile.press('Enter')
             mobile_tab.value.wait_for_url(base + '/images/demo/tableau-de-bord-mobile.webp')
             mobile_tab.value.close()
-            visitor.get_by_role('link', name='Voir la démo', exact=True).click()
-            assert urlparse(visitor.url).fragment == 'demo'
-            expect(visitor.get_by_role('heading', name='Une vente, quatre écrans.')).to_be_in_viewport()
-            gallery = visitor.locator('.marketing-demo-grid')
-            expect(gallery.locator('figure img')).to_have_count(4)
-            for image in gallery.locator('figure img').all():
-                image.scroll_into_view_if_needed()
-                expect(image).to_have_js_property('naturalWidth', 1160)
-            zoom = gallery.get_by_role('link', name='Agrandir l’aperçu : Enregistrer la vente (nouvel onglet)')
-            with visitor.expect_popup() as screenshot_tab:
-                zoom.press('Enter')
-            picture = screenshot_tab.value
-            picture.wait_for_url(base + '/images/demo/vente.webp')
-            picture.close()
+            # The only hero action is the free account; no second button.
+            hero_actions = visitor.locator('.marketing-hero .marketing-actions a')
+            expect(hero_actions).to_have_count(1)
+            expect(hero_actions.first).to_have_text(re.compile('Créer mon compte gratuit'))
+            # The rotating verb changes on its own, then falls back under reduced motion.
+            rotator = visitor.locator('#hero-rotator')
+            first_word = rotator.inner_text()
+            visitor.wait_for_function(
+                "word => document.querySelector('#hero-rotator').textContent.trim() !== word",
+                arg=first_word, timeout=8000)
+            expect(rotator).to_have_attribute('aria-live', 'off')
+            # The tour is a silent film, played from the page, never autoplayed on load.
+            video = visitor.locator('#demo-video')
+            video.scroll_into_view_if_needed()
+            expect(video).to_have_js_property('readyState', re.compile(r'[1-4]'))
+            expect(video).to_have_js_property('duration', re.compile(r'2[0-9]'))
+            assert visitor.evaluate("() => document.querySelector('#demo-video').paused")
+            visitor.get_by_role('button', name='Lire la découverte', exact=True).click()
+            visitor.wait_for_function("() => !document.querySelector('#demo-video').paused", timeout=8000)
+            expect(visitor.locator('[data-film-toggle]')).to_have_attribute('aria-pressed', 'true')
+            visitor.get_by_role('button', name='Lire la découverte', exact=True).click()
+            visitor.wait_for_function("() => document.querySelector('#demo-video').paused", timeout=8000)
+            expect(visitor.locator('.marketing-film-chapters > li')).to_have_count(4)
             assert visitor.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             visitor.set_viewport_size({'width': 390, 'height': 844})
             visitor.locator('.public-footer').get_by_role('link', name='Politique de confidentialité').click()

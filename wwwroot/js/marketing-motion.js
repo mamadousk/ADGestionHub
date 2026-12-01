@@ -99,9 +99,82 @@
         sync();
     }
 
+    // The hero verb rotates: one word changes, the promise stays readable.
+    function initHeroRotator() {
+        const target = page.querySelector("[data-hero-rotator]");
+        if (!target || reducedMotion.matches) return;
+        const words = (target.dataset.heroWords || "").split("|").filter(Boolean);
+        if (words.length < 2) return;
+        let index = 0;
+        let timer = 0;
+
+        function swap() {
+            index = (index + 1) % words.length;
+            target.classList.add("is-leaving");
+            window.setTimeout(function () {
+                target.textContent = words[index];
+                target.classList.remove("is-leaving");
+                target.classList.add("is-entering");
+                window.setTimeout(function () { target.classList.remove("is-entering"); }, 380);
+            }, 260);
+        }
+
+        function start() { timer = window.setInterval(swap, 3400); }
+        function stop() { window.clearInterval(timer); timer = 0; }
+
+        // Pause while the tab is hidden or the hero is off screen.
+        document.addEventListener("visibilitychange", function () { document.hidden ? stop() : (!timer && start()); });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) { entry.isIntersecting ? (!timer && start()) : stop(); });
+            }, { threshold: 0.2 }).observe(target);
+        } else {
+            start();
+        }
+        onMotionPreferenceChange(function () {
+            if (reducedMotion.matches) { stop(); target.textContent = words[0]; }
+            else if (!timer) start();
+        });
+    }
+
+    // The tour film: play/pause button, and pause when it leaves the screen.
+    function initFilm() {
+        const video = page.querySelector("#demo-video");
+        if (!video) return;
+        const button = page.querySelector("[data-film-toggle]");
+        const label = page.querySelector("[data-film-label]");
+        const play = function () {
+            const started = video.play();
+            if (started && started.catch) started.catch(function () { /* autoplay may be blocked */ });
+        };
+        const sync = function (playing) {
+            video.classList.toggle("is-playing", playing);
+            if (button) button.setAttribute("aria-pressed", String(playing));
+            if (label) label.textContent = playing ? label.dataset.pause : label.dataset.play;
+        };
+        if (label) {
+            label.dataset.play = label.textContent;
+            label.dataset.pause = label.getAttribute("data-pause-label") || label.textContent;
+        }
+        if (button) {
+            button.addEventListener("click", function () { video.paused ? play() : video.pause(); });
+        }
+        video.addEventListener("play", function () { sync(true); });
+        video.addEventListener("pause", function () { sync(false); });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting && !video.paused) video.pause();
+                });
+            }, { threshold: 0.15 }).observe(video);
+        }
+    }
+
     initDevices();
     initEntrances();
     initReadingProgress();
+    initHeroRotator();
+    initFilm();
 })();
 
 // Monthly / yearly billing switch. Both prices are rendered server-side, so this

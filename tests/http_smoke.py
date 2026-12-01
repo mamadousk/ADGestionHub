@@ -607,7 +607,13 @@ def run(base, db_file, superadmin):
     assert path == '/' and 'Accès gratuit' in text and 'Créer mon compte gratuit' in text
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
-    assert '<h1 id="hero-title">Pilotez votre entreprise,' in text and 'Une vente, quatre écrans.' in text
+    # One clear promise, one rotating verb, one single call to action.
+    assert '<h1 id="hero-title">Le logiciel qui dit' in text and 'Voyez le logiciel travailler.' in text
+    assert 'data-hero-rotator' in text and 'combien vous encaissez.' in text
+    assert 'Une vente, quatre écrans.' not in text and 'Voir la démo' not in text
+    # The tour is a silent film, not a gallery of four screenshots.
+    assert '/media/decouverte.mp4' in text and 'type="video/mp4"' in text
+    assert '<video id="demo-video"' in text and 'marketing-demo-grid' not in text
     assert 'Bénéfices pour votre PME' in text
     assert 'non normalisés DGI' in text and 'données fictives' in text
     # Three commercial plans, monthly or yearly billing, and the feature comparison.
