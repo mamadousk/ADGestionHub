@@ -75,7 +75,7 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
         if (ModelState.IsValid && model.Logo != null)
         {
             try { png = await StoreLogoImages.NormalizeAsync(model.Logo, HttpContext.RequestAborted); }
-            catch (CommerceRuleException error) { ModelState.AddModelError(nameof(model.Logo), error.Message); }
+            catch (CommerceRuleException error) { ModelState.AddModelError(nameof(model.Logo), UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
         }
 
         if (ModelState.IsValid)
@@ -149,7 +149,7 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
                     : "Paramètres enregistrés. Les anciens montants et taux ne changent pas.";
                 return setup ? RedirectToAction("Index", "Home") : RedirectToAction(nameof(Index));
             }
-            catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }
+            catch (CommerceRuleException error) { ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         return await RenderAsync(boutique.Id, model, setup);

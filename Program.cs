@@ -34,6 +34,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAppLocalizer, AppLocalizer>();
+builder.Services.AddScoped<LocalizedModelStateFilter>();
 builder.Services.AddScoped<ICacheService, CacheService>();
 builder.Services.AddScoped<IBoutiqueService, BoutiqueService>();
 builder.Services.AddScoped<ITenantContextService, TenantContextService>();
@@ -142,8 +143,10 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    options.Filters.Add<LocalizedModelStateFilter>();
     options.ModelBinderProviders.Insert(0, new FlexibleDecimalModelBinderProvider());
 });
+builder.Services.AddRazorPages(options => options.Filters.Add<LocalizedModelStateFilter>());
 
 // --- SÉCURITÉ HSTS ---
 builder.Services.AddHsts(options =>

@@ -71,7 +71,7 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
             TempData["SuccessMessage"] = $"Le compte employé « {user.UserName} » a été créé.";
             return RedirectToAction(nameof(Index));
         }
-        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, error.Message); }
+        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
         catch (CommerceNotFoundException) { return Forbid(); }
         catch (DbUpdateException) { ModelState.AddModelError(string.Empty, "Ce compte n’a pas pu être créé. Vérifiez l’identifiant et l’e-mail."); }
         return View(model);
@@ -127,7 +127,7 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
             TempData["SuccessMessage"] = $"L’employé « {user.UserName} » a été mis à jour.";
             return RedirectToAction(nameof(Index));
         }
-        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, error.Message); }
+        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
         catch (CommerceNotFoundException) { return Forbid(); }
         catch (DbUpdateException) { ModelState.AddModelError(string.Empty, "Ce compte n’a pas pu être mis à jour."); }
         return View(model);

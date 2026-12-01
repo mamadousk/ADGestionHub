@@ -11,7 +11,7 @@ namespace AdGestionHub.Areas.Identity.Pages.Account;
 
 [AllowAnonymous]
 public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-    ApplicationDbContext db, CommerceWriter writer, ILogger<RegisterModel> logger) : PageModel
+    ApplicationDbContext db, CommerceWriter writer, ILogger<RegisterModel> logger, IAppLocalizer localizer) : PageModel
 {
     [BindProperty] public InputModel Input { get; set; } = new();
     public string? ReturnUrl { get; private set; }
@@ -78,8 +78,8 @@ public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<App
                 {
                     foreach (var error in created.Errors)
                         ModelState.AddModelError("", error.Code.StartsWith("Password", StringComparison.Ordinal)
-                            ? "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial."
-                            : "Vérifiez l'adresse e-mail. Elle n'a pas pu être utilisée pour l'inscription.");
+                            ? localizer.T("Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.", "The password must contain at least 8 characters, an upper case, a lower case, a digit and a special character.")
+                            : localizer.T("Vérifiez l'adresse e-mail. Elle n'a pas pu être utilisée pour l'inscription.", "Check the email address. It could not be used to register."));
                     return Page();
                 }
                 if (!(await users.AddToRoleAsync(user, "Admin")).Succeeded)
@@ -91,7 +91,7 @@ public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<App
             catch (Exception error)
             {
                 logger.LogError(error, "Échec de création d'entreprise.");
-                ModelState.AddModelError("", "L'entreprise n'a pas pu être créée. Réessayez dans quelques instants.");
+                ModelState.AddModelError("", localizer.T("L'entreprise n'a pas pu être créée. Réessayez dans quelques instants.", "The business could not be created. Try again in a moment."));
                 return Page();
             }
         }

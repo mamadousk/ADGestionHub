@@ -125,7 +125,7 @@ public sealed class ExpensesController(ApplicationDbContext db, IBoutiqueService
                 TempData["SuccessMessage"] = localizer.T("Dépense enregistrée.", "Expense saved.");
                 return RedirectToAction(nameof(Details), new { id = expense.Id });
             }
-            catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }
+            catch (CommerceRuleException error) { ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         ViewData["ExpenseId"] = id;

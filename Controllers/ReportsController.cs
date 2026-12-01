@@ -16,7 +16,7 @@ public sealed class ReportsController(IBoutiqueService boutiques, ITenantContext
         try { period = ReportPeriod.Current(startDate, endDate); }
         catch (CommerceRuleException error)
         {
-            ModelState.AddModelError("", error.Message);
+            ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish));
             period = ReportPeriod.Current(null, null);
         }
         var report = await BuildAsync(shop, period, currency);
@@ -38,7 +38,7 @@ public sealed class ReportsController(IBoutiqueService boutiques, ITenantContext
         if (format is not ("pdf" or "xlsx" or "csv") || !ModelState.IsValid) return BadRequest();
         ReportPeriod period;
         try { period = ReportPeriod.Current(startDate, endDate); }
-        catch (CommerceRuleException error) { return BadRequest(error.Message); }
+        catch (CommerceRuleException error) { return BadRequest(UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
         var report = await BuildAsync(shop, period, currency);
         var name = $"{(localizer.IsEnglish ? "report" : "rapport")}-{period.Start:yyyyMMdd}-{period.End:yyyyMMdd}-{report.Currency}";
         return format switch

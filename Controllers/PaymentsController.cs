@@ -36,7 +36,7 @@ public sealed class PaymentsController(ApplicationDbContext db, IBoutiqueService
                 TempData["SuccessMessage"] = localizer.T("Encaissement enregistré.", "Receipt recorded.");
                 return RedirectToAction(nameof(Index));
             }
-            catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }
+            catch (CommerceRuleException error) { ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         return View(model);
@@ -55,7 +55,7 @@ public sealed class PaymentsController(ApplicationDbContext db, IBoutiqueService
                 await commerce.RecordPaymentAsync(shop, target, id, model);
                 TempData["SuccessMessage"] = localizer.T("Règlement enregistré. Le solde a été actualisé.", "Payment recorded. The balance has been updated.");
             }
-            catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
+            catch (CommerceRuleException error) { TempData["ErrorMessage"] = UiTranslation.Localize(error.Message, localizer.IsEnglish); }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         else

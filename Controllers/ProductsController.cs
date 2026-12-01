@@ -92,7 +92,7 @@ public sealed class ProductsController(ApplicationDbContext db, IBoutiqueService
             });
             TempData["SuccessMessage"] = localizer.T("Mouvement de stock enregistré.", "Stock movement recorded.");
         }
-        catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
+        catch (CommerceRuleException error) { TempData["ErrorMessage"] = UiTranslation.Localize(error.Message, localizer.IsEnglish); }
         catch (CommerceNotFoundException) { return NotFound(); }
         return RedirectToAction(nameof(Details), new { id });
     }
@@ -114,7 +114,7 @@ public sealed class ProductsController(ApplicationDbContext db, IBoutiqueService
             TempData["SuccessMessage"] = localizer.T("Produit retiré du catalogue. Son historique reste consultable.", "Product removed from the catalog. Its history remains available.");
             return RedirectToAction(nameof(Index));
         }
-        catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
+        catch (CommerceRuleException error) { TempData["ErrorMessage"] = UiTranslation.Localize(error.Message, localizer.IsEnglish); }
         catch (CommerceNotFoundException) { return NotFound(); }
         return RedirectToAction(nameof(Details), new { id });
     }
@@ -173,7 +173,7 @@ public sealed class ProductsController(ApplicationDbContext db, IBoutiqueService
                 TempData["SuccessMessage"] = id.HasValue ? "Produit mis à jour." : "Produit ajouté. Vous pouvez maintenant enregistrer une vente.";
                 return RedirectToAction(nameof(Details), new { id = productId });
             }
-            catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }
+            catch (CommerceRuleException error) { ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         ViewData["ProductId"] = id;

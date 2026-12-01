@@ -56,7 +56,7 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
                     TempData["StockNotice"] = $"{sale.StockWarnings} produit(s) de cette vente sont au seuil d’alerte ou en dessous.";
                 return RedirectToAction(nameof(Details), new { id = sale.Id });
             }
-            catch (CommerceRuleException error) { ModelState.AddModelError("", error.Message); }
+            catch (CommerceRuleException error) { ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
             catch (CommerceNotFoundException) { return NotFound(); }
         }
         await PrepareAsync(shop, canUseDirectory);
@@ -109,7 +109,7 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
             if (await commerce.CancelSaleAsync(shop, id, reason))
                 TempData["SuccessMessage"] = localizer.T("Vente annulée. Les quantités ont été remises en stock.", "Sale voided. The quantities were returned to stock.");
         }
-        catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
+        catch (CommerceRuleException error) { TempData["ErrorMessage"] = UiTranslation.Localize(error.Message, localizer.IsEnglish); }
         catch (CommerceNotFoundException) { return NotFound(); }
         return RedirectToAction(nameof(Details), new { id });
     }

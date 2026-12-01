@@ -83,7 +83,7 @@ public sealed class ClientsController(ApplicationDbContext db, IBoutiqueService 
             TempData["SuccessMessage"] = localizer.T("Client supprimé.", "Customer deleted.");
             return RedirectToAction(nameof(Index));
         }
-        catch (CommerceRuleException error) { TempData["ErrorMessage"] = error.Message; }
+        catch (CommerceRuleException error) { TempData["ErrorMessage"] = UiTranslation.Localize(error.Message, localizer.IsEnglish); }
         catch (CommerceNotFoundException) { return NotFound(); }
         catch (DbUpdateException) { TempData["ErrorMessage"] = localizer.T("La fiche ne peut pas être supprimée car elle est liée à un document.", "This record cannot be deleted because it is linked to a document."); }
         return RedirectToAction(nameof(Details), new { id });

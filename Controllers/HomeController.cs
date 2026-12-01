@@ -7,7 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace AdGestionHub.Controllers;
 
 [Authorize]
-public sealed class HomeController(IBoutiqueService boutiques, ITenantContextService tenant, BusinessReportService reports, StaffAccess access, OperationJournal journal) : Controller
+public sealed class HomeController(IBoutiqueService boutiques, ITenantContextService tenant, BusinessReportService reports, StaffAccess access, OperationJournal journal,
+    IAppLocalizer localizer) : Controller
 {
     [AllowAnonymous]
     public IActionResult Welcome() => User.Identity?.IsAuthenticated == true ? RedirectToAction(nameof(Index)) : View();
@@ -35,7 +36,7 @@ public sealed class HomeController(IBoutiqueService boutiques, ITenantContextSer
         try { period = ReportPeriod.Current(startDate, endDate); }
         catch (CommerceRuleException error)
         {
-            ModelState.AddModelError("", error.Message);
+            ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish));
             period = ReportPeriod.Current(null, null);
         }
         var showProfit = permissions.Has(StaffPermission.Profit);
