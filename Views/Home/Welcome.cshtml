@@ -6,40 +6,83 @@
 @section Scripts {
     <script src="~/js/marketing-motion.js" asp-append-version="true"></script>
 }
-<div class="marketing-page">
-    <section class="marketing-hero" aria-labelledby="hero-title">
+<div class="marketing-page saasify-landing">
+    <!-- HERO SOMBRE INSPIRÉ SAASIFY (ACCENT ORANGE) -->
+    <section class="marketing-hero saasify-hero" aria-labelledby="hero-title">
         <partial name="_MarketingTrace" />
-        <div class="marketing-hero-copy" data-landing-stagger>
-            <span class="marketing-tag"><span class="tiny-dot" aria-hidden="true"></span> Gestion commerciale · RDC</span>
+        <div class="saasify-hero-rings" aria-hidden="true"></div>
+        <div class="marketing-hero-copy saasify-hero-copy" data-landing-stagger>
+            <span class="marketing-tag saasify-tag"><span class="tiny-dot" aria-hidden="true"></span> Gestion commerciale · RDC</span>
             <h1 id="hero-title">Pilotez votre entreprise, <span>de la vente aux chiffres.</span></h1>
             <p class="marketing-lead">Un seul espace pour les PME, commerces et distributeurs. Reliez vos ventes, vos stocks et vos dépenses pour savoir ce qui se vend, ce qui est encaissé et ce qu’il reste à recevoir.</p>
             <div class="marketing-actions">
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent">Créer mon compte gratuit @LucideIcons.Svg("arrow-right", 18)</a>
-                <a href="#demo" class="btn btn-secondary-outline">@LucideIcons.Svg("eye", 18) Voir la démo</a>
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">Créer mon compte gratuit @LucideIcons.Svg("arrow-right", 18)</a>
+                <a href="#demo" class="btn btn-hero-ghost btn-pill">@LucideIcons.Svg("eye", 18) Voir la démo</a>
             </div>
-            <ul class="marketing-checks list-unstyled mb-0" aria-label="Informations sur l’offre">
-                <li>@LucideIcons.Svg("check", 16) Accès gratuit</li>
-                <li>@LucideIcons.Svg("check", 16) CDF et USD</li>
-                <li>@LucideIcons.Svg("check", 16) Téléphone et ordinateur</li>
-            </ul>
+            <div class="saasify-social-row">
+                <div class="saasify-avatar-stack" aria-hidden="true">
+                    <span class="saasify-avatar saasify-avatar--1">MK</span>
+                    <span class="saasify-avatar saasify-avatar--2">AN</span>
+                    <span class="saasify-avatar saasify-avatar--3">JB</span>
+                    <span class="saasify-avatar saasify-avatar--4">CL</span>
+                </div>
+                <ul class="marketing-checks list-unstyled mb-0" aria-label="Informations sur l’offre">
+                    <li>@LucideIcons.Svg("check", 15) Accès gratuit</li>
+                    <li>@LucideIcons.Svg("check", 15) CDF et USD</li>
+                    <li>@LucideIcons.Svg("check", 15) Téléphone et ordinateur</li>
+                </ul>
+            </div>
         </div>
         <partial name="_MarketingDevices" />
     </section>
 
-    <section id="benefices" class="marketing-section" aria-labelledby="benefits-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Bénéfices pour votre PME</p>
-            <h2 id="benefits-title">Moins de ressaisie, plus de visibilité.</h2>
-            <p>Le soir, retrouvez l’activité de votre entreprise sans rapprocher plusieurs cahiers ou fichiers.</p>
+    <!-- BANDEAU DE RÉFÉRENCES SECTORIELLES (STYLE LOGO STRIP SAASIFY) -->
+    <div class="saasify-sector-strip" aria-label="Secteurs d’activité accompagnés" data-landing-stagger>
+        <div class="saasify-sector-item">@LucideIcons.Svg("shopping-bag", 18) <span>Boutiques &amp; Détail</span></div>
+        <div class="saasify-sector-item">@LucideIcons.Svg("package", 18) <span>Grossistes &amp; Dépôts</span></div>
+        <div class="saasify-sector-item">@LucideIcons.Svg("building-2", 18) <span>Quincailleries</span></div>
+        <div class="saasify-sector-item">@LucideIcons.Svg("layers", 18) <span>Alimentation &amp; Superettes</span></div>
+        <div class="saasify-sector-item">@LucideIcons.Svg("wallet", 18) <span>Comptoirs multidevises</span></div>
+        <div class="saasify-sector-item">@LucideIcons.Svg("bar-chart-3", 18) <span>PME &amp; Distributeurs</span></div>
+    </div>
+
+    <!-- SECTION CONFIANCE & BÉNÉFICES (CARTE CRÈME ORANGÉE + CARTES DÉCALÉES COMME SAASIFY) -->
+    <section id="benefices" class="marketing-section saasify-trust-card" aria-labelledby="benefits-title">
+        <div class="saasify-trust-grid">
+            <div class="saasify-trust-copy" data-landing-reveal>
+                <p class="section-eyebrow">Bénéfices pour votre PME</p>
+                <h2 id="benefits-title">Moins de ressaisie, plus de visibilité. <span class="saasify-underline" aria-hidden="true"></span></h2>
+                <p>Le soir, retrouvez l’activité de votre entreprise sans rapprocher plusieurs cahiers ou fichiers. De la caisse à l’inventaire, tout reste aligné.</p>
+                <a href="#demo" class="btn btn-accent btn-pill mt-3">Découvrir comment ça marche @LucideIcons.Svg("arrow-right", 17)</a>
+            </div>
+            <div class="saasify-stagger-stats" data-landing-stagger aria-label="Piliers clés">
+                <div class="saasify-stat-card saasify-stat-card--low">
+                    <strong class="num">1×</strong>
+                    <span>Saisie unique de chaque vente</span>
+                </div>
+                <div class="saasify-stat-card saasify-stat-card--mid">
+                    <strong class="num">CDF · USD</strong>
+                    <span>Double devise à taux maîtrisé</span>
+                </div>
+                <div class="saasify-stat-card saasify-stat-card--top">
+                    <strong class="num">100%</strong>
+                    <span>Stocks &amp; soldes synchronisés</span>
+                </div>
+                <div class="saasify-stat-card saasify-stat-card--bottom">
+                    <strong class="num">24/7</strong>
+                    <span>Téléphone, tablette et PC</span>
+                </div>
+            </div>
         </div>
-        <div class="marketing-benefits" data-landing-stagger>
+
+        <div class="marketing-benefits saasify-benefits-row" data-landing-stagger>
             <article class="marketing-benefit">
                 <span class="metric-icon orange">@LucideIcons.Svg("check", 22)</span>
                 <h3>Saisissez la vente une seule fois</h3>
                 <p>Quand vous confirmez une vente, le stock et le tableau de bord sont mis à jour. L’acompte et le reste dû sont suivis sans nouvelle saisie.</p>
             </article>
             <article class="marketing-benefit">
-                <span class="metric-icon indigo">@LucideIcons.Svg("package", 22)</span>
+                <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 22)</span>
                 <h3>Repérez les produits à réapprovisionner</h3>
                 <p>Visualisez les quantités restantes et les articles au seuil d’alerte pour décider quoi recommander avant une rupture.</p>
             </article>
@@ -51,15 +94,92 @@
         </div>
     </section>
 
+    <!-- DÉMO EN IMAGES -->
     <partial name="_MarketingDemo" />
 
-    <section id="fonctionnalites" class="marketing-section" aria-labelledby="features-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Fonctions disponibles</p>
-            <h2 id="features-title">Ce que vous pouvez faire avec AD Gestion Hub</h2>
-            <p>De la saisie d’une vente au rapport d’activité, voici les outils inclus aujourd’hui.</p>
+    <!-- TARIFS TRANSPARENTS (CARTES SAASIFY : SOMBRE MISE EN AVANT + CLAIRE) -->
+    <section id="tarifs" class="marketing-section saasify-pricing-section" aria-labelledby="pricing-title">
+        <div class="marketing-section-heading text-center mx-auto" data-landing-reveal>
+            <p class="section-eyebrow">Tarifs simples et transparents</p>
+            <h2 id="pricing-title">Un accès gratuit pour commencer</h2>
+            <p>Démarrez immédiatement avec l’ensemble des fonctionnalités commerciales essentielles, sans engagement.</p>
         </div>
-        <div class="marketing-features" data-landing-stagger>
+        <div class="marketing-pricing saasify-pricing-cards" data-landing-stagger>
+            <article class="panel-card marketing-plan saasify-plan-card saasify-plan-card--featured">
+                <div class="saasify-plan-top">
+                    <span class="saasify-plan-name">Accès gratuit</span>
+                    <span class="saasify-popular-pill">Disponible</span>
+                </div>
+                <div class="saasify-plan-price num">0 $ <span>/ mois</span></div>
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent w-100 saasify-plan-cta">Commencer gratuitement</a>
+                <p class="saasify-plan-summary">Les fonctions décrites sur cette page sont accessibles sans abonnement ni carte bancaire. La démo en images ne demande pas de compte.</p>
+                <ul class="saasify-plan-features list-unstyled mb-0">
+                    <li>@LucideIcons.Svg("check", 16) Caisse, reçus et factures PDF</li>
+                    <li>@LucideIcons.Svg("check", 16) Catalogue produits &amp; alertes stock</li>
+                    <li>@LucideIcons.Svg("check", 16) Suivi des clients et créances</li>
+                    <li>@LucideIcons.Svg("check", 16) Encaissements &amp; dépenses CDF / USD</li>
+                    <li>@LucideIcons.Svg("check", 16) Tableau de bord, équipe &amp; exports</li>
+                </ul>
+            </article>
+            <article class="panel-card marketing-plan saasify-plan-card">
+                <div class="saasify-plan-top">
+                    <span class="saasify-plan-name">Autres offres</span>
+                    <span class="status-pill info">En préparation</span>
+                </div>
+                <div class="saasify-plan-price num">— <span>à venir</span></div>
+                <a href="#fonctionnalites" class="btn btn-secondary-outline w-100 saasify-plan-cta">Voir les fonctions incluses</a>
+                <p class="saasify-plan-summary">Les offres complémentaires ne sont pas encore définies. Aucun tarif ni calendrier n’est annoncé.</p>
+                <ul class="saasify-plan-features list-unstyled mb-0">
+                    <li>@LucideIcons.Svg("check", 16) Votre espace actuel reste accessible</li>
+                    <li>@LucideIcons.Svg("check", 16) Aucune carte bancaire requise</li>
+                    <li>@LucideIcons.Svg("check", 16) Vos données restent isolées par boutique</li>
+                    <li>@LucideIcons.Svg("check", 16) Exports Excel, CSV et PDF disponibles</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS & FONCTIONNALITÉS (SPLIT GAUCHE + CARTES EMPILÉES STYLE SAASIFY) -->
+    <section id="fonctionnalites" class="marketing-section saasify-solutions-section" aria-labelledby="features-title">
+        <div class="saasify-solutions-head">
+            <div class="saasify-solutions-intro" data-landing-reveal>
+                <div class="saasify-eyebrow-pill">
+                    <span class="saasify-eyebrow-icon">@LucideIcons.Svg("layers", 15)</span>
+                    <span>Fonctions disponibles</span>
+                </div>
+                <h2 id="features-title">Ce que vous pouvez faire avec AD Gestion Hub</h2>
+                <p>De la saisie d’une vente au rapport d’activité, voici les outils inclus aujourd’hui pour faire grandir votre commerce sereinement.</p>
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill mt-3">Ouvrir mon espace @LucideIcons.Svg("arrow-right", 17)</a>
+            </div>
+            <div class="saasify-solutions-stack" data-landing-stagger>
+                <a href="#features-grid" class="saasify-solution-row">
+                    <span class="saasify-solution-icon saasify-solution-icon--primary">@LucideIcons.Svg("bar-chart-3", 22)</span>
+                    <span class="saasify-solution-body">
+                        <strong>Pilotage &amp; Analyses en direct</strong>
+                        <small>Tableaux de bord, marges et exports PDF/Excel par période et devise.</small>
+                    </span>
+                    <span class="saasify-solution-arrow">@LucideIcons.Svg("chevron-right", 18)</span>
+                </a>
+                <a href="#features-grid" class="saasify-solution-row">
+                    <span class="saasify-solution-icon">@LucideIcons.Svg("user-check", 22)</span>
+                    <span class="saasify-solution-body">
+                        <strong>Équipe &amp; Permissions sur mesure</strong>
+                        <small>Rôles administrateur et caissier, traçabilité de chaque opération.</small>
+                    </span>
+                    <span class="saasify-solution-arrow">@LucideIcons.Svg("chevron-right", 18)</span>
+                </a>
+                <a href="#features-grid" class="saasify-solution-row">
+                    <span class="saasify-solution-icon">@LucideIcons.Svg("receipt", 22)</span>
+                    <span class="saasify-solution-body">
+                        <strong>Facturation, Stock &amp; Créances</strong>
+                        <small>Ventes au comptant ou à crédit, reçus PDF et suivi des règlements.</small>
+                    </span>
+                    <span class="saasify-solution-arrow">@LucideIcons.Svg("chevron-right", 18)</span>
+                </a>
+            </div>
+        </div>
+
+        <div id="features-grid" class="marketing-features mt-4" data-landing-stagger>
             <article class="panel-card marketing-feature">
                 <span class="metric-icon orange">@LucideIcons.Svg("receipt", 22)</span>
                 <h3>Ventes, reçus et factures</h3>
@@ -71,7 +191,7 @@
                 <p class="feature-detail">Documents commerciaux ordinaires, <strong>non normalisés DGI</strong>.</p>
             </article>
             <article class="panel-card marketing-feature">
-                <span class="metric-icon indigo">@LucideIcons.Svg("package", 22)</span>
+                <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 22)</span>
                 <h3>Catalogue et stock</h3>
                 <ul>
                     <li>Fiches produits : référence, catégorie, prix et quantité.</li>
@@ -98,7 +218,7 @@
                 </ul>
             </article>
             <article class="panel-card marketing-feature">
-                <span class="metric-icon indigo">@LucideIcons.Svg("bar-chart-3", 22)</span>
+                <span class="metric-icon orange-soft">@LucideIcons.Svg("bar-chart-3", 22)</span>
                 <h3>Tableau de bord et rapports</h3>
                 <ul>
                     <li>Chiffre d’affaires, recettes encaissées, dépenses et créances par période et devise.</li>
@@ -118,35 +238,21 @@
         </div>
     </section>
 
+    <!-- DOUBLE DEVISE RDC -->
     <section class="marketing-offer" aria-labelledby="currency-title">
         <partial name="_MarketingTrace" />
-        <div data-landing-reveal><p class="section-eyebrow">Adapté aux échanges en RDC</p><h2 id="currency-title">Travaillez en francs congolais ou en dollars.</h2>
-            <p>Choisissez la devise de votre catalogue et saisissez votre taux de change. Une opération conserve le taux enregistré lors de sa saisie. Les rapports n’additionnent pas des montants en CDF et en USD.</p></div>
+        <div data-landing-reveal>
+            <p class="section-eyebrow">Adapté aux échanges en RDC</p>
+            <h2 id="currency-title">Travaillez en francs congolais ou en dollars.</h2>
+            <p>Choisissez la devise de votre catalogue et saisissez votre taux de change. Une opération conserve le taux enregistré lors de sa saisie. Les rapports n’additionnent pas des montants en CDF et en USD.</p>
+        </div>
         <div class="marketing-currency" data-landing-stagger aria-label="Devises prises en charge">
             <div><strong class="num">CDF</strong><span>Franc congolais</span></div>
             <div><strong class="num">USD</strong><span>Dollar américain</span></div>
         </div>
     </section>
 
-    <section id="tarifs" class="marketing-section" aria-labelledby="pricing-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">Tarifs</p>
-            <h2 id="pricing-title">Un accès gratuit pour commencer</h2>
-        </div>
-        <div class="marketing-pricing" data-landing-stagger>
-            <article class="panel-card marketing-plan">
-                <span class="status-pill success">Disponible</span>
-                <h3>Accès gratuit</h3>
-                <p>Les fonctions décrites sur cette page sont accessibles sans abonnement ni carte bancaire. La démo en images ne demande pas de compte.</p>
-            </article>
-            <article class="panel-card marketing-plan">
-                <span class="status-pill info">En préparation</span>
-                <h3>Autres offres</h3>
-                <p>Les offres complémentaires ne sont pas encore définies. Aucun tarif ni calendrier n’est annoncé.</p>
-            </article>
-        </div>
-    </section>
-
+    <!-- PREMIERS PAS -->
     <section id="demarrage" class="marketing-section" aria-labelledby="getting-started-title">
         <div class="marketing-section-heading" data-landing-reveal>
             <p class="section-eyebrow">Premiers pas</p>
@@ -159,8 +265,12 @@
         </ol>
     </section>
 
+    <!-- FAQ -->
     <section id="faq" class="marketing-faq marketing-section" aria-labelledby="faq-title">
-        <div class="marketing-section-heading" data-landing-reveal><p class="section-eyebrow">Questions fréquentes</p><h2 id="faq-title">Ce qu’il faut savoir avant de commencer</h2></div>
+        <div class="marketing-section-heading" data-landing-reveal>
+            <p class="section-eyebrow">Questions fréquentes</p>
+            <h2 id="faq-title">Ce qu’il faut savoir avant de commencer</h2>
+        </div>
         <div class="marketing-faq-list" data-landing-stagger>
             <details class="panel-card"><summary>AD Gestion Hub est-il gratuit&nbsp;?</summary><p>Oui. Les fonctionnalités disponibles présentées sur cette page sont accessibles gratuitement, sans carte bancaire ni abonnement. Il vous faut une connexion Internet et un navigateur.</p></details>
             <details class="panel-card"><summary>AD Gestion Hub reçoit-il l’argent de mes clients&nbsp;?</summary><p>Non. Vous recevez les paiements par vos moyens habituels, puis vous les enregistrez dans votre espace : espèces, Mobile Money, virement ou autre moyen configuré. Le service ne déclenche pas de transaction.</p></details>
@@ -170,9 +280,14 @@
         </div>
     </section>
 
-    <section class="marketing-final" aria-labelledby="final-title">
+    <!-- APPEL FINAL -->
+    <section class="marketing-final saasify-final" aria-labelledby="final-title">
         <partial name="_MarketingTrace" />
-        <div data-landing-reveal><p class="section-eyebrow">Prêt à démarrer&nbsp;?</p><h2 id="final-title">Passez de la vente au suivi de votre activité.</h2><p>Créez votre compte gratuit, ajoutez un produit et enregistrez votre première vente.</p></div>
-        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent" data-landing-reveal>Créer mon compte gratuit @LucideIcons.Svg("arrow-right", 18)</a>
+        <div data-landing-reveal>
+            <p class="section-eyebrow">Prêt à démarrer&nbsp;?</p>
+            <h2 id="final-title">Passez de la vente au suivi de votre activité.</h2>
+            <p>Créez votre compte gratuit, ajoutez un produit et enregistrez votre première vente.</p>
+        </div>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill" data-landing-reveal>Créer mon compte gratuit @LucideIcons.Svg("arrow-right", 18)</a>
     </section>
 </div>

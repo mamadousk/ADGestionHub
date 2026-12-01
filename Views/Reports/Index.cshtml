@@ -17,13 +17,26 @@
     </div>
 </div>
 <partial name="_PeriodFilter" model="Model" />
-<div class="metric-grid mb-4">
-    @foreach (var item in new[] { ("Chiffre d’affaires", Model.Revenue), ("Ventes", Model.Invoiced), ("Recettes encaissées", Model.Received), ("Dépenses", Model.Expensed), ("Créances à la clôture", Model.Receivables) })
-    { <article class="panel-card metric-tile"><h2 class="h6 mb-2">@item.Item1</h2><strong class="metric-value num">@Display(item.Item2)</strong></article> }
+<div class="metric-grid flowhub-kpi-grid mb-4">
+    @foreach (var item in new (string Label, decimal Value, string Icon, string Tone)[] {
+        ("Chiffre d’affaires", Model.Revenue, "bar-chart-3", "orange"),
+        ("Ventes", Model.Invoiced, "receipt", "orange-soft"),
+        ("Recettes encaissées", Model.Received, "wallet", "green"),
+        ("Dépenses", Model.Expensed, "wallet", "orange"),
+        ("Créances à la clôture", Model.Receivables, "clock", "amber")
+    })
+    {
+        <article class="panel-card metric-tile flowhub-kpi-card">
+            <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble @item.Tone">@LucideIcons.Svg(item.Icon, 19)</span></div>
+            <div class="metric-title"><h2 class="h6 mb-0">@item.Label</h2></div>
+            <strong class="metric-value num">@Display(item.Value)</strong>
+        </article>
+    }
     @if (Model.Profit is { } profit)
     {
-        <article class="panel-card metric-tile">
-            <h2 class="h6 mb-2">Bénéfice</h2>
+        <article class="panel-card metric-tile flowhub-kpi-card">
+            <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble green">@LucideIcons.Svg("trending-up", 19)</span></div>
+            <div class="metric-title"><h2 class="h6 mb-0">Bénéfice</h2></div>
             <strong class="metric-value num">@(profit.Total is decimal amount ? Display(amount) : "—")</strong>
             <small>@profit.Note</small>
         </article>

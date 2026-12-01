@@ -44,6 +44,7 @@
     var lang = L.CurrentLanguage;
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var roleBadge = isSuperAdmin ? "Super Admin" : isAdmin ? "Administrateur" : "Collaborateur";
 }
 
 <!DOCTYPE html>
@@ -59,7 +60,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="@(marketing ? "marketing-body" : null)">
+<body class="@(marketing ? "marketing-body" : !publicShell ? "workspace-body" : "public-shell-body")">
     @if (isAuthenticated && activeNotification != null)
     {
         <div id="systemNotice" class="alert @(activeNotification.IsCritical ? "alert-danger" : "alert-warning") mb-0 rounded-0 border-0 border-bottom text-center py-2 px-3">
@@ -73,11 +74,13 @@
         <div class="sidebar-backdrop" aria-hidden="true" data-sidebar-backdrop></div>
 
         <div class="app-shell">
-            <!-- Navigation latérale sobre -->
+            <!-- Navigation latérale claire inspirée FlowHub (accent orange) -->
             <aside id="appSidebar" class="app-sidebar">
                 <div class="sidebar-heading">
                     <a class="sidebar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                        <partial name="_BrandLogo" model="true" />
+                        <span class="sidebar-brand-pill">
+                            <partial name="_BrandLogo" model="true" />
+                        </span>
                     </a>
                     <button type="button" class="sidebar-close d-lg-none" data-sidebar-close aria-label="Fermer le menu">
                         @LucideIcons.Svg("x", 19)
@@ -87,9 +90,12 @@
                 @if (fiscalCtx != null)
                 {
                     <div class="sidebar-store-meta">
-                        <div class="sidebar-store-name">@fiscalCtx.Settings.StoreName</div>
-                        <div class="sidebar-store-sub num">
-                            @fiscalCtx.PrimaryCurrency.Code · RD Congo
+                        <div class="sidebar-store-dot" aria-hidden="true"></div>
+                        <div class="min-w-0">
+                            <div class="sidebar-store-name">@fiscalCtx.Settings.StoreName</div>
+                            <div class="sidebar-store-sub num">
+                                @fiscalCtx.PrimaryCurrency.Code · RD Congo
+                            </div>
                         </div>
                     </div>
                 }
@@ -99,7 +105,7 @@
                     {
                         <div class="sidebar-section-label">@L["Nav.SystemConsole"]</div>
                         <a class="sidebar-link @(ctrl == "SuperAdmin" && act == "Index" ? "active" : "")" asp-area="" asp-controller="SuperAdmin" asp-action="Index">
-                            @LucideIcons.Svg("layout-dashboard", 17)
+                            @LucideIcons.Svg("home", 17)
                             <span>@L.T("Vue d'ensemble", "Overview")</span>
                         </a>
                         <a class="sidebar-link @(ctrl == "Marketing" ? "active" : "")" asp-area="" asp-controller="Marketing" asp-action="AdminDashboard">
@@ -128,7 +134,7 @@
                         if (Can(StaffPermission.Dashboard))
                         {
                             <a class="sidebar-link @(ctrl == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
-                                @LucideIcons.Svg("layout-dashboard", 17)<span>@L["Nav.Dashboard"]</span>
+                                @LucideIcons.Svg("home", 17)<span>@L["Nav.Dashboard"]</span>
                             </a>
                         }
                         if (Can(StaffPermission.Sell))
@@ -168,7 +174,7 @@
                         if (isAdmin)
                         {
                             <a class="sidebar-link @(ctrl == "Payments" ? "active" : "")" asp-area="" asp-controller="Payments" asp-action="Index">
-                                @LucideIcons.Svg("wallet", 17)<span>Encaissements et règlements</span>
+                                @LucideIcons.Svg("layers", 17)<span>Encaissements et règlements</span>
                             </a>
                             <a class="sidebar-link @(ctrl == "Debts" ? "active" : "")" asp-area="" asp-controller="Debts" asp-action="Index">
                                 @LucideIcons.Svg("clock", 17)<span>Créances clients</span>
@@ -196,9 +202,14 @@
                     }
                 </nav>
 
+                <div class="sidebar-tagline" aria-hidden="true">
+                    <div class="sidebar-tagline-waves"></div>
+                    <p>Gestion plus claire.<br /><strong>Croissance maîtrisée.</strong></p>
+                </div>
+
                 <div class="sidebar-footer d-flex justify-content-between align-items-center">
                     <span class="brand-label"><partial name="_BrandMark" /> AD Gestion Hub</span>
-                    <button type="button" class="btn btn-link p-0 text-decoration-none text-slate" style="font-size:0.75rem;" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                    <button type="button" class="btn btn-link p-0 text-decoration-none sidebar-feedback-btn" data-bs-toggle="modal" data-bs-target="#feedbackModal">
                         @L["Nav.Feedback"]
                     </button>
                 </div>
@@ -207,25 +218,29 @@
             <!-- Zone principale -->
             <div class="app-main-wrap">
                 <header class="app-topbar no-print">
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
                         <button type="button" class="btn btn-secondary-outline d-lg-none sidebar-toggle" data-sidebar-toggle aria-label="Menu" aria-controls="appSidebar" aria-expanded="false">
                             @LucideIcons.Svg("menu", 18)
                         </button>
-                        <span class="fw-bold" style="font-size:0.98rem; letter-spacing:-0.02em;">@ViewData["Title"]</span>
                         @if (Can(StaffPermission.Catalogue))
                         {
                             <form method="get" asp-area="" asp-controller="Products" asp-action="Index" class="topbar-search d-none d-md-flex" role="search">
-                                @LucideIcons.Svg("search", 15)
-                                <input type="text" name="search" placeholder="@L.T("Rechercher un produit...", "Search a product...")" aria-label="@L.T("Rechercher", "Search")" />
+                                @LucideIcons.Svg("search", 16)
+                                <input type="text" name="search" placeholder="@L.T("Rechercher produits, ventes, catalogue...", "Search products, sales...")" aria-label="@L.T("Rechercher", "Search")" />
+                                <kbd class="topbar-search-kbd" aria-hidden="true">⌘ K</kbd>
                             </form>
+                        }
+                        else
+                        {
+                            <span class="topbar-page-title text-truncate">@ViewData["Title"]</span>
                         }
                     </div>
 
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2 gap-sm-3 flex-shrink-0">
                         @if (fiscalCtx != null)
                         {
                             <div class="d-none d-md-flex align-items-center gap-2">
-                                <span class="status-pill info num">
+                                <span class="status-pill orange-pill num">
                                     @fiscalCtx.PrimaryCurrency.Code
                                     @if (fiscalCtx.SecondaryCurrency != null)
                                     {
@@ -235,6 +250,10 @@
                             </div>
                         }
 
+                        <button type="button" class="topbar-icon-btn d-none d-sm-inline-grid" data-bs-toggle="modal" data-bs-target="#feedbackModal" title="@L["Nav.Feedback"]" aria-label="@L["Nav.Feedback"]">
+                            @LucideIcons.Svg("bell", 17)
+                        </button>
+
                         @{
                             var userName = User.Identity?.Name ?? "User";
                             var shortUser = userName.Split('@')[0];
@@ -242,9 +261,13 @@
                             if (string.IsNullOrEmpty(initials)) { initials = shortUser.Length > 0 ? char.ToUpperInvariant(shortUser[0]).ToString() : "U"; }
                         }
                         <div class="dropdown">
-                            <button class="btn btn-secondary-outline py-1 px-2 dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                            <button class="topbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span class="avatar-circle">@initials</span>
-                                <span class="topbar-account-name fw-semibold d-none d-sm-inline-block text-truncate">@shortUser</span>
+                                <span class="topbar-user-meta d-none d-sm-grid text-start">
+                                    <span class="topbar-account-name text-truncate">@shortUser</span>
+                                    <small class="topbar-account-role text-truncate">@roleBadge</small>
+                                </span>
+                                @LucideIcons.Svg("chevron-down", 15, "topbar-chevron d-none d-sm-inline-block")
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end border shadow-sm mt-1" style="font-size:0.85rem;">
                                 <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">@L["Nav.Profile"]</a></li>
@@ -297,39 +320,39 @@
     }
     else
     {
-        <header class="public-topbar">
+        <header class="public-topbar @(marketing ? "public-topbar--saasify" : "")">
             @if (marketing)
             {
                 <span class="marketing-reading-progress" aria-hidden="true" hidden></span>
             }
-            <div class="container public-nav">
+            <div class="container public-nav @(marketing ? "public-nav--saasify" : "")">
                 <a class="public-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
                     <partial name="_BrandLogo" model="false" />
                 </a>
                 @if (marketing)
                 {
-                    <nav class="public-nav-links" aria-label="Découvrir le produit">
+                    <nav class="public-nav-links public-nav-pill" aria-label="Découvrir le produit">
                         <a href="#benefices">Bénéfices</a>
                         <a href="#demo">Démo</a>
-                        <a href="#fonctionnalites">Fonctionnalités</a>
                         <a href="#tarifs">Tarifs</a>
+                        <a href="#fonctionnalites">Fonctionnalités</a>
                     </nav>
                 }
-                <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="public-nav-cta d-flex flex-wrap align-items-center gap-2">
                     @if (isAuthenticated)
                     {
                         if (ViewData["AccountFlow"] is not true)
                         {
-                            <a class="btn btn-accent" asp-area="" asp-controller="Home" asp-action="Index">Mon espace</a>
+                            <a class="btn btn-accent btn-pill" asp-area="" asp-controller="Home" asp-action="Index">Mon espace @LucideIcons.Svg("arrow-right", 15)</a>
                         }
                         <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="m-0">
-                            <button type="submit" class="btn btn-secondary-outline">Se déconnecter</button>
+                            <button type="submit" class="btn btn-secondary-outline btn-pill">Se déconnecter</button>
                         </form>
                     }
                     else
                     {
-                        <a class="btn btn-secondary-outline" asp-area="Identity" asp-page="/Account/Login">Se connecter</a>
-                        <a class="btn btn-accent" asp-area="Identity" asp-page="/Account/Register">Créer un compte</a>
+                        <a class="btn @(marketing ? "btn-login-pill" : "btn-secondary-outline")" asp-area="Identity" asp-page="/Account/Login">Se connecter</a>
+                        <a class="btn btn-accent @(marketing ? "btn-pill d-none d-sm-inline-flex" : "")" asp-area="Identity" asp-page="/Account/Register">Créer un compte</a>
                     }
                 </div>
             </div>
@@ -349,13 +372,34 @@
             </div>
         </main>
 
-        <footer class="public-footer @(marketing ? "" : "mt-5")">
+        <footer class="public-footer @(marketing ? "public-footer--saasify" : "mt-5")">
             <div class="container">
-                <div class="row g-4">
-                    <div class="col-md-5">
-                        <a class="public-footer-brand mb-3" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
+                @if (marketing)
+                {
+                    <div class="saasify-footer-bar mb-4">
+                        <a class="public-footer-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
                             <partial name="_BrandLogo" model="true" />
                         </a>
+                        <span class="saasify-footer-tab">Tableau de bord</span>
+                        <div class="saasify-footer-search" aria-hidden="true">
+                            @LucideIcons.Svg("search", 14)
+                            <span>Rechercher ventes, stock, clients...</span>
+                        </div>
+                        <div class="saasify-footer-icons" aria-hidden="true">
+                            <span>@LucideIcons.Svg("bell", 15)</span>
+                            <span>@LucideIcons.Svg("settings", 15)</span>
+                            <span class="saasify-footer-avatar">AD</span>
+                        </div>
+                    </div>
+                }
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        @if (!marketing)
+                        {
+                            <a class="public-footer-brand mb-3" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
+                                <partial name="_BrandLogo" model="true" />
+                            </a>
+                        }
                         <p class="mb-2">
                             @L.T(
                                 "Gestion commerciale, stocks et trésorerie pour les commerçants et PME en RDC.",
