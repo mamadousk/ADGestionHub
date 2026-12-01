@@ -30,15 +30,13 @@
 <hr class="my-4" />
 
 <section style="max-width: 480px;" aria-labelledby="profile-lang-heading">
+    @{ var profileLangReturnUrl = Context.Request.Path + Context.Request.QueryString.ToUriComponent(); }
     <h3 id="profile-lang-heading" class="h6 fw-semibold mb-1">@L.T("Langue d’affichage", "Display language")</h3>
     <p class="text-slate small mb-3">@L.T("Choisissez la langue de l’interface sur cet appareil.", "Choose the interface language on this device.")</p>
-    <form asp-area="" asp-controller="Home" asp-action="SetLanguage" method="post" class="d-flex flex-wrap align-items-center gap-2">
-        <input type="hidden" name="returnUrl" value="@($"{HttpContext.Request.Path}{HttpContext.Request.QueryString}")" />
-        <div class="lang-switcher" role="group" aria-label="@L.T("Choisir la langue", "Select language")">
-            <button type="submit" name="lang" value="fr" class="lang-switcher-btn @(L.CurrentLanguage == "fr" ? "is-active" : "")" aria-pressed="@(L.CurrentLanguage == "fr" ? "true" : "false")">Français</button>
-            <button type="submit" name="lang" value="en" class="lang-switcher-btn @(L.CurrentLanguage == "en" ? "is-active" : "")" aria-pressed="@(L.CurrentLanguage == "en" ? "true" : "false")">English</button>
-        </div>
-    </form>
+    <nav class="lang-switcher" aria-label="@L.T("Choisir la langue", "Select language")">
+        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="fr" asp-route-returnUrl="@profileLangReturnUrl" class="lang-switcher-btn @(L.CurrentLanguage == "fr" ? "is-active" : "")" aria-current="@(L.CurrentLanguage == "fr" ? "true" : null)" hreflang="fr">Français</a>
+        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="en" asp-route-returnUrl="@profileLangReturnUrl" class="lang-switcher-btn @(L.CurrentLanguage == "en" ? "is-active" : "")" aria-current="@(L.CurrentLanguage == "en" ? "true" : null)" hreflang="en">English</a>
+    </nav>
 </section>
 
 @section Scripts {

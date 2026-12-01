@@ -6,6 +6,7 @@
     ViewData["AccountFlow"] = setup;
     var locked = ViewData["CurrencyLocked"] is true;
     var logo = ViewData["LogoDataUrl"] as string;
+    var settingsLangReturnUrl = Context.Request.Path + Context.Request.QueryString.ToUriComponent();
 }
 <div class="page-heading">
     <div>
@@ -77,6 +78,10 @@
                         <option value="en">English (EN)</option>
                     </select>
                     <div class="form-text">@L.T("Choisissez la langue par défaut affichée pour votre boutique.", "Choose the default language displayed for your store.")</div>
+                    <nav class="lang-switcher lang-switcher--profile mt-2" aria-label="@L.T("Changer la langue maintenant", "Switch language now")">
+                        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="fr" asp-route-returnUrl="@settingsLangReturnUrl" class="lang-switcher-btn @(L.CurrentLanguage == "fr" ? "is-active" : "")" aria-current="@(L.CurrentLanguage == "fr" ? "true" : null)" hreflang="fr">@L.T("Appliquer FR", "Apply FR")</a>
+                        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="en" asp-route-returnUrl="@settingsLangReturnUrl" class="lang-switcher-btn @(L.CurrentLanguage == "en" ? "is-active" : "")" aria-current="@(L.CurrentLanguage == "en" ? "true" : null)" hreflang="en">@L.T("Appliquer EN", "Apply EN")</a>
+                    </nav>
                 </div>
             </section>
         </div>

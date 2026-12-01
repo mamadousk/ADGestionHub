@@ -42,7 +42,7 @@
     }
 
     var lang = L.CurrentLanguage;
-    var returnPath = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var returnPath = Context.Request.Path + Context.Request.QueryString.ToUriComponent();
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
     var roleBadge = isSuperAdmin ? "Super Admin" : isAdmin ? L.T("Administrateur", "Administrator") : L.T("Collaborateur", "Staff");
@@ -244,13 +244,10 @@
                             </div>
                         }
 
-                        <form asp-area="" asp-controller="Home" asp-action="SetLanguage" method="post" class="topbar-lang m-0">
-                            <input type="hidden" name="returnUrl" value="@returnPath" />
-                            <div class="lang-switcher lang-switcher--compact lang-switcher--topbar" role="group" aria-label="@L.T("Langue", "Language")">
-                                <button type="submit" name="lang" value="fr" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-pressed="@(lang == "fr" ? "true" : "false")" title="Français">FR</button>
-                                <button type="submit" name="lang" value="en" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-pressed="@(lang == "en" ? "true" : "false")" title="English">EN</button>
-                            </div>
-                        </form>
+                        <nav class="lang-switcher lang-switcher--compact lang-switcher--topbar topbar-lang" aria-label="@L.T("Langue", "Language")">
+                            <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="fr" asp-route-returnUrl="@returnPath" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-current="@(lang == "fr" ? "true" : null)" title="Français" hreflang="fr">FR</a>
+                            <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="en" asp-route-returnUrl="@returnPath" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-current="@(lang == "en" ? "true" : null)" title="English" hreflang="en">EN</a>
+                        </nav>
 
                         <button type="button" class="topbar-icon-btn d-none d-sm-inline-grid" data-bs-toggle="modal" data-bs-target="#feedbackModal" title="@L["Nav.Feedback"]" aria-label="@L["Nav.Feedback"]">
                             @LucideIcons.Svg("bell", 17)
@@ -341,13 +338,10 @@
                     </nav>
                 }
                 <div class="public-nav-cta d-flex flex-wrap align-items-center gap-2">
-                    <form asp-area="" asp-controller="Home" asp-action="SetLanguage" method="post" class="m-0 d-inline-flex">
-                        <input type="hidden" name="returnUrl" value="@returnPath" />
-                        <div class="lang-switcher lang-switcher--compact" role="group" aria-label="@L.T("Langue", "Language")">
-                            <button type="submit" name="lang" value="fr" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-pressed="@(lang == "fr" ? "true" : "false")" title="Français">FR</button>
-                            <button type="submit" name="lang" value="en" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-pressed="@(lang == "en" ? "true" : "false")" title="English">EN</button>
-                        </div>
-                    </form>
+                    <nav class="lang-switcher lang-switcher--compact" aria-label="@L.T("Langue", "Language")">
+                        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="fr" asp-route-returnUrl="@returnPath" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-current="@(lang == "fr" ? "true" : null)" title="Français" hreflang="fr">FR</a>
+                        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="en" asp-route-returnUrl="@returnPath" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-current="@(lang == "en" ? "true" : null)" title="English" hreflang="en">EN</a>
+                    </nav>
                     @if (isAuthenticated)
                     {
                         if (ViewData["AccountFlow"] is not true)

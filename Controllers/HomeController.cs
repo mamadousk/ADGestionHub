@@ -52,7 +52,10 @@ public sealed class HomeController(IBoutiqueService boutiques, ITenantContextSer
         return View(dashboard);
     }
 
+    // GET keeps the header switch to a plain link (no extra form in the public shell);
+    // POST remains available for the settings/profile forms.
     [AllowAnonymous]
+    [HttpGet]
     [HttpPost]
     public IActionResult SetLanguage(string lang, string? returnUrl)
     {
