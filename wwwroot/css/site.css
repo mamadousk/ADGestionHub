@@ -2857,7 +2857,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .public-nav { min-height:0; padding-block:.3rem; flex-wrap:nowrap; gap:.4rem .6rem; align-items:center; }
     .public-brand { flex:0 1 auto; min-width:0; }
     .public-brand .brand-logo { width:clamp(6.2rem, 23vw, 8.4rem); }
-    .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap; gap:.3rem !important; min-width:0; }
+    .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap !important; gap:.3rem !important; min-width:0; }
     .public-nav-cta .btn { min-height:34px; padding:.3rem .55rem !important; font-size:.74rem; border-radius:999px; white-space:nowrap; }
     .public-nav-cta .lang-switcher { padding:1px; }
     .public-nav-cta .lang-switcher-btn { padding:.16rem .38rem; font-size:.66rem; }
@@ -2883,6 +2883,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .public-brand .brand-logo { width:clamp(5.4rem, 20vw, 6.8rem); }
     .public-nav-cta .btn { min-height:32px; font-size:.7rem; padding:.28rem .48rem !important; }
     .public-nav-cta .btn-login-pill { min-height:32px; padding:.26rem .42rem !important; font-size:.68rem; }
+}
+
+/* Very narrow phones: keep the public header on one line without overflow. */
+@media (max-width: 480px) {
+    .public-nav-cta .btn-accent {
+        display: none;
+    }
 }
 @media (max-width: 480px) {
     .filter-panel > div { flex:1 1 120px; }
