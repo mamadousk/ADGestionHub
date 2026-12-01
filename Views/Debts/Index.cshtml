@@ -3,13 +3,13 @@
     ViewData["Title"] = "Créances clients";
     var currentCurrency = Context.Request.Query["currency"].ToString();
 }
-<div class="page-heading"><div><p class="section-eyebrow">Trésorerie</p><h1>Créances clients</h1><p>Retrouvez les montants qu’il vous reste à encaisser après les règlements déjà enregistrés.</p></div></div>
+<div class="page-heading"><div><p class="section-eyebrow">@L.T("Trésorerie", "Cash flow")</p><h1>@L.T("Créances clients", "Customer receivables")</h1><p>@L.T("Retrouvez les montants qu’il vous reste à encaisser après les règlements déjà enregistrés.", "See the amounts still to collect after the payments already recorded.")</p></div></div>
 <form asp-action="Index" method="get" class="panel-card filter-panel mb-3">
-    <div><label for="debtCurrency" class="form-label">Devise</label><select id="debtCurrency" name="currency" class="form-select"><option value="">Toutes</option><option value="CDF" selected="@(currentCurrency == "CDF")">CDF</option><option value="USD" selected="@(currentCurrency == "USD")">USD</option></select></div>
-    <button type="submit" class="btn btn-secondary-outline">Filtrer</button>
+    <div><label for="debtCurrency" class="form-label">@L.T("Devise", "Currency")</label><select id="debtCurrency" name="currency" class="form-select"><option value="">@L.T("Toutes", "All")</option><option value="CDF" selected="@(currentCurrency == "CDF")">CDF</option><option value="USD" selected="@(currentCurrency == "USD")">USD</option></select></div>
+    <button type="submit" class="btn btn-secondary-outline">@L.T("Filtrer", "Filter")</button>
 </form>
 <section class="panel-card mb-3">
-    <div class="p-3 p-md-4 d-flex flex-wrap gap-2 justify-content-between align-items-center"><h2 class="h6 mb-0">Soldes à encaisser</h2>
+    <div class="p-3 p-md-4 d-flex flex-wrap gap-2 justify-content-between align-items-center"><h2 class="h6 mb-0">@L.T("Soldes à encaisser", "Balances to collect")</h2>
         <div class="d-flex gap-2 flex-wrap">
             @foreach (var currency in Model.GroupBy(r => r.Currency).OrderBy(r => r.Key)) { <span class="status-pill warning num">@Money.Display(currency.Sum(r => r.Balance), currency.Key)</span> }
         </div>

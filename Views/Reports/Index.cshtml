@@ -27,16 +27,14 @@
     })
     {
         <article class="panel-card metric-tile flowhub-kpi-card">
-            <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble @item.Tone">@LucideIcons.Svg(item.Icon, 19)</span></div>
-            <div class="metric-title"><h2 class="h6 mb-0">@item.Label</h2></div>
+            <div class="metric-title"><span class="metric-icon @item.Tone">@LucideIcons.Svg(item.Icon, 18)</span><h2 class="h6 mb-0">@item.Label</h2></div>
             <strong class="metric-value num">@Display(item.Value)</strong>
         </article>
     }
     @if (Model.Profit is { } profit)
     {
         <article class="panel-card metric-tile flowhub-kpi-card">
-            <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble green">@LucideIcons.Svg("trending-up", 19)</span></div>
-            <div class="metric-title"><h2 class="h6 mb-0">Bénéfice</h2></div>
+            <div class="metric-title"><span class="metric-icon green">@LucideIcons.Svg("trending-up", 18)</span><h2 class="h6 mb-0">Bénéfice</h2></div>
             <strong class="metric-value num">@(profit.Total is decimal amount ? Display(amount) : "—")</strong>
             <small>@profit.Note</small>
         </article>

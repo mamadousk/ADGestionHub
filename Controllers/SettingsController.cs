@@ -58,7 +58,8 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
         {
             StoreName = settings.StoreName, Address = settings.Address, Phone = settings.Phone, ContactEmail = settings.ContactEmail,
             Description = settings.Description, FooterMessage = settings.FooterMessage, PrimaryCurrencyCode = settings.PrimaryCurrencyCode,
-            CdfPerUsd = settings.CdfPerUsd, CustomPaymentMethods = settings.CustomPaymentMethods
+            CdfPerUsd = settings.CdfPerUsd, CustomPaymentMethods = settings.CustomPaymentMethods,
+            PreferredLanguage = AppLocalizer.NormalizeLanguage(settings.PreferredLanguage)
         }, setup);
     }
 
@@ -106,7 +107,18 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
                     settings.PrimaryCurrencyCode = model.PrimaryCurrencyCode;
                     settings.CdfPerUsd = rate;
                     settings.CountryCode = "CD";
-                    settings.PreferredLanguage = "fr";
+                    var resolvedLanguage = string.IsNullOrWhiteSpace(model.PreferredLanguage)
+                        ? AppLocalizer.NormalizeLanguage(settings.PreferredLanguage)
+                        : AppLocalizer.NormalizeLanguage(model.PreferredLanguage);
+                    settings.PreferredLanguage = resolvedLanguage;
+                    Response.Cookies.Append(AppLocalizer.CookieName, resolvedLanguage, new CookieOptions
+                    {
+                        Expires = DateTimeOffset.UtcNow.AddYears(1),
+                        HttpOnly = true,
+                        IsEssential = true,
+                        SameSite = SameSiteMode.Lax,
+                        Secure = Request.IsHttps
+                    });
                     settings.CustomPaymentMethods = methods.Length == 0 ? null : string.Join('\n', methods);
                     shop.Adresse = settings.Address ?? "";
                     shop.Telephone = settings.Phone ?? "";

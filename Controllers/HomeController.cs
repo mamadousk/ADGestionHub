@@ -53,6 +53,30 @@ public sealed class HomeController(IBoutiqueService boutiques, ITenantContextSer
     }
 
     [AllowAnonymous]
+    [HttpPost]
+    public IActionResult SetLanguage(string lang, string? returnUrl)
+    {
+        var normalized = AppLocalizer.NormalizeLanguage(lang);
+        Response.Cookies.Append(AppLocalizer.CookieName, normalized, new CookieOptions
+        {
+            Expires = DateTimeOffset.UtcNow.AddYears(1),
+            HttpOnly = true,
+            IsEssential = true,
+            SameSite = SameSiteMode.Lax,
+            Secure = Request.IsHttps
+        });
+
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+        {
+            return LocalRedirect(returnUrl);
+        }
+
+        return User.Identity?.IsAuthenticated == true
+            ? RedirectToAction(nameof(Index))
+            : RedirectToAction(nameof(Welcome));
+    }
+
+    [AllowAnonymous]
     public IActionResult Privacy() => RedirectToAction("Confidentialite", "Infos");
 
     [AllowAnonymous]

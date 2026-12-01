@@ -4,7 +4,7 @@
 }
 <div class="staff-page">
     <div class="page-heading staff-heading">
-        <div><p class="section-eyebrow"><span class="tiny-dot" aria-hidden="true"></span> Équipe et accès</p><h1>Modifier les accès</h1><p>@Model.UserName · Les nouveaux accès s’appliquent à la prochaine requête, sans nouvelle connexion.</p></div>
+        <div><p class="section-eyebrow"><span></span> Équipe et accès</p><h1>Modifier les accès</h1><p>@Model.UserName · Les nouveaux accès s’appliquent à la prochaine requête, sans nouvelle connexion.</p></div>
         <a asp-action="Index" class="btn btn-secondary-outline">@LucideIcons.Svg("arrow-left", 17, "me-1") Retour à l’équipe</a>
     </div>
     <form asp-action="Edit" asp-route-id="@Model.Id" method="post">

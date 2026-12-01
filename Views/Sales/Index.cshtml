@@ -5,33 +5,33 @@
     var profits = ViewData["SaleProfits"] as IReadOnlyDictionary<int, decimal?>;
 }
 <div class="page-heading">
-    <div><p class="section-eyebrow">Opérations</p><h1>Ventes et factures</h1><p>Suivez les ventes, leurs règlements et les factures commerciales.</p></div>
+    <div><p class="section-eyebrow">@L.T("Opérations", "Operations")</p><h1>@L.T("Ventes et factures", "Sales & invoices")</h1><p>@L.T("Suivez les ventes, leurs règlements et les factures commerciales.", "Track sales, their payments and commercial invoices.")</p></div>
     @if ((await StaffCtx.CurrentAsync()).Has(StaffPermission.Sell))
     {
-        <a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") Nouvelle vente</a>
+        <a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") @L.T("Nouvelle vente", "New sale")</a>
     }
 </div>
 @if (Model.Count == 0)
 {
-    <div class="panel-card empty-panel"><h2 class="h5">Aucune vente pour le moment</h2><p class="text-slate mb-0">Votre première vente apparaîtra ici avec son total et son solde.</p></div>
+    <div class="panel-card empty-panel"><h2 class="h5">@L.T("Aucune vente pour le moment", "No sale yet")</h2><p class="text-slate mb-0">@L.T("Votre première vente apparaîtra ici avec son total et son solde.", "Your first sale will appear here with its total and balance.")</p></div>
 }
 else
 {
     <div class="panel-card table-responsive"><table class="table table-ledger">
-        <thead><tr><th scope="col">Vente</th><th scope="col">Client</th><th scope="col" class="text-end">Total</th>
-            @if (profits != null) { <th scope="col" class="text-end">Bénéfice</th> }
-            <th scope="col" class="text-end">Reste dû</th><th scope="col">Règlement</th></tr></thead>
+        <thead><tr><th scope="col">@L.T("Vente", "Sale")</th><th scope="col">@L.T("Client", "Customer")</th><th scope="col" class="text-end">@L.T("Total", "Total")</th>
+            @if (profits != null) { <th scope="col" class="text-end">@L.T("Bénéfice", "Profit")</th> }
+            <th scope="col" class="text-end">@L.T("Reste dû", "Balance due")</th><th scope="col">@L.T("Règlement", "Payment")</th></tr></thead>
         <tbody>
         @foreach (var sale in Model)
         {
             var badge = sale.IsCancelled ? "danger" : sale.Balance == 0 ? "success" : "warning";
             <tr><td><a class="fw-semibold" asp-action="Details" asp-route-id="@sale.Id">@sale.Number</a><div class="text-slate small">@sale.SaleDate.ToString("dd/MM/yyyy HH:mm")</div>
                 <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(sale.CreatedByUserId ?? string.Empty))" /></td>
-                <td>@(sale.CustomerName ?? "Client de passage")</td><td class="text-end text-nowrap">@Money.Display(sale.FinalPrice, sale.CurrencyCode)</td>
+                <td>@(sale.CustomerName ?? L.T("Client de passage", "Walk-in customer"))</td><td class="text-end text-nowrap">@Money.Display(sale.FinalPrice, sale.CurrencyCode)</td>
                 @if (profits != null)
                 {
                     var profit = profits[sale.Id];
-                    <td class="text-end text-nowrap" title="@(profit == null ? (sale.IsCancelled ? "Vente annulée" : "Coût d’achat non disponible") : null)">@(profit is decimal amount ? Money.Display(amount, sale.CurrencyCode) : "—")</td>
+                    <td class="text-end text-nowrap" title="@(profit == null ? (sale.IsCancelled ? L.T("Vente annulée", "Voided sale") : L.T("Coût d’achat non disponible", "Purchase cost unavailable")) : null)">@(profit is decimal amount ? Money.Display(amount, sale.CurrencyCode) : "—")</td>
                 }
                 <td class="text-end text-nowrap">@Money.Display(sale.Balance, sale.CurrencyCode)</td><td><span class="status-pill @badge">@sale.PaymentStatus</span></td></tr>
         }

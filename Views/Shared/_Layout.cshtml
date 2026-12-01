@@ -42,9 +42,10 @@
     }
 
     var lang = L.CurrentLanguage;
+    var returnPath = $"{Context.Request.Path}{Context.Request.QueryString}";
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
-    var roleBadge = isSuperAdmin ? "Super Admin" : isAdmin ? "Administrateur" : "Collaborateur";
+    var roleBadge = isSuperAdmin ? "Super Admin" : isAdmin ? L.T("Administrateur", "Administrator") : L.T("Collaborateur", "Staff");
 }
 
 <!DOCTYPE html>
@@ -74,13 +75,11 @@
         <div class="sidebar-backdrop" aria-hidden="true" data-sidebar-backdrop></div>
 
         <div class="app-shell">
-            <!-- Navigation latérale claire inspirée FlowHub (accent orange) -->
+            <!-- Navigation latérale claire sur fond blanc (palette Veselty / Persimmon) -->
             <aside id="appSidebar" class="app-sidebar">
                 <div class="sidebar-heading">
                     <a class="sidebar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                        <span class="sidebar-brand-pill">
-                            <partial name="_BrandLogo" model="true" />
-                        </span>
+                        <partial name="_BrandLogo" model="false" />
                     </a>
                     <button type="button" class="sidebar-close d-lg-none" data-sidebar-close aria-label="Fermer le menu">
                         @LucideIcons.Svg("x", 19)
@@ -140,13 +139,13 @@
                         if (Can(StaffPermission.Sell))
                         {
                             <a class="sidebar-link @(ctrl == "Sales" && (act == "Create" || !Can(StaffPermission.SalesHistory)) ? "active" : "")" asp-area="" asp-controller="Sales" asp-action="Create">
-                                @LucideIcons.Svg("shopping-bag", 17)<span>Nouvelle vente</span>
+                                @LucideIcons.Svg("shopping-bag", 17)<span>@L.T("Nouvelle vente", "New sale")</span>
                             </a>
                         }
                         if (Can(StaffPermission.SalesHistory))
                         {
                             <a class="sidebar-link @(ctrl == "Sales" && act != "Create" ? "active" : "")" asp-area="" asp-controller="Sales" asp-action="Index">
-                                @LucideIcons.Svg("receipt", 17)<span>Ventes et factures</span>
+                                @LucideIcons.Svg("receipt", 17)<span>@L.T("Ventes et factures", "Sales & invoices")</span>
                             </a>
                         }
                         if (Can(StaffPermission.Catalogue))
@@ -163,7 +162,7 @@
                         }
                         if (Can(StaffPermission.Expenses) || isAdmin)
                         {
-                            <div class="sidebar-section-label mt-2">Trésorerie</div>
+                            <div class="sidebar-section-label mt-2">@L.T("Trésorerie", "Cash flow")</div>
                         }
                         if (Can(StaffPermission.Expenses))
                         {
@@ -174,15 +173,15 @@
                         if (isAdmin)
                         {
                             <a class="sidebar-link @(ctrl == "Payments" ? "active" : "")" asp-area="" asp-controller="Payments" asp-action="Index">
-                                @LucideIcons.Svg("layers", 17)<span>Encaissements et règlements</span>
+                                @LucideIcons.Svg("layers", 17)<span>@L.T("Encaissements et règlements", "Receipts & settlements")</span>
                             </a>
                             <a class="sidebar-link @(ctrl == "Debts" ? "active" : "")" asp-area="" asp-controller="Debts" asp-action="Index">
-                                @LucideIcons.Svg("clock", 17)<span>Créances clients</span>
+                                @LucideIcons.Svg("clock", 17)<span>@L.T("Créances clients", "Customer receivables")</span>
                             </a>
                         }
                         if (Can(StaffPermission.Reports) || isAdmin)
                         {
-                            <div class="sidebar-section-label mt-2">Pilotage</div>
+                            <div class="sidebar-section-label mt-2">@L.T("Pilotage", "Management")</div>
                         }
                         if (Can(StaffPermission.Reports))
                         {
@@ -201,11 +200,6 @@
                         }
                     }
                 </nav>
-
-                <div class="sidebar-tagline" aria-hidden="true">
-                    <div class="sidebar-tagline-waves"></div>
-                    <p>Gestion plus claire.<br /><strong>Croissance maîtrisée.</strong></p>
-                </div>
 
                 <div class="sidebar-footer d-flex justify-content-between align-items-center">
                     <span class="brand-label"><partial name="_BrandMark" /> AD Gestion Hub</span>
@@ -249,6 +243,14 @@
                                 </span>
                             </div>
                         }
+
+                        <form asp-area="" asp-controller="Home" asp-action="SetLanguage" method="post" class="topbar-lang m-0">
+                            <input type="hidden" name="returnUrl" value="@returnPath" />
+                            <div class="lang-switcher lang-switcher--compact lang-switcher--topbar" role="group" aria-label="@L.T("Langue", "Language")">
+                                <button type="submit" name="lang" value="fr" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-pressed="@(lang == "fr" ? "true" : "false")" title="Français">FR</button>
+                                <button type="submit" name="lang" value="en" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-pressed="@(lang == "en" ? "true" : "false")" title="English">EN</button>
+                            </div>
+                        </form>
 
                         <button type="button" class="topbar-icon-btn d-none d-sm-inline-grid" data-bs-toggle="modal" data-bs-target="#feedbackModal" title="@L["Nav.Feedback"]" aria-label="@L["Nav.Feedback"]">
                             @LucideIcons.Svg("bell", 17)
@@ -331,28 +333,35 @@
                 </a>
                 @if (marketing)
                 {
-                    <nav class="public-nav-links public-nav-pill" aria-label="Découvrir le produit">
-                        <a href="#benefices">Bénéfices</a>
-                        <a href="#demo">Démo</a>
-                        <a href="#tarifs">Tarifs</a>
-                        <a href="#fonctionnalites">Fonctionnalités</a>
+                    <nav class="public-nav-links public-nav-pill" aria-label="@L.T("Découvrir le produit", "Explore the product")">
+                        <a href="#benefices">@L.T("Bénéfices", "Benefits")</a>
+                        <a href="#demo">@L.T("Démo", "Demo")</a>
+                        <a href="#tarifs">@L.T("Tarifs", "Pricing")</a>
+                        <a href="#fonctionnalites">@L.T("Fonctionnalités", "Features")</a>
                     </nav>
                 }
                 <div class="public-nav-cta d-flex flex-wrap align-items-center gap-2">
+                    <form asp-area="" asp-controller="Home" asp-action="SetLanguage" method="post" class="m-0 d-inline-flex">
+                        <input type="hidden" name="returnUrl" value="@returnPath" />
+                        <div class="lang-switcher lang-switcher--compact" role="group" aria-label="@L.T("Langue", "Language")">
+                            <button type="submit" name="lang" value="fr" class="lang-switcher-btn @(lang == "fr" ? "is-active" : "")" aria-pressed="@(lang == "fr" ? "true" : "false")" title="Français">FR</button>
+                            <button type="submit" name="lang" value="en" class="lang-switcher-btn @(lang == "en" ? "is-active" : "")" aria-pressed="@(lang == "en" ? "true" : "false")" title="English">EN</button>
+                        </div>
+                    </form>
                     @if (isAuthenticated)
                     {
                         if (ViewData["AccountFlow"] is not true)
                         {
-                            <a class="btn btn-accent btn-pill" asp-area="" asp-controller="Home" asp-action="Index">Mon espace @LucideIcons.Svg("arrow-right", 15)</a>
+                            <a class="btn btn-accent btn-pill" asp-area="" asp-controller="Home" asp-action="Index">@L.T("Mon espace", "My workspace") @LucideIcons.Svg("arrow-right", 15)</a>
                         }
                         <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="m-0">
-                            <button type="submit" class="btn btn-secondary-outline btn-pill">Se déconnecter</button>
+                            <button type="submit" class="btn btn-secondary-outline btn-pill">@L.T("Se déconnecter", "Sign out")</button>
                         </form>
                     }
                     else
                     {
-                        <a class="btn @(marketing ? "btn-login-pill" : "btn-secondary-outline")" asp-area="Identity" asp-page="/Account/Login">Se connecter</a>
-                        <a class="btn btn-accent @(marketing ? "btn-pill d-none d-sm-inline-flex" : "")" asp-area="Identity" asp-page="/Account/Register">Créer un compte</a>
+                        <a class="btn @(marketing ? "btn-login-pill" : "btn-secondary-outline")" asp-area="Identity" asp-page="/Account/Login">@L.T("Se connecter", "Sign in")</a>
+                        <a class="btn btn-accent @(marketing ? "btn-pill d-none d-sm-inline-flex" : "")" asp-area="Identity" asp-page="/Account/Register">@L.T("Créer un compte", "Sign up")</a>
                     }
                 </div>
             </div>
@@ -380,10 +389,10 @@
                         <a class="public-footer-brand" asp-area="" asp-controller="Home" asp-action="@(isAuthenticated ? "Index" : "Welcome")">
                             <partial name="_BrandLogo" model="true" />
                         </a>
-                        <span class="saasify-footer-tab">Tableau de bord</span>
+                        <span class="saasify-footer-tab">@L.T("Tableau de bord", "Dashboard")</span>
                         <div class="saasify-footer-search" aria-hidden="true">
                             @LucideIcons.Svg("search", 14)
-                            <span>Rechercher ventes, stock, clients...</span>
+                            <span>@L.T("Rechercher ventes, stock, clients...", "Search sales, stock, customers...")</span>
                         </div>
                         <div class="saasify-footer-icons" aria-hidden="true">
                             <span>@LucideIcons.Svg("bell", 15)</span>
@@ -417,7 +426,7 @@
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <div class="fw-semibold text-dark mb-2">Contact</div>
+                        <div class="fw-semibold text-dark mb-2">@L.T("Contact", "Contact")</div>
                         <div class="mb-1">@LegalPublication.Address</div>
                         <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a><br />
                         @if (ViewData["AccountFlow"] is not true)

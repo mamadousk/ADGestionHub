@@ -76,6 +76,7 @@ public sealed class ShopSettingsInput
     [Range(typeof(decimal), "0.000001", "1000000000", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = "Saisissez un taux strictement positif.")]
     public decimal? CdfPerUsd { get; set; }
     [StringLength(600)] public string? CustomPaymentMethods { get; set; }
+    [StringLength(10)] public string? PreferredLanguage { get; set; }
 }
 
 public sealed record BusinessHistory<T>(T Contact, IReadOnlyList<DocumentBalance> Documents);

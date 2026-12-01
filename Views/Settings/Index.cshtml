@@ -65,10 +65,18 @@
                     <div class="input-group"><span class="input-group-text">1 USD =</span><input asp-for="CdfPerUsd" asp-format="{0:0.######}" class="form-control num" inputmode="decimal" placeholder="Ex. 2800" /><span class="input-group-text">CDF</span></div>
                     <div class="form-text">Sans taux, saisissez vos opérations dans la devise du catalogue. Un nouveau taux ne modifie pas les opérations déjà enregistrées.</div>
                 </div>
+                <div class="mb-3">
+                    <label asp-for="CustomPaymentMethods" class="form-label">@L.T("Autres moyens de paiement", "Additional payment methods")</label>
+                    <textarea asp-for="CustomPaymentMethods" class="form-control" rows="3" placeholder="@L.T("Un moyen par ligne", "One method per line")"></textarea>
+                    <div class="form-text">@L.T("Jusqu’à 8 moyens supplémentaires. Espèces, Mobile Money et Virement bancaire sont déjà proposés.", "Up to 8 additional methods. Cash, Mobile Money and Bank transfer are already included.")</div>
+                </div>
                 <div>
-                    <label asp-for="CustomPaymentMethods" class="form-label">Autres moyens de paiement</label>
-                    <textarea asp-for="CustomPaymentMethods" class="form-control" rows="3" placeholder="Un moyen par ligne"></textarea>
-                    <div class="form-text">Jusqu’à 8 moyens supplémentaires. Espèces, Mobile Money et Virement bancaire sont déjà proposés.</div>
+                    <label asp-for="PreferredLanguage" class="form-label">@L.T("Langue de l’interface", "Interface language")</label>
+                    <select asp-for="PreferredLanguage" class="form-select">
+                        <option value="fr">Français (FR)</option>
+                        <option value="en">English (EN)</option>
+                    </select>
+                    <div class="form-text">@L.T("Choisissez la langue par défaut affichée pour votre boutique.", "Choose the default language displayed for your store.")</div>
                 </div>
             </section>
         </div>

@@ -46,7 +46,11 @@ namespace AdGestionHub.Services
             }
 
             settings ??= CommerceWriter.DefaultSettings(null);
-            const string resolvedLang = "fr";
+            var resolvedLang = AppLocalizer.NormalizeLanguage(settings.PreferredLanguage);
+            if (httpContext != null && httpContext.Request.Cookies.TryGetValue(AppLocalizer.CookieName, out var cookieLang) && !string.IsNullOrWhiteSpace(cookieLang))
+            {
+                resolvedLang = AppLocalizer.NormalizeLanguage(cookieLang);
+            }
             var countryProfile = CountryProfileCatalog.GetCountry("CD");
             var primaryCurrency = CountryProfileCatalog.GetCurrency(settings.PrimaryCurrencyCode);
             var secondaryCurrency = Money.IsMvpCurrency(primaryCurrency.Code) && settings.CdfPerUsd is > 0

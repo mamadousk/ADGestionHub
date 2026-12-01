@@ -3,9 +3,9 @@
         <svg class="marketing-commerce-vectors" viewBox="0 0 640 480" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
             <defs>
                 <linearGradient id="commerce-trace-ink" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#FF5A1F" />
-                    <stop offset="53%" stop-color="#FF8A00" />
-                    <stop offset="100%" stop-color="#FDBA74" />
+                    <stop offset="0%" stop-color="#E66426" />
+                    <stop offset="53%" stop-color="#F87941" />
+                    <stop offset="100%" stop-color="#F9B095" />
                 </linearGradient>
                 <path id="commerce-trace" pathLength="100" d="M-30 418C67 489 184 453 281 408S435 318 484 229 561 100 671 79" />
             </defs>
@@ -26,35 +26,35 @@
         <span class="marketing-vector-badge marketing-vector-badge--report marketing-moving" aria-hidden="true">@LucideIcons.Svg("bar-chart-3", 22)</span>
         <span class="marketing-vector-badge marketing-vector-badge--payment marketing-moving" aria-hidden="true">@LucideIcons.Svg("wallet", 22)</span>
         <div class="marketing-scene-head">
-            <span class="marketing-scene-label" aria-hidden="true"><span class="tiny-dot"></span> Le logiciel en aperçu</span>
+            <span class="marketing-scene-label" aria-hidden="true">@L.T("Le logiciel en aperçu", "Software preview")</span>
             <div class="marketing-scene-actions">
-                <span class="marketing-scene-chip marketing-scene-sale marketing-moving" aria-hidden="true">@LucideIcons.Svg("shopping-bag", 15) Vente suivie</span>
-                <button class="marketing-scene-toggle" type="button" data-scene-motion-toggle aria-label="Mettre le décor en pause" aria-pressed="false" aria-controls="commerce-scene" hidden>
+                <span class="marketing-scene-chip marketing-scene-sale marketing-moving" aria-hidden="true">@LucideIcons.Svg("shopping-bag", 15) @L.T("Vente suivie", "Tracked sale")</span>
+                <button class="marketing-scene-toggle" type="button" data-scene-motion-toggle aria-label="@L.T("Mettre le décor en pause", "Pause the scene motion")" aria-pressed="false" aria-controls="commerce-scene" hidden>
                     @LucideIcons.Svg("pause", 18, "marketing-scene-icon-pause")
                     @LucideIcons.Svg("play", 16, "marketing-scene-icon-play")
                 </button>
             </div>
         </div>
 
-        <a class="marketing-desktop-device" href="@Url.Content("~/images/demo/tableau-de-bord.webp")" target="_blank" rel="noopener" aria-label="Agrandir la vue ordinateur (nouvel onglet)">
+        <a class="marketing-desktop-device" href="@Url.Content("~/images/demo/tableau-de-bord.webp")" target="_blank" rel="noopener" aria-label="@L.T("Agrandir la vue ordinateur (nouvel onglet)", "Enlarge the desktop view (new tab)")">
             <span class="marketing-desktop-frame">
                 <span class="marketing-desktop-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
                 <img src="~/images/demo/tableau-de-bord.webp" asp-append-version="true" width="1160" height="860"
-                     alt="Tableau de bord de Comptoir Démo sur ordinateur : ventes, recettes encaissées, créances et alertes de stock."
+                     alt="@L.T("Tableau de bord de Comptoir Démo sur ordinateur : ventes, recettes encaissées, créances et alertes de stock.", "Comptoir Démo dashboard on desktop: sales, cash collected, receivables and stock alerts.")"
                      fetchpriority="high" decoding="async" />
             </span>
             <span class="marketing-monitor-stand" aria-hidden="true"></span>
         </a>
-        <a class="marketing-phone-device" href="@Url.Content("~/images/demo/tableau-de-bord-mobile.webp")" target="_blank" rel="noopener" aria-label="Agrandir la vue iPhone 18 Pro Max (nouvel onglet)">
+        <a class="marketing-phone-device" href="@Url.Content("~/images/demo/tableau-de-bord-mobile.webp")" target="_blank" rel="noopener" aria-label="@L.T("Agrandir la vue iPhone 18 Pro Max (nouvel onglet)", "Enlarge the iPhone 18 Pro Max view (new tab)")">
             <span class="marketing-phone-display">
                 <img src="~/images/demo/tableau-de-bord-mobile.webp" asp-append-version="true" width="824" height="1710"
-                     alt="Maquette du tableau de bord sur iPhone 18 Pro Max : 244 000 CDF de ventes, 214 000 CDF encaissés et 30 000 CDF à recevoir."
+                     alt="@L.T("Maquette du tableau de bord sur iPhone 18 Pro Max : 244 000 CDF de ventes, 214 000 CDF encaissés et 30 000 CDF à recevoir.", "Dashboard mock-up on iPhone 18 Pro Max: CDF 244,000 in sales, CDF 214,000 collected and CDF 30,000 to collect.")"
                      decoding="async" />
                 <span class="marketing-phone-island" aria-hidden="true"></span>
                 <span class="marketing-phone-home" aria-hidden="true"></span>
             </span>
         </a>
-        <span class="marketing-scene-chip marketing-scene-stock marketing-moving" aria-hidden="true">@LucideIcons.Svg("package", 16) Stock à jour</span>
+        <span class="marketing-scene-chip marketing-scene-stock marketing-moving" aria-hidden="true">@LucideIcons.Svg("package", 16) @L.T("Stock à jour", "Stock updated")</span>
     </div>
-    <figcaption>Aperçus illustrés · Données fictives</figcaption>
+    <figcaption>@L.T("Aperçus illustrés · Données fictives", "Illustrated previews · Sample data")</figcaption>
 </figure>
