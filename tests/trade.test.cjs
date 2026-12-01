@@ -1,6 +1,6 @@
 const test = require('node:test');
 const { strictEqual, deepStrictEqual } = require('node:assert');
-const { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview } = require('../wwwroot/js/trade');
+const { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview, enMessages } = require('../wwwroot/js/trade');
 
 test('Saisie française et décimales conservées en centimes', () => {
     strictEqual(cents('1\u202f000,50'), 100050n);
@@ -48,4 +48,13 @@ test('Acompte, crédit et monnaie calculés séparément du total à enregistrer
     strictEqual(paymentPreview(499975n, 'Full', '', '').error, null);
     for (const amount of ['0', '4999,75', '5000', '9,999', '']) strictEqual(typeof paymentPreview(499975n, 'Partial', amount).error, 'string');
     for (const amount of ['4000', '1.234', '-5']) strictEqual(typeof paymentPreview(499975n, 'Full', '', amount).error, 'string');
+});
+
+test('Les messages du tunnel de vente suivent la langue de la page', () => {
+    const fr = paymentPreview(1000n, 'Partial', '5000');
+    const en = paymentPreview(1000n, 'Partial', '5000', undefined, enMessages);
+    strictEqual(fr.error, 'Indiquez un acompte supérieur à zéro et inférieur au total.');
+    strictEqual(en.error, 'Enter a deposit greater than zero and less than the total.');
+    strictEqual(paymentPreview(1000n, 'Full', '', 'abc', enMessages).error, 'Check the amount received (two decimals at most).');
+    strictEqual(paymentPreview(1000n, 'Full', '', '1', { tenderedFormat: 'x', tenderedShort: 'y' }).error, 'y');
 });

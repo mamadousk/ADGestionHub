@@ -1,19 +1,19 @@
 ﻿@model AdGestionHub.Models.ErrorViewModel
 @{
-    ViewData["Title"] = "Erreur";
+    ViewData["Title"] = L.T("Erreur", "Error");
 }
 
-<h1 class="text-danger">Erreur.</h1>
-<h2 class="text-danger">Une erreur s'est produite lors du traitement de votre requête.</h2>
+<h1 class="text-danger">@L.T("Erreur.", "Error.")</h1>
+<h2 class="text-danger">@L.T("Une erreur s'est produite lors du traitement de votre requête.", "An error occurred while processing your request.")</h2>
 
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>ID de la requête :</strong> <code>@Model.RequestId</code>
+        <strong>@L.T("ID de la requête :", "Request ID:")</strong> <code>@Model.RequestId</code>
     </p>
 }
 
-<h3>Mode Développement</h3>
+<h3>@L.T("Mode Développement", "Development mode")</h3>
 <p>
-    L'activation de l'environnement <strong>Développement</strong> affiche des informations détaillées sur l'erreur.
+    @L.T("L’activation de l’environnement", "Switching to the") <strong>@L.T("Développement", "Development")</strong> @L.T("affiche des informations détaillées sur l’erreur.", "environment displays detailed information about the error.")
 </p>

@@ -1,6 +1,6 @@
 @model IReadOnlyList<Client>
 @{
-    ViewData["Title"] = "Clients";
+    ViewData["Title"] = L["Nav.Clients"];
     var showHistory = (await StaffCtx.CurrentAsync()).Has(StaffPermission.SalesHistory);
     var rows = Model.Select(c => new ContactRow(c.Id, c.Name, c.Phone, c.Email, c.Address)).ToList();
 }

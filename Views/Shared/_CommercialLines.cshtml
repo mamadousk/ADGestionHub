@@ -1,7 +1,7 @@
 @model CommercialTable
 <div class="table-responsive">
     <table class="table table-ledger">
-        <thead><tr><th scope="col">Produit</th><th scope="col" class="text-end">Quantité</th><th scope="col" class="text-end">Prix unitaire</th><th scope="col" class="text-end">Total ligne</th></tr></thead>
+        <thead><tr><th scope="col">@L.T("Produit", "Product")</th><th scope="col" class="text-end">@L["Doc.Qty"]</th><th scope="col" class="text-end">@L["Doc.UnitPrice"]</th><th scope="col" class="text-end">@L.T("Total ligne", "Line total")</th></tr></thead>
         <tbody>
         @foreach (var line in Model.Lines)
         {

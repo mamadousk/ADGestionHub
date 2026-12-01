@@ -144,6 +144,8 @@
         // 3. Soumission AJAX fluide du formulaire de Feedback global
         var feedbackForm = document.getElementById("globalFeedbackForm");
         if (feedbackForm) {
+            var feedbackThanks = feedbackForm.dataset.thanks || "Merci pour votre avis !";
+            var feedbackInvalid = feedbackForm.dataset.invalid || "Veuillez saisir un commentaire valide avant d'envoyer.";
             feedbackForm.addEventListener("submit", function (e) {
                 e.preventDefault();
                 var submitBtn = feedbackForm.querySelector("button[type='submit']");
@@ -164,7 +166,7 @@
                     .then(function (data) {
                         if (feedbackAlert) {
                             feedbackAlert.className = "alert alert-success small py-2 mb-3";
-                            feedbackAlert.textContent = (data && data.message) || "Merci pour votre avis !";
+                            feedbackAlert.textContent = (data && data.message) || feedbackThanks;
                             feedbackAlert.classList.remove("d-none");
                         }
                         feedbackForm.reset();
@@ -180,7 +182,7 @@
                     .catch(function () {
                         if (feedbackAlert) {
                             feedbackAlert.className = "alert alert-danger small py-2 mb-3";
-                            feedbackAlert.textContent = "Veuillez saisir un commentaire valide avant d'envoyer.";
+                            feedbackAlert.textContent = feedbackInvalid;
                             feedbackAlert.classList.remove("d-none");
                         }
                     })

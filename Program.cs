@@ -34,6 +34,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAppLocalizer, AppLocalizer>();
+builder.Services.AddScoped<LocalizedModelStateFilter>();
 builder.Services.AddScoped<ICacheService, CacheService>();
 builder.Services.AddScoped<IBoutiqueService, BoutiqueService>();
 builder.Services.AddScoped<ITenantContextService, TenantContextService>();
@@ -144,6 +145,9 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
     options.ModelBinderProviders.Insert(0, new FlexibleDecimalModelBinderProvider());
 });
+// Applies to MVC views and Razor Pages: English pages get English validation messages.
+builder.Services.Configure<MvcOptions>(options => options.Filters.Add<LocalizedModelStateFilter>());
+builder.Services.AddRazorPages();
 
 // --- SÉCURITÉ HSTS ---
 builder.Services.AddHsts(options =>

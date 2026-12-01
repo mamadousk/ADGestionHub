@@ -1,8 +1,8 @@
 @page
 @model RegisterConfirmationModel
-@{ ViewData["Title"] = "Confirmation de l’adresse e-mail"; }
+@{ ViewData["Title"] = L.T("Confirmation de l’adresse e-mail", "Email address confirmation"); }
 <div class="py-4">
-    <h1>Confirmation de l’adresse e-mail</h1>
-    <p>Si vous avez reçu un message de confirmation, ouvrez le lien qu’il contient.</p>
-    <a asp-page="./Login" class="btn btn-accent">Aller à la connexion</a>
+    <h1>@L.T("Confirmation de l’adresse e-mail", "Email address confirmation")</h1>
+    <p>@L.T("Si vous avez reçu un message de confirmation, ouvrez le lien qu’il contient.", "If you received a confirmation email, open the link it contains.")</p>
+    <a asp-page="./Login" class="btn btn-accent">@L.T("Aller à la connexion", "Go to sign in")</a>
 </div>

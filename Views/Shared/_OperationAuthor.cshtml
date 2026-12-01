@@ -1,5 +1,5 @@
 @model OperationAuthor
 @if (Model is { } author)
 {
-    <small class="text-slate operation-author d-block">Par @author.Caption</small>
+    <small class="text-slate operation-author d-block">@L.T("Par", "By") @author.Caption</small>
 }

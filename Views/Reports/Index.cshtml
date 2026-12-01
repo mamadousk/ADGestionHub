@@ -1,6 +1,6 @@
 @model BusinessReport
 @{
-    ViewData["Title"] = "Rapports";
+    ViewData["Title"] = L["Nav.Reports"];
     var permissions = await StaffCtx.CurrentAsync();
     string Display(decimal value) => Money.Display(value, Model.Currency);
     var from = Model.Period.Start.ToString("yyyy-MM-dd");
@@ -97,7 +97,7 @@
                 @foreach (var payment in operations.Receipts)
                 {
                     var kind = payment.SaleId.HasValue ? L.T("Vente", "Sale") : payment.DebtId.HasValue ? L.T("Créance manuelle", "Manual receivable") : L.T("Recette diverse", "Other income");
-                    <tr><td>@payment.RecordedAt.ToString("dd/MM/yyyy")</td><td>@kind<div class="small text-slate">@PaymentMeans.Display(payment.Method)</div>
+                    <tr><td>@payment.RecordedAt.ToString("dd/MM/yyyy")</td><td>@kind<div class="small text-slate">@PaymentMeans.Display(payment.Method, L.IsEnglish)</div>
                         <partial name="_OperationAuthor" model="@(authors?.GetValueOrDefault(payment.CreatedByUserId ?? string.Empty))" />
                     </td><td class="text-end text-nowrap">@Money.Display(payment.Amount, payment.CurrencyCode)</td></tr>
                 }

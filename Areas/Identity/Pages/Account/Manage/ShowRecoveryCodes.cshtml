@@ -1,7 +1,7 @@
 ﻿@page
 @model ShowRecoveryCodesModel
 @{
-    ViewData["Title"] = "Recovery codes";
+    ViewData["Title"] = L.T("Codes de secours", "Recovery codes");
     ViewData["ActivePage"] = "TwoFactorAuthentication";
 }
 
@@ -9,10 +9,10 @@
 <h3>@ViewData["Title"]</h3>
 <div class="alert alert-warning" role="alert">
     <p>
-        <strong>Put these codes in a safe place.</strong>
+        <strong>@L.T("Conservez ces codes en lieu sûr.", "Store these codes in a safe place.")</strong>
     </p>
     <p>
-        If you lose your device and don't have the recovery codes you will lose access to your account.
+        @L.T("Si vous perdez votre appareil sans les codes de secours, l’accès au compte sera perdu.", "If you lose your device and have no recovery codes, account access is lost.")
     </p>
 </div>
 <div class="row">

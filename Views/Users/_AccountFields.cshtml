@@ -5,7 +5,7 @@
     <span asp-validation-for="UserName" class="text-sober-red small"></span>
 </div>
 <div>
-    <label asp-for="FullName" class="form-label">Nom complet <span class="text-slate fw-normal">(facultatif)</span></label>
+    <label asp-for="FullName" class="form-label">@L.T("Nom complet", "Full name") <span class="text-slate fw-normal">@L.T("(facultatif)", "(optional)")</span></label>
     <input asp-for="FullName" class="form-control" autocomplete="off" />
     <span asp-validation-for="FullName" class="text-sober-red small"></span>
 </div>

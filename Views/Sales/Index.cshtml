@@ -1,6 +1,6 @@
 @model IReadOnlyList<Sale>
 @{
-    ViewData["Title"] = "Ventes et factures";
+    ViewData["Title"] = L["Nav.Sales"];
     var authors = ViewData["OperationAuthors"] as IReadOnlyDictionary<string, OperationAuthor>;
     var profits = ViewData["SaleProfits"] as IReadOnlyDictionary<int, decimal?>;
 }

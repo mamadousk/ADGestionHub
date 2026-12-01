@@ -24,9 +24,9 @@
         const selected = new Set(inputs.filter(input => input.checked).map(input => input.value));
         const profile = profiles.find(option => equals(option.codes, selected));
         for (const option of profiles) option.button.setAttribute('aria-pressed', String(option === profile));
-        names.textContent = profile?.button.dataset.staffPreset ?? (!selected.size ? 'Aucun accès métier'
-            : equals(legacy, selected) ? 'Équipe polyvalente' : 'Sur mesure');
-        count.textContent = `${selected.size} accès`;
+        names.textContent = profile?.button.dataset.staffPreset ?? (!selected.size ? editor.dataset.profileNone
+            : equals(legacy, selected) ? editor.dataset.profileMixed : editor.dataset.profileCustom);
+        count.textContent = `${selected.size} ${editor.dataset.countLabel}`;
     }
 
     for (const { button, codes } of profiles) {

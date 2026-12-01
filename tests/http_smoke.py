@@ -609,7 +609,12 @@ def run(base, db_file, superadmin):
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
     assert '<h1 id="hero-title">Pilotez votre entreprise,' in text and 'Une vente, quatre écrans.' in text
     assert 'Bénéfices pour votre PME' in text
-    assert 'non normalisés DGI' in text and 'En préparation' in text and 'données fictives' in text
+    assert 'non normalisés DGI' in text and 'données fictives' in text
+    # Three commercial plans, monthly or yearly billing, and the feature comparison.
+    assert 'Accès gratuit' in text and 'Pro' in text and 'Business' in text
+    assert '2 mois offerts' in text and 'data-billing-option="yearly"' in text
+    assert 'Comparer les fonctionnalités' in text and 'saasify-compare-table' in text
+    assert '9 $' in text and '90 $' in text and '19 $' in text and '190 $' in text
     assert 'iPhone 18 Pro Max' in text and 'marketing-vector-flow' in text and 'data-scene-motion-toggle' in text
     assert '/js/marketing-motion.js' in text and 'marketing-reading-progress' in text
     assert 'data-landing-reveal' in text and 'data-landing-stagger' in text and 'data-landing-draw' in text

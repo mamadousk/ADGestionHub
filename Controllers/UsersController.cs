@@ -9,7 +9,8 @@ using Microsoft.EntityFrameworkCore;
 namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = "ManageUsers")]
-public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqueService boutiques, CommerceWriter writer, OperationJournal journal) : Controller
+public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqueService boutiques, CommerceWriter writer, OperationJournal journal,
+    IAppLocalizer localizer) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -31,7 +32,7 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
         var from = startDate?.Date;
         var to = endDate?.Date;
         if (from > DateTime.Today || to > DateTime.Today || from > to)
-            ModelState.AddModelError("", "Choisissez des dates dans l’ordre, sans date future.");
+            ModelState.AddModelError("", localizer.T("Choisissez des dates dans l’ordre, sans date future.", "Choose dates in order, without a future date."));
         pageNumber = Math.Clamp(pageNumber, 1, int.MaxValue / OperationJournal.PageSize);
         if (!ModelState.IsValid) return View(new StaffActivityPage(ToRow(employee), from, to, pageNumber, false, []));
         var (entries, hasNext) = await journal.HistoryAsync(shop, employee.Id, from, to?.AddDays(1), pageNumber, HttpContext.RequestAborted);
@@ -70,7 +71,7 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
             TempData["SuccessMessage"] = $"Le compte employé « {user.UserName} » a été créé.";
             return RedirectToAction(nameof(Index));
         }
-        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, error.Message); }
+        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
         catch (CommerceNotFoundException) { return Forbid(); }
         catch (DbUpdateException) { ModelState.AddModelError(string.Empty, "Ce compte n’a pas pu être créé. Vérifiez l’identifiant et l’e-mail."); }
         return View(model);
@@ -126,7 +127,7 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
             TempData["SuccessMessage"] = $"L’employé « {user.UserName} » a été mis à jour.";
             return RedirectToAction(nameof(Index));
         }
-        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, error.Message); }
+        catch (CommerceRuleException error) { ModelState.AddModelError(string.Empty, UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
         catch (CommerceNotFoundException) { return Forbid(); }
         catch (DbUpdateException) { ModelState.AddModelError(string.Empty, "Ce compte n’a pas pu être mis à jour."); }
         return View(model);
@@ -155,11 +156,11 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
                 await writer.AuditAsync(shop, $"Compte employé supprimé : {user.UserName}");
                 return true;
             });
-            TempData["SuccessMessage"] = $"L’employé « {user.UserName} » a été supprimé.";
+            TempData["SuccessMessage"] = localizer.T($"L’employé « {user.UserName} » a été supprimé.", $"The employee “{user.UserName}” has been deleted.");
         }
         catch (CommerceNotFoundException) { return Forbid(); }
-        catch (CommerceRuleException) { TempData["ErrorMessage"] = "Ce compte n’a pas pu être supprimé."; }
-        catch (DbUpdateException) { TempData["ErrorMessage"] = "Ce compte n’a pas pu être supprimé."; }
+        catch (CommerceRuleException) { TempData["ErrorMessage"] = localizer.T("Ce compte n’a pas pu être supprimé.", "This account could not be deleted."); }
+        catch (DbUpdateException) { TempData["ErrorMessage"] = localizer.T("Ce compte n’a pas pu être supprimé.", "This account could not be deleted."); }
         return RedirectToAction(nameof(Index));
     }
 
@@ -179,18 +180,18 @@ public sealed class UsersController(UserManager<ApplicationUser> users, IBoutiqu
     private StaffPermission ValidateAccess(StaffUserInput model)
     {
         if (model.Role != StaffAccessRules.EmployeeRole)
-            ModelState.AddModelError(nameof(model.Role), "Seul le rôle Employé peut être attribué ici.");
+            ModelState.AddModelError(nameof(model.Role), localizer.T("Seul le rôle Employé peut être attribué ici.", "Only the Employee role can be assigned here."));
         if (!StaffAccessRules.TryParse(model.Permissions, out var permissions))
-            ModelState.AddModelError(nameof(model.Permissions), "Vérifiez les accès sélectionnés : les règlements nécessitent l’historique des ventes ; les bénéfices nécessitent le tableau de bord, l’historique des ventes ou les rapports.");
+            ModelState.AddModelError(nameof(model.Permissions), localizer.T("Vérifiez les accès sélectionnés : les règlements nécessitent l’historique des ventes ; les bénéfices nécessitent le tableau de bord, l’historique des ventes ou les rapports.", "Check the selected access: payments require the sales history; profit requires the dashboard, the sales history or the reports."));
         return permissions;
     }
 
     private async Task<bool> CheckUniqueAsync(StaffUserInput model, string? except = null)
     {
         var emailOwner = await users.FindByEmailAsync(model.Email.Trim());
-        if (emailOwner != null && emailOwner.Id != except) ModelState.AddModelError(nameof(model.Email), "Cet e-mail est déjà utilisé.");
+        if (emailOwner != null && emailOwner.Id != except) ModelState.AddModelError(nameof(model.Email), localizer.T("Cet e-mail est déjà utilisé.", "This email is already in use."));
         var nameOwner = await users.FindByNameAsync(model.UserName.Trim());
-        if (nameOwner != null && nameOwner.Id != except) ModelState.AddModelError(nameof(model.UserName), "Cet identifiant est déjà utilisé.");
+        if (nameOwner != null && nameOwner.Id != except) ModelState.AddModelError(nameof(model.UserName), localizer.T("Cet identifiant est déjà utilisé.", "This username is already in use."));
         return ModelState.IsValid;
     }
 

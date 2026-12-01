@@ -1,6 +1,8 @@
 @{
-    ViewData["Title"] = "Gestion commerciale pour les PME en RDC";
-    ViewData["MetaDescription"] = "AD Gestion Hub relie ventes, stocks, encaissements et dépenses pour les PME, commerces et distributeurs en RDC. Découvrez le logiciel en images, en CDF et en USD.";
+    ViewData["Title"] = L.T("Gestion commerciale pour les PME en RDC", "Business management for SMEs in the DRC");
+    ViewData["MetaDescription"] = L.T(
+        "AD Gestion Hub relie ventes, stocks, encaissements et dépenses pour les PME, commerces et distributeurs en RDC. Découvrez le logiciel en images, en CDF et en USD.",
+        "AD Gestion Hub connects sales, stock, receipts and expenses for SMEs, shops and distributors in the DRC. Discover the software in pictures, in CDF and USD.");
     ViewData["Marketing"] = true;
 }
 @section Scripts {
@@ -21,6 +23,7 @@
                 <li>@LucideIcons.Svg("check", 15) @L.T("Accès gratuit", "Free access")</li>
                 <li>@LucideIcons.Svg("check", 15) @L.T("CDF et USD", "CDF and USD")</li>
                 <li>@LucideIcons.Svg("check", 15) @L.T("Téléphone et ordinateur", "Phone and desktop")</li>
+                <li>@LucideIcons.Svg("check", 15) @L.T("Annuel : 2 mois offerts", "Yearly: 2 months free")</li>
             </ul>
         </div>
         <partial name="_MarketingDevices" />
@@ -87,45 +90,119 @@
     <!-- DÉMO EN IMAGES -->
     <partial name="_MarketingDemo" />
 
-    <!-- TARIFS TRANSPARENTS (CARTES SAASIFY : SOMBRE MISE EN AVANT + CLAIRE) -->
+    <!-- TARIFS : TROIS OFFRES, MENSUEL OU ANNUEL (DEUX MOIS OFFERTS) -->
     <section id="tarifs" class="marketing-section saasify-pricing-section" aria-labelledby="pricing-title">
         <div class="marketing-section-heading text-center mx-auto" data-landing-reveal>
-            <p class="section-eyebrow">@L.T("Tarifs simples et transparents", "Simple, transparent pricing")</p>
-            <h2 id="pricing-title">@L.T("Un accès gratuit pour commencer", "Free access to get started")</h2>
-            <p>@L.T("Démarrez immédiatement avec l’ensemble des fonctionnalités commerciales essentielles, sans engagement.", "Start right away with all the essential sales features, with no commitment.")</p>
+            <p class="section-eyebrow">@L.T("Offres et tarifs", "Plans and pricing")</p>
+            <h2 id="pricing-title">@L.T("Choisissez l’offre adaptée à votre commerce", "Choose the plan that fits your business")</h2>
+            <p>@L.T("Commencez gratuitement, puis passez à Pro ou Business quand vous en avez besoin. Le paiement annuel offre deux mois.", "Start for free, then move to Pro or Business when you need it. Yearly billing gives you two months free.")</p>
+            <div class="saasify-billing-toggle" role="group" aria-label="@L.T("Périodicité de facturation", "Billing period")" data-landing-reveal>
+                <button type="button" class="saasify-billing-option is-active" data-billing-option="monthly" aria-pressed="true">@L.T("Mensuel", "Monthly")</button>
+                <button type="button" class="saasify-billing-option" data-billing-option="yearly" aria-pressed="false">
+                    @L.T("Annuel", "Yearly") <span class="saasify-billing-bonus">@L.T("2 mois offerts", "2 months free")</span>
+                </button>
+            </div>
         </div>
+
         <div class="marketing-pricing saasify-pricing-cards" data-landing-stagger>
-            <article class="panel-card marketing-plan saasify-plan-card saasify-plan-card--featured">
-                <div class="saasify-plan-top">
-                    <span class="saasify-plan-name">@L.T("Accès gratuit", "Free access")</span>
-                    <span class="saasify-popular-pill">@L.T("Disponible", "Available")</span>
-                </div>
-                <div class="saasify-plan-price num">0 $ <span>@L.T("/ mois", "/ month")</span></div>
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent w-100 saasify-plan-cta">@L.T("Commencer gratuitement", "Start for free")</a>
-                <p class="saasify-plan-summary">@L.T("Les fonctions décrites sur cette page sont accessibles sans abonnement ni carte bancaire. La démo en images ne demande pas de compte.", "The features described on this page are available without a subscription or a bank card. The image demo needs no account.")</p>
-                <ul class="saasify-plan-features list-unstyled mb-0">
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Caisse, reçus et factures PDF", "Till, receipts and PDF invoices")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Catalogue produits & alertes stock", "Product catalogue & stock alerts")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Suivi des clients et créances", "Customer and receivable tracking")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Encaissements & dépenses CDF / USD", "Collections & expenses in CDF / USD")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Tableau de bord, équipe & exports", "Dashboard, team & exports")</li>
-                </ul>
-            </article>
-            <article class="panel-card marketing-plan saasify-plan-card">
-                <div class="saasify-plan-top">
-                    <span class="saasify-plan-name">@L.T("Autres offres", "Other plans")</span>
-                    <span class="status-pill info">@L.T("En préparation", "In preparation")</span>
-                </div>
-                <div class="saasify-plan-price num">— <span>@L.T("à venir", "coming soon")</span></div>
-                <a href="#fonctionnalites" class="btn btn-secondary-outline w-100 saasify-plan-cta">@L.T("Voir les fonctions incluses", "See the included features")</a>
-                <p class="saasify-plan-summary">@L.T("Les offres complémentaires ne sont pas encore définies. Aucun tarif ni calendrier n’est annoncé.", "Additional plans are not defined yet. No price or schedule has been announced.")</p>
-                <ul class="saasify-plan-features list-unstyled mb-0">
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Votre espace actuel reste accessible", "Your current workspace stays available")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Aucune carte bancaire requise", "No bank card required")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Vos données restent isolées par boutique", "Your data stays isolated per store")</li>
-                    <li>@LucideIcons.Svg("check", 16) @L.T("Exports Excel, CSV et PDF disponibles", "Excel, CSV and PDF exports available")</li>
-                </ul>
-            </article>
+            @foreach (var plan in SubscriptionPlans.All)
+            {
+                var isFeatured = plan.Featured;
+                var planName = plan.Name(L.IsEnglish);
+                var monthly = plan.MonthlyUsd.ToString("0.##") + " $ " + L.T("/ mois", "/ month");
+                var yearlyMonthly = plan.MonthlyEquivalentOnYearly.ToString("0.##") + " $ " + L.T("/ mois, facturé", "/ month, billed");
+                var perYear = plan.YearlyUsd.ToString("0.##") + " $ " + L.T("par an", "per year");
+                var saving = L.T(
+                    "Soit " + plan.YearlyUsd.ToString("0.##") + " $ par an au lieu de " + (plan.MonthlyUsd * 12m).ToString("0.##") + " $, soit deux mois offerts.",
+                    "That is " + plan.YearlyUsd.ToString("0.##") + " $ per year instead of " + (plan.MonthlyUsd * 12m).ToString("0.##") + " $, two months free.");
+                var cta = plan.Free ? L.T("Commencer gratuitement", "Start for free") : L.T("Choisir ", "Choose ") + planName;
+                <article class="panel-card marketing-plan saasify-plan-card @(isFeatured ? "saasify-plan-card--featured" : "")">
+                    <div class="saasify-plan-top">
+                        <span class="saasify-plan-name">@planName</span>
+                        @if (plan.Badge(L.IsEnglish) is string badge)
+                        {
+                            <span class="saasify-popular-pill">@badge</span>
+                        }
+                        else if (plan.Free)
+                        {
+                            <span class="saasify-plan-badge">@L.T("Sans carte bancaire", "No bank card")</span>
+                        }
+                    </div>
+                    <p class="saasify-plan-audience">@plan.Audience(L.IsEnglish)</p>
+                    @if (plan.Free)
+                    {
+                        <div class="saasify-plan-price num" data-price-for="monthly yearly">0 $ <span>@L.T("/ mois", "/ month")</span></div>
+                        <p class="saasify-plan-saving">@L.T("Gratuit sans limite de durée, sans carte bancaire.", "Free with no time limit and no bank card.")</p>
+                    }
+                    else
+                    {
+                        <div class="saasify-plan-price num" data-price-for="monthly">@monthly</div>
+                        <div class="saasify-plan-price num" data-price-for="yearly" hidden>@yearlyMonthly<span class="saasify-plan-billed">@perYear</span></div>
+                        <p class="saasify-plan-saving" data-price-for="yearly" hidden>@saving</p>
+                        <p class="saasify-plan-saving" data-price-for="monthly">@L.T("Sans engagement, résiliable à tout moment.", "No commitment, cancel any time.")</p>
+                    }
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn @(isFeatured ? "btn-accent" : "btn-secondary-outline") w-100 saasify-plan-cta">@cta</a>
+                    <ul class="saasify-plan-features list-unstyled mb-0">
+                        @foreach (var highlight in plan.Highlights(L.IsEnglish))
+                        {
+                            <li>@LucideIcons.Svg("check", 16) @highlight</li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+
+        <div class="saasify-plan-compare" data-landing-reveal>
+            <div class="saasify-plan-compare-head">
+                <h3 id="compare-title">@L.T("Comparer les fonctionnalités", "Compare the features")</h3>
+                <p>@L.T("Le détail de ce que chaque offre inclut. Les montants sont en dollars américains, la devise de facturation.", "The detail of what each plan includes. Amounts are in US dollars, the billing currency.")</p>
+            </div>
+            <div class="table-responsive">
+                <table class="table saasify-compare-table" aria-labelledby="compare-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">@L.T("Fonctionnalité", "Feature")</th>
+                            @foreach (var plan in SubscriptionPlans.All)
+                            {
+                                <th scope="col" class="@(plan.Featured ? "is-featured" : "")">
+                                    <span>@plan.Name(L.IsEnglish)</span>
+                                    <small>@(plan.Free ? "0 $" : $"{plan.MonthlyUsd:0.##} $ " + L.T("/ mois", "/ month"))</small>
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var feature in SubscriptionPlans.Features)
+                        {
+                            <tr>
+                                <th scope="row">@feature.Label(L.IsEnglish)</th>
+                                @foreach (var plan in SubscriptionPlans.All)
+                                {
+                                    var cell = feature.Cell(plan.Code);
+                                    <td class="@(plan.Featured ? "is-featured" : "")">
+                                        @if (cell.Included)
+                                        {
+                                            <span class="saasify-compare-yes">
+                                                @LucideIcons.Svg("check", 16)
+                                                @if (cell.Label(L.IsEnglish) is string label) { <span>@label</span> }
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="saasify-compare-no" aria-label="@L.T("Non inclus", "Not included")">
+                                                @LucideIcons.Svg("minus", 16)
+                                            </span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="saasify-compare-note">
+                @L.T("Tarifs hors taxes, en dollars américains. Le paiement annuel est réglé en une fois et donne deux mois offerts. Les offres peuvent être changées à tout moment : la différence est calculée au prorata.", "Prices exclude tax, in US dollars. Yearly billing is paid in one go and gives two months free. Plans can be changed at any time: the difference is prorated.")
+            </p>
         </div>
     </section>
 
@@ -135,7 +212,7 @@
             <div class="saasify-solutions-intro" data-landing-reveal>
                 <p class="section-eyebrow">@L.T("Fonctions disponibles", "Available features")</p>
                 <h2 id="features-title">@L.T("Ce que vous pouvez faire avec AD Gestion Hub", "What you can do with AD Gestion Hub")</h2>
-                <p>@L.T("De la saisie d’une vente au rapport d’activité, voici les outils inclus aujourd’hui pour faire grandir votre commerce sereinement.", "From entering a sale to the activity report, here are the tools included today to grow your business with peace of mind.")</p>
+                <p>@L.T("De la saisie d’une vente au rapport d’activité, voici les outils que votre offre met à votre disposition pour faire grandir votre commerce sereinement.", "From entering a sale to the activity report, here are the tools your plan puts at your disposal to grow your business with peace of mind.")</p>
                 <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill mt-3">@L.T("Ouvrir mon espace", "Open my workspace") @LucideIcons.Svg("arrow-right", 17)</a>
             </div>
             <div class="saasify-solutions-stack" data-landing-stagger>
@@ -170,6 +247,7 @@
             <article class="panel-card marketing-feature">
                 <span class="metric-icon orange">@LucideIcons.Svg("receipt", 22)</span>
                 <h3>@L.T("Ventes, reçus et factures", "Sales, receipts and invoices")</h3>
+                <p class="saasify-feature-plan">@L.T("Factures PDF dès l’offre Pro", "PDF invoices from Pro")</p>
                 <ul>
                     <li>@L.T("Vente multiligne avec remise selon le rôle.", "Multi-line sale with discounts based on the role.")</li>
                     <li>@L.T("Règlement intégral, acompte ou vente à crédit.", "Full payment, deposit or credit sale.")</li>
@@ -180,6 +258,7 @@
             <article class="panel-card marketing-feature">
                 <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 22)</span>
                 <h3>@L.T("Catalogue et stock", "Catalogue and stock")</h3>
+                <p class="saasify-feature-plan">@L.T("Inclus dans toutes les offres", "Included in every plan")</p>
                 <ul>
                     <li>@L.T("Fiches produits : référence, catégorie, prix et quantité.", "Product records: reference, category, price and quantity.")</li>
                     <li>@L.T("Entrées, sorties et ajustements avec motif et historique.", "Stock-in, stock-out and adjustments with reason and history.")</li>
@@ -189,6 +268,7 @@
             <article class="panel-card marketing-feature">
                 <span class="metric-icon green">@LucideIcons.Svg("users", 22)</span>
                 <h3>@L.T("Clients et créances", "Customers and receivables")</h3>
+                <p class="saasify-feature-plan">@L.T("Inclus dans toutes les offres", "Included in every plan")</p>
                 <ul>
                     <li>@L.T("Coordonnées et historique des ventes par client.", "Contact details and sales history per customer.")</li>
                     <li>@L.T("Soldes à encaisser après déduction des versements.", "Balances to collect after deducting payments.")</li>
@@ -198,6 +278,7 @@
             <article class="panel-card marketing-feature">
                 <span class="metric-icon amber">@LucideIcons.Svg("wallet", 22)</span>
                 <h3>@L.T("Encaissements et dépenses", "Collections and expenses")</h3>
+                <p class="saasify-feature-plan">@L.T("Inclus dans toutes les offres", "Included in every plan")</p>
                 <ul>
                     <li>@L.T("Suivi des acomptes, règlements et recettes diverses.", "Track deposits, payments and other income.")</li>
                     <li>@L.T("Dépenses par catégorie, date, devise et moyen de paiement.", "Expenses by category, date, currency and payment method.")</li>
@@ -207,6 +288,7 @@
             <article class="panel-card marketing-feature">
                 <span class="metric-icon orange-soft">@LucideIcons.Svg("bar-chart-3", 22)</span>
                 <h3>@L.T("Tableau de bord et rapports", "Dashboard and reports")</h3>
+                <p class="saasify-feature-plan">@L.T("Dès l’offre Pro", "From Pro")</p>
                 <ul>
                     <li>@L.T("Chiffre d’affaires, recettes encaissées, dépenses et créances par période et devise.", "Revenue, cash collected, expenses and receivables by period and currency.")</li>
                     <li>@L.T("Évolution des ventes, produits les plus vendus et valeur du stock au coût catalogue.", "Sales trend, best-selling products and stock value at catalogue cost.")</li>
@@ -216,6 +298,7 @@
             <article class="panel-card marketing-feature">
                 <span class="metric-icon orange">@LucideIcons.Svg("shield", 22)</span>
                 <h3>@L.T("Équipe et administration", "Team and administration")</h3>
+                <p class="saasify-feature-plan">@L.T("Comptes multiples dès Pro, illimités en Business", "Multiple accounts from Pro, unlimited in Business")</p>
                 <ul>
                     <li>@L.T("Comptes distincts avec rôles administrateur et employé.", "Separate accounts with administrator and employee roles.")</li>
                     <li>@L.T("Logo, coordonnées et moyens de paiement personnalisables.", "Customisable logo, contact details and payment methods.")</li>
@@ -259,7 +342,8 @@
             <h2 id="faq-title">@L.T("Ce qu’il faut savoir avant de commencer", "What to know before you start")</h2>
         </div>
         <div class="marketing-faq-list" data-landing-stagger>
-            <details class="panel-card"><summary>@L.T("AD Gestion Hub est-il gratuit ?", "Is AD Gestion Hub free?")</summary><p>@L.T("Oui. Les fonctionnalités disponibles présentées sur cette page sont accessibles gratuitement, sans carte bancaire ni abonnement. Il vous faut une connexion Internet et un navigateur.", "Yes. The available features presented on this page are free to use, with no bank card or subscription. You need an internet connection and a browser.")</p></details>
+            <details class="panel-card"><summary>@L.T("AD Gestion Hub est-il gratuit ?", "Is AD Gestion Hub free?")</summary><p>@L.T("Oui, l’offre Accès gratuit reste gratuite et sans carte bancaire : caisse, reçus, catalogue, clients, créances et dépenses. Les offres Pro et Business ajoutent les factures PDF, le tableau de bord, les rapports, les exports et les comptes employés. Il vous faut une connexion Internet et un navigateur.", "Yes, the Free plan stays free and needs no bank card: till, receipts, catalogue, customers, receivables and expenses. Pro and Business add PDF invoices, the dashboard, reports, exports and staff accounts. You need an internet connection and a browser.")</p></details>
+            <details class="panel-card"><summary>@L.T("Comment fonctionne le paiement annuel ?", "How does yearly billing work?")</summary><p>@L.T("Vous choisissez le mensuel ou l’annuel. L’annuel se règle en une fois et vous fait bénéficier de deux mois offerts : 90 $ par an pour Pro au lieu de 108 $, 190 $ par an pour Business au lieu de 228 $. Vous pouvez changer d’offre à tout moment.", "You choose monthly or yearly. Yearly is paid in one go and gives you two months free: 90 $ per year for Pro instead of 108 $, 190 $ per year for Business instead of 228 $. You can change plans at any time.")</p></details>
             <details class="panel-card"><summary>@L.T("AD Gestion Hub reçoit-il l’argent de mes clients ?", "Does AD Gestion Hub receive my customers’ money?")</summary><p>@L.T("Non. Vous recevez les paiements par vos moyens habituels, puis vous les enregistrez dans votre espace : espèces, Mobile Money, virement ou autre moyen configuré. Le service ne déclenche pas de transaction.", "No. You receive payments through your usual channels, then record them in your workspace: cash, Mobile Money, transfer or another configured method. The service does not trigger any transaction.")</p></details>
             <details class="panel-card"><summary>@L.T("Les documents sont-ils des factures normalisées ?", "Are the documents standardised invoices?")</summary><p>@L.T("Non. Les reçus et factures générés sont des documents commerciaux ordinaires, non normalisés DGI. Ils ne se substituent pas aux pièces fiscales exigées pour votre activité.", "No. The receipts and invoices generated are ordinary commercial documents, not DGI-standardised. They do not replace the tax documents required for your business.")</p></details>
             <details class="panel-card"><summary>@L.T("Puis-je gérer mes devis, achats et comptes bancaires ?", "Can I manage quotes, purchases and bank accounts?")</summary><p>@L.T("Pas dans la version actuelle. Les devis, le circuit d’achat fournisseur et la gestion de soldes de caisse ou de banque ne sont pas disponibles. Les anciens achats, s’il y en a, restent en lecture seule dans les rapports.", "Not in the current version. Quotes, the supplier purchase flow and cash or bank balance management are not available. Past purchases, if any, stay read-only in reports.")</p></details>

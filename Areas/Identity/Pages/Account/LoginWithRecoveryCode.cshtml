@@ -1,24 +1,24 @@
 @page
 @model LoginWithRecoveryCodeModel
 @{
-    ViewData["Title"] = "Code de secours";
+    ViewData["Title"] = L.T("Code de secours", "Recovery code");
 }
 
 <h1>@ViewData["Title"]</h1>
 <hr />
 <p>
-    Saisissez l’un de vos codes de secours. Cette connexion n’ajoute pas cet appareil à vos appareils de confiance.
+    @L.T("Saisissez l’un de vos codes de secours. Cette connexion n’ajoute pas cet appareil à vos appareils de confiance.", "Enter one of your recovery codes. This sign-in does not add this device to your trusted devices.")
 </p>
 <div class="row">
     <div class="col-md-4">
         <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
-                <input asp-for="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="Code de secours" />
-                <label asp-for="Input.RecoveryCode" class="form-label">Code de secours</label>
+                <input asp-for="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="@L.T("Code de secours", "Recovery code")" />
+                <label asp-for="Input.RecoveryCode" class="form-label">@L.T("Code de secours", "Recovery code")</label>
                 <span asp-validation-for="Input.RecoveryCode" class="text-danger"></span>
             </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Se connecter</button>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">@L["Nav.Login"]</button>
         </form>
     </div>
 </div>

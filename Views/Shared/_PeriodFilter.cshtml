@@ -3,7 +3,7 @@
     <div class="flowhub-period-badge d-none d-xl-flex align-items-center gap-2 me-auto">
         <span class="flowhub-period-icon">@LucideIcons.Svg("calendar", 16)</span>
         <div class="lh-sm">
-            <span class="d-block fw-bold small text-dark num">@Model.Period.Start.ToString("dd MMM yyyy") – @Model.Period.End.ToString("dd MMM yyyy")</span>
+            <span class="d-block fw-bold small text-dark num">@Model.Period.Start.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(L.IsEnglish ? "en-GB" : "fr-CD")) – @Model.Period.End.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(L.IsEnglish ? "en-GB" : "fr-CD"))</span>
             <small class="text-slate" style="font-size:0.72rem;">@L.T("Période active", "Active period") · @Model.Currency</small>
         </div>
     </div>

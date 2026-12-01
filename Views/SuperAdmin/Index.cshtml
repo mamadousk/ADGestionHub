@@ -11,12 +11,12 @@
 
 <div class="page-heading dash-heading flowhub-header mb-4">
     <div>
-        <p class="section-eyebrow">Console système</p>
+        <p class="section-eyebrow">@L.T("Console système", "System console")</p>
         <h1>@L.T("Console d'administration plateforme", "Platform Administration Console")</h1>
         <p>@L.T("Supervision des entreprises, annonces et retours utilisateurs", "Multi-tenant oversight, global notices, and user feedback")</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a asp-action="ManagePopups" class="btn btn-accent">@LucideIcons.Svg("globe", 17, "me-1") Pop-ups publics</a>
+        <a asp-action="ManagePopups" class="btn btn-accent">@LucideIcons.Svg("globe", 17, "me-1") @L.T("Pop-ups publics", "Public pop-ups")</a>
         <a asp-controller="Marketing" asp-action="AdminDashboard" class="btn btn-secondary-outline num">
             @L.T("Leads Pro", "Pro Leads") (@waitingListCount)
         </a>
@@ -30,22 +30,22 @@
     <article class="panel-card metric-tile flowhub-kpi-card">
         <div class="metric-title"><span class="metric-icon orange">@LucideIcons.Svg("building-2", 18)</span><h2>@L.T("Établissements actifs", "Active Establishments")</h2></div>
         <strong class="metric-value num">@activeBoutiqueCount / @boutiqueCount</strong>
-        <small class="flowhub-kpi-foot"><span>Boutiques supervisées</span></small>
+        <small class="flowhub-kpi-foot"><span>@L.T("Boutiques supervisées", "Supervised stores")</span></small>
     </article>
     <article class="panel-card metric-tile flowhub-kpi-card">
         <div class="metric-title"><span class="metric-icon orange-soft">@LucideIcons.Svg("receipt", 18)</span><h2>@L.T("Ventes enregistrées", "Recorded Sales")</h2></div>
         <strong class="metric-value num">@saleCount.ToString("N0")</strong>
-        <small class="flowhub-kpi-foot"><span>Transactions cumulées</span></small>
+        <small class="flowhub-kpi-foot"><span>@L.T("Transactions cumulées", "Cumulative transactions")</span></small>
     </article>
     <article class="panel-card metric-tile flowhub-kpi-card">
         <div class="metric-title"><span class="metric-icon green">@LucideIcons.Svg("package", 18)</span><h2>@L.T("Articles référencés", "Catalog Items")</h2></div>
         <strong class="metric-value num">@totalProducts</strong>
-        <small class="flowhub-kpi-foot"><span>Produits au catalogue</span></small>
+        <small class="flowhub-kpi-foot"><span>@L.T("Produits au catalogue", "Products in catalog")</span></small>
     </article>
     <article class="panel-card metric-tile flowhub-kpi-card">
         <div class="metric-title"><span class="metric-icon amber">@LucideIcons.Svg("users", 18)</span><h2>@L.T("Inscriptions Pro", "Pro Signups")</h2></div>
         <strong class="metric-value num">@waitingListCount</strong>
-        <small class="flowhub-kpi-foot"><span>Liste d’attente</span></small>
+        <small class="flowhub-kpi-foot"><span>@L.T("Liste d’attente", "Waiting list")</span></small>
     </article>
 </div>
 
@@ -56,7 +56,7 @@
                 <h2 class="h6 mb-0">@L.T("Diffuser une annonce système", "Broadcast System Notice")</h2>
                 <a asp-action="ManageNotifications" class="btn btn-secondary-outline btn-sm">@L.T("Historique", "History")</a>
             </div>
-            <p class="small text-slate mb-3"><span class="status-pill info me-1">Connectés uniquement</span> L’annonce s’affiche en bandeau dans le site.</p>
+            <p class="small text-slate mb-3"><span class="status-pill info me-1">@L.T("Connectés uniquement", "Signed-in users only")</span> @L.T("L’annonce s’affiche en bandeau dans le site.", "The notice appears as a banner across the app.")</p>
             <form asp-action="SendNotification" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="systemNoticeMessage">@L.T("Message", "Message")</label>
@@ -74,7 +74,7 @@
                         </div>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-secondary-outline w-100">Publier l’annonce système</button>
+                <button type="submit" class="btn btn-secondary-outline w-100">@L.T("Publier l’annonce système", "Publish system notice")</button>
             </form>
         </div>
     </div>
@@ -116,7 +116,7 @@
                 <tr>
                     <th>ID</th>
                     <th>@L.T("Établissement", "Business")</th>
-                    <th>Email</th>
+                    <th>@L.T("Email", "Email")</th>
                     <th>@L.T("Téléphone", "Phone")</th>
                     <th>@L.T("Statut", "Status")</th>
                     <th>@L["Doc.Date"]</th>
@@ -147,7 +147,7 @@
                                 @LucideIcons.Svg("eye", 15)
                             </a>
                             <form asp-action="ToggleBoutiqueStatus" asp-route-id="@boutique.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm('@(boutique.IsActive ? "Suspendre cet établissement ?" : "Réactiver cet établissement ?")');">
+                                  onsubmit="return confirm('@(boutique.IsActive ? L.T("Suspendre cet établissement ?", "Suspend this establishment?") : L.T("Réactiver cet établissement ?", "Reactivate this establishment?"))');">
                                 <button type="submit" class="btn btn-sm py-1 px-2 @(boutique.IsActive ? "btn-danger-outline" : "btn-secondary-outline")">
                                     @(boutique.IsActive ? L.T("Suspendre", "Suspend") : L.T("Activer", "Enable"))
                                 </button>

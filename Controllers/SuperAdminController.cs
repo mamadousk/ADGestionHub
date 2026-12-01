@@ -17,11 +17,13 @@ namespace AdGestionHub.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly BusinessReportService _reports;
+        private readonly IAppLocalizer localizer;
 
-        public SuperAdminController(ApplicationDbContext context, BusinessReportService reports)
+        public SuperAdminController(ApplicationDbContext context, BusinessReportService reports, IAppLocalizer localizer)
         {
             _context = context;
             _reports = reports;
+            this.localizer = localizer;
         }
 
         public async Task<IActionResult> Index()
@@ -76,7 +78,7 @@ namespace AdGestionHub.Controllers
         {
             if (string.IsNullOrWhiteSpace(message) || message.Trim().Length > 300)
             {
-                TempData["ErrorMessage"] = "Saisissez un message d’annonce de 300 caractères au maximum.";
+                TempData["ErrorMessage"] = localizer.T("Saisissez un message d’annonce de 300 caractères au maximum.", "Enter a notice message of 300 characters maximum.");
                 return RedirectToAction(nameof(Index));
             }
 
@@ -93,7 +95,7 @@ namespace AdGestionHub.Controllers
             _context.GlobalNotifications.Add(notification);
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "Annonce publiée pour les utilisateurs connectés.";
+            TempData["SuccessMessage"] = localizer.T("Annonce publiée pour les utilisateurs connectés.", "Notice published for signed-in users.");
             return RedirectToAction(nameof(Index));
         }
 
@@ -106,7 +108,7 @@ namespace AdGestionHub.Controllers
             {
                 _context.GlobalNotifications.Remove(notif);
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = "Notification supprimée.";
+                TempData["SuccessMessage"] = localizer.T("Notification supprimée.", "Notice deleted.");
             }
             return RedirectToAction(nameof(ManageNotifications));
         }
@@ -161,7 +163,7 @@ namespace AdGestionHub.Controllers
                 ExpiresAtUtc = now.AddHours(input.HoursActive)
             });
             await _context.SaveChangesAsync(cancellationToken);
-            TempData["SuccessMessage"] = "Pop-up publié pour tous les visiteurs, avec ou sans compte.";
+            TempData["SuccessMessage"] = localizer.T("Pop-up publié pour tous les visiteurs, avec ou sans compte.", "Pop-up published for all visitors, with or without an account.");
             return RedirectToAction(nameof(ManagePopups));
         }
 
@@ -173,7 +175,7 @@ namespace AdGestionHub.Controllers
             var updated = await _context.PublicPopups.Where(p => p.Id == id && p.WithdrawnAtUtc == null)
                 .ExecuteUpdateAsync(p => p.SetProperty(x => x.WithdrawnAtUtc, (DateTimeOffset?)now), cancellationToken);
             if (updated == 0) return NotFound();
-            TempData["SuccessMessage"] = "Pop-up retiré de la diffusion.";
+            TempData["SuccessMessage"] = localizer.T("Pop-up retiré de la diffusion.", "Pop-up withdrawn from broadcast.");
             return RedirectToAction(nameof(ManagePopups));
         }
 

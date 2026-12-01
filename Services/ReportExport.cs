@@ -8,58 +8,74 @@ namespace AdGestionHub.Services;
 
 public static class ReportExport
 {
-    public static IReadOnlyList<string> Columns { get; } =
+    public static IReadOnlyList<string> Columns => ColumnsFor(false);
+
+    public static IReadOnlyList<string> ColumnsFor(bool english) => english ? EnglishColumns : FrenchColumns;
+
+    private static readonly string[] FrenchColumns =
         ["Rubrique", "Date", "Référence", "Libellé", "Devise", "Montant", "Réglé", "Solde", "Quantité"];
 
-    public static IEnumerable<object?[]> Rows(BusinessReport report)
+    private static readonly string[] EnglishColumns =
+        ["Section", "Date", "Reference", "Label", "Currency", "Amount", "Paid", "Balance", "Quantity"];
+
+    public static IEnumerable<object?[]> Rows(BusinessReport report) => Rows(report, false);
+
+    public static IEnumerable<object?[]> Rows(BusinessReport report, bool english)
     {
         var c = report.Currency;
-        yield return ["Période", IsoDate(report.Period.Start), "", $"{report.Settings.StoreName} · jusqu'au {report.Period.End:dd/MM/yyyy}", c, null, null, null, null];
-        yield return ["Synthèse", null, null, "Chiffre d'affaires", c, report.Revenue, null, null, report.Sales.Count];
-        yield return ["Synthèse", null, null, "Total des ventes", c, report.Invoiced, null, null, null];
+        string t(string fr, string en) => english ? en : fr;
+        string Period() => t("Période", "Period");
+        string Summary() => t("Synthèse", "Summary");
+        string SupplierHistory() => t("Historique fournisseurs", "Supplier history");
+        string Expenses() => t("Dépenses", "Expenses");
+        yield return [Period(), IsoDate(report.Period.Start), "", $"{report.Settings.StoreName} · {t("jusqu'au", "up to")} {report.Period.End:dd/MM/yyyy}", c, null, null, null, null];
+        yield return [Summary(), null, null, t("Chiffre d'affaires", "Revenue"), c, report.Revenue, null, null, report.Sales.Count];
+        yield return [Summary(), null, null, t("Total des ventes", "Total sales"), c, report.Invoiced, null, null, null];
         if (report.Profit is { } profit)
-            yield return ["Synthèse", null, null, $"Bénéfice · {profit.Note}", c, profit.Total, null, null, null];
-        yield return ["Synthèse", null, null, "Dépenses", c, report.Expensed, null, null, null];
-        yield return ["Synthèse", null, null, "Recettes encaissées", c, report.Received, null, null, null];
-        yield return ["Synthèse", null, null, "Règlements sur ventes (inclus dans les recettes)", c, report.SalesReceipts, null, null, null];
-        yield return ["Synthèse", null, null, "Créances à la fin de la période", c, null, null, report.Receivables, null];
-        yield return ["Synthèse", null, null, "Stock actuel au coût catalogue", report.Settings.PrimaryCurrencyCode, report.StockValue, null, null, report.StockUnits];
+            yield return [Summary(), null, null, $"{t("Bénéfice", "Profit")} · {profit.Note}", c, profit.Total, null, null, null];
+        yield return [Summary(), null, null, Expenses(), c, report.Expensed, null, null, null];
+        yield return [Summary(), null, null, t("Recettes encaissées", "Cash received"), c, report.Received, null, null, null];
+        yield return [Summary(), null, null, t("Règlements sur ventes (inclus dans les recettes)", "Payments on sales (included in receipts)"), c, report.SalesReceipts, null, null, null];
+        yield return [Summary(), null, null, t("Créances à la fin de la période", "Receivables at period end"), c, null, null, report.Receivables, null];
+        yield return [Summary(), null, null, t("Stock actuel au coût catalogue", "Current stock at catalog cost"), report.Settings.PrimaryCurrencyCode, report.StockValue, null, null, report.StockUnits];
 
         if (report.HasSupplierHistory)
         {
-            yield return ["Historique fournisseurs", null, null, "Achats archivés sur la période", c, report.Purchased, null, null, report.Purchases.Count];
-            yield return ["Historique fournisseurs", null, null, "Décaissements archivés sur la période", c, report.SupplierPayments, null, null, null];
-            yield return ["Historique fournisseurs", null, null, "Soldes archivés à la clôture", c, null, null, report.Payables, null];
+            yield return [SupplierHistory(), null, null, t("Achats archivés sur la période", "Archived purchases in the period"), c, report.Purchased, null, null, report.Purchases.Count];
+            yield return [SupplierHistory(), null, null, t("Décaissements archivés sur la période", "Archived disbursements in the period"), c, report.SupplierPayments, null, null, null];
+            yield return [SupplierHistory(), null, null, t("Soldes archivés à la clôture", "Archived balances at closing"), c, null, null, report.Payables, null];
         }
 
         foreach (var s in report.Sales)
-            yield return ["Ventes", IsoDate(s.SaleDate), s.Number, s.CustomerName ?? "Client de passage", c, s.FinalPrice, null, null, null];
+            yield return [t("Ventes", "Sales"), IsoDate(s.SaleDate), s.Number, s.CustomerName ?? t("Client de passage", "Walk-in customer"), c, s.FinalPrice, null, null, null];
         foreach (var p in report.Purchases)
-            yield return ["Achats archivés", IsoDate(p.RecordedAt), p.Number, p.SupplierName, c, p.Total, null, null, null];
+            yield return [t("Achats archivés", "Archived purchases"), IsoDate(p.RecordedAt), p.Number, p.SupplierName, c, p.Total, null, null, null];
         foreach (var product in report.TopProducts)
-            yield return ["Produits vendus", null, null, product.Name, null, null, null, null, product.Units];
+            yield return [t("Produits vendus", "Products sold"), null, null, product.Name, null, null, null, null, product.Units];
         foreach (var stock in report.Stock)
-            yield return ["Stock actuel", null, stock.Sku, stock.IsLow ? $"{stock.Name} · sous le seuil" : stock.Name,
+            yield return [t("Stock actuel", "Current stock"), null, stock.Sku, stock.IsLow ? $"{stock.Name} · {t("sous le seuil", "below threshold")}" : stock.Name,
                 report.Settings.PrimaryCurrencyCode, stock.Value, null, null, stock.Quantity];
         foreach (var outstanding in report.Outstanding)
-            yield return [outstanding.Kind == "Purchase" ? "Soldes fournisseurs archivés" : "Créances clients", IsoDate(outstanding.Date), outstanding.Number,
+            yield return [outstanding.Kind == "Purchase" ? t("Soldes fournisseurs archivés", "Archived supplier balances") : t("Créances clients", "Customer receivables"), IsoDate(outstanding.Date), outstanding.Number,
                 outstanding.Contact, c, outstanding.Total, outstanding.Paid, outstanding.Balance, null];
         foreach (var payment in report.Payments)
         {
-            var label = payment.PurchaseId != null ? "Règlement fournisseur archivé" : payment.SaleId != null ? "Règlement client" : payment.DebtId != null ? "Créance manuelle" : "Recette diverse";
-            yield return [payment.PurchaseId != null ? "Décaissements archivés" : "Encaissements", IsoDate(payment.RecordedAt), $"RGL-{payment.Id}",
-                $"{label} · {PaymentMeans.Display(payment.Method)}{(payment.Description == null ? "" : $" · {payment.Description}")}", c, payment.Amount, null, null, null];
+            var label = payment.PurchaseId != null ? t("Règlement fournisseur archivé", "Archived supplier payment") : payment.SaleId != null ? t("Règlement client", "Customer payment") : payment.DebtId != null ? t("Créance manuelle", "Manual receivable") : t("Recette diverse", "Other income");
+            yield return [payment.PurchaseId != null ? t("Décaissements archivés", "Archived disbursements") : t("Encaissements", "Receipts"), IsoDate(payment.RecordedAt), $"RGL-{payment.Id}",
+                $"{label} · {PaymentMeans.Display(payment.Method, english)}{(payment.Description == null ? "" : $" · {payment.Description}")}", c, payment.Amount, null, null, null];
         }
         foreach (var expense in report.Expenses)
-            yield return ["Dépenses", IsoDate(expense.Date), $"DEP-{expense.Id}", $"{expense.Description} · {expense.Category} · {PaymentMeans.Display(expense.PaymentMethod)}",
+            yield return [Expenses(), IsoDate(expense.Date), $"DEP-{expense.Id}", $"{expense.Description} · {expense.Category} · {PaymentMeans.Display(expense.PaymentMethod, english)}",
                 c, expense.Amount, null, null, null];
     }
 
-    public static byte[] Csv(BusinessReport report)
+    public static byte[] Csv(BusinessReport report) => Csv(report, false);
+
+    public static byte[] Csv(BusinessReport report, bool english)
     {
         var fr = CultureInfo.GetCultureInfo("fr-FR");
-        var output = new StringBuilder("\uFEFF").AppendJoin(';', Columns).Append("\r\n");
-        foreach (var row in Rows(report))
+        var output = new StringBuilder("\uFEFF").AppendJoin(';', ColumnsFor(english)).Append("\r\n");
+        foreach (var row in Rows(report, english))
             output.AppendJoin(';', row.Select(cell => cell switch
             {
                 null => "",
@@ -77,7 +93,9 @@ public static class ReportExport
         return $"\"{text.Replace("\"", "\"\"")}\"";
     }
 
-    public static byte[] Excel(BusinessReport report)
+    public static byte[] Excel(BusinessReport report) => Excel(report, false);
+
+    public static byte[] Excel(BusinessReport report, bool english)
     {
         using var file = new MemoryStream();
         using (var zip = new ZipArchive(file, ZipArchiveMode.Create, leaveOpen: true))
@@ -95,9 +113,9 @@ public static class ReportExport
                   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
                 </Relationships>
                 """);
-            AddText(zip, "xl/workbook.xml", """
+            AddText(zip, "xl/workbook.xml", $"""
                 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-                  <sheets><sheet name="Rapport" sheetId="1" r:id="rId1"/></sheets>
+                  <sheets><sheet name="{SheetName(english)}" sheetId="1" r:id="rId1"/></sheets>
                 </workbook>
                 """);
             AddText(zip, "xl/_rels/workbook.xml.rels", """
@@ -114,14 +132,16 @@ public static class ReportExport
             WriteColumn(xml, 5, 9, 16);
             xml.WriteEndElement();
             xml.WriteStartElement("sheetData", SpreadsheetNamespace);
-            WriteRow(xml, Columns.Cast<object?>(), 1);
+            WriteRow(xml, ColumnsFor(english).Cast<object?>(), 1);
             var rowNumber = 2;
-            foreach (var row in Rows(report)) WriteRow(xml, row, rowNumber++);
+            foreach (var row in Rows(report, english)) WriteRow(xml, row, rowNumber++);
             xml.WriteEndElement();
             xml.WriteEndElement();
         }
         return file.ToArray();
     }
+
+    private static string SheetName(bool english) => english ? "Report" : "Rapport";
 
     private const string SpreadsheetNamespace = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 

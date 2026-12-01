@@ -1,5 +1,6 @@
 using AdGestionHub.Data;
 using AdGestionHub.Models;
+using AdGestionHub.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -13,10 +14,12 @@ namespace AdGestionHub.Controllers
     public class MarketingController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IAppLocalizer localizer;
 
-        public MarketingController(ApplicationDbContext context)
+        public MarketingController(ApplicationDbContext context, IAppLocalizer localizer)
         {
             _context = context;
+            this.localizer = localizer;
         }
 
         // ========== FEEDBACK BÊTA (formulaire du layout, utilisateur connecté ou non) ==========
@@ -32,9 +35,9 @@ namespace AdGestionHub.Controllers
                 || commentaire.Length > 2000)
             {
                 if (IsAjaxRequest())
-                    return BadRequest(new { error = "Veuillez saisir une note entre 1 et 5 et un commentaire." });
+                    return BadRequest(new { error = localizer.T("Veuillez saisir une note entre 1 et 5 et un commentaire.", "Please enter a rating from 1 to 5 and a comment.") });
 
-                TempData["ErrorMessage"] = "Veuillez saisir un commentaire valide (maximum 2000 caractères).";
+                TempData["ErrorMessage"] = localizer.T("Veuillez saisir un commentaire valide (maximum 2000 caractères).", "Please enter a valid comment (2,000 characters maximum).");
                 return RedirectToSafeReturnUrl();
             }
 
@@ -52,7 +55,7 @@ namespace AdGestionHub.Controllers
             if (IsAjaxRequest())
                 return Ok(new { success = true, message = "Merci beaucoup pour votre avis !" });
 
-            TempData["SuccessMessage"] = "Merci beaucoup ! Votre avis a bien été transmis à l'équipe AdGestionHub.";
+            TempData["SuccessMessage"] = localizer.T("Merci beaucoup ! Votre avis a bien été transmis à l'équipe AdGestionHub.", "Thank you! Your feedback has been sent to the AdGestionHub team.");
             return RedirectToSafeReturnUrl();
         }
 

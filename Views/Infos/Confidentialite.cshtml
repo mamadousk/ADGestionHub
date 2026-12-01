@@ -1,55 +1,148 @@
 @{
-    ViewData["Title"] = "Politique de confidentialité";
-    ViewData["LegalSummary"] = "Quelles données le service utilise, à quelles fins et comment exercer vos droits.";
+    ViewData["Title"] = L.T("Politique de confidentialité", "Privacy policy");
+    ViewData["LegalSummary"] = L.T(
+        "Quelles données le service utilise, à quelles fins et comment exercer vos droits.",
+        "Which data the service uses, for what purposes and how to exercise your rights.");
     ViewData["PublicShell"] = true;
 }
 <article class="legal-shell">
     <partial name="_LegalHeader" />
     <div class="legal-copy panel-card">
         <section>
-            <h2>1. À qui s’adresse cette politique ?</h2>
-            <p>Cette politique concerne les visiteurs du site, les titulaires de compte et les personnes dont les coordonnées ou les opérations sont enregistrées par une entreprise cliente. <strong>@LegalPublication.Publisher</strong>, @LegalPublication.Address, détermine les finalités liées notamment à l’ouverture des comptes, à l’exploitation et à la sécurité de la plateforme ainsi qu’au traitement des demandes qui lui sont adressées. Contact : <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>.</p>
-            <p>L’entreprise utilisatrice décide quelles données de ses clients, de son activité et de ses collaborateurs elle saisit et à quelle fin. Pour ces traitements de gestion, l’éditeur met le logiciel à disposition et intervient pour le compte de l’entreprise dans la mesure nécessaire à la prestation. L’entreprise doit notamment informer les personnes concernées, s’assurer de disposer d’un fondement valable et limiter les informations enregistrées à ce dont elle a besoin.</p>
+            <h2>@L.T("1. À qui s’adresse cette politique ?", "1. Who is this policy for?")</h2>
+            <p>
+                @L.T(
+                    "Cette politique concerne les visiteurs du site, les titulaires de compte et les personnes dont les coordonnées ou les opérations sont enregistrées par une entreprise cliente.",
+                    "This policy covers visitors to the site, account holders and the people whose details or transactions are recorded by a client business.")
+                <strong>@LegalPublication.Publisher</strong>, @(L.IsEnglish ? LegalPublication.AddressEn : LegalPublication.Address)@L.T(",", ",")
+                @L.T(
+                    "détermine les finalités liées notamment à l’ouverture des comptes, à l’exploitation et à la sécurité de la plateforme ainsi qu’au traitement des demandes qui lui sont adressées. Contact :",
+                    "determines the purposes relating in particular to account opening, the operation and security of the platform, and the handling of requests sent to it. Contact:")
+                <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>.
+            </p>
+            <p>
+                @L.T(
+                    "L’entreprise utilisatrice décide quelles données de ses clients, de son activité et de ses collaborateurs elle saisit et à quelle fin. Pour ces traitements de gestion, l’éditeur met le logiciel à disposition et intervient pour le compte de l’entreprise dans la mesure nécessaire à la prestation. L’entreprise doit notamment informer les personnes concernées, s’assurer de disposer d’un fondement valable et limiter les informations enregistrées à ce dont elle a besoin.",
+                    "The business using the service decides which data about its customers, its activity and its team it enters, and for what purpose. For this management processing, the publisher makes the software available and acts on the business’s behalf as far as needed to provide the service. The business must in particular inform the people concerned, ensure it has a valid basis and limit the information recorded to what it needs.")
+            </p>
         </section>
         <section>
-            <h2>2. Informations traitées</h2>
+            <h2>@L.T("2. Informations traitées", "2. Information processed")</h2>
             <ul>
-                <li><strong>Compte et accès :</strong> identifiant, adresse e-mail, nom et téléphone lorsqu’ils sont renseignés, rôle, boutique de rattachement et données techniques de connexion. Le service conserve une empreinte du mot de passe, pas le mot de passe en clair. La preuve d’acceptation des conditions associe le compte, la version et l’heure de validation.</li>
-                <li><strong>Profil de boutique :</strong> nom, adresse et coordonnées, description, paramètres de devise et de règlement, logo facultatif et texte des documents. Les coordonnées destinées aux documents peuvent être visibles par les destinataires des reçus ou des factures.</li>
-                <li><strong>Activité commerciale :</strong> catalogue et stock, coordonnées de clients renseignées par l’entreprise, produits vendus, montants, références, dates, catégories de dépenses et informations sur les règlements. Aucune carte bancaire, aucun code de paiement ou identifiant Mobile Money n’est demandé pour ouvrir un compte ni pour enregistrer un versement.</li>
-                <li><strong>Assistance et sécurité :</strong> contenu des demandes et avis, références de diagnostic, journaux d’erreurs et d’actions importantes. L’adresse réseau peut être utilisée temporairement pour limiter les tentatives abusives. Les informations d’une demande volontaire doivent se limiter aux éléments nécessaires pour y répondre.</li>
+                <li>
+                    <strong>@L.T("Compte et accès :", "Account and access:")</strong>
+                    @L.T(
+                        "identifiant, adresse e-mail, nom et téléphone lorsqu’ils sont renseignés, rôle, boutique de rattachement et données techniques de connexion. Le service conserve une empreinte du mot de passe, pas le mot de passe en clair. La preuve d’acceptation des conditions associe le compte, la version et l’heure de validation.",
+                        "username, email address, name and phone number when provided, role, attached store and technical connection data. The service stores a hash of the password, not the password itself. The proof of acceptance of the terms links the account, the version and the time of confirmation.")
+                </li>
+                <li>
+                    <strong>@L.T("Profil de boutique :", "Store profile:")</strong>
+                    @L.T(
+                        "nom, adresse et coordonnées, description, paramètres de devise et de règlement, logo facultatif et texte des documents. Les coordonnées destinées aux documents peuvent être visibles par les destinataires des reçus ou des factures.",
+                        "name, address and contact details, description, currency and payment settings, optional logo and document text. Contact details used on documents may be visible to the recipients of receipts or invoices.")
+                </li>
+                <li>
+                    <strong>@L.T("Activité commerciale :", "Business activity:")</strong>
+                    @L.T(
+                        "catalogue et stock, coordonnées de clients renseignées par l’entreprise, produits vendus, montants, références, dates, catégories de dépenses et informations sur les règlements. Aucune carte bancaire, aucun code de paiement ou identifiant Mobile Money n’est demandé pour ouvrir un compte ni pour enregistrer un versement.",
+                        "catalogue and stock, customer details entered by the business, products sold, amounts, references, dates, expense categories and payment information. No bank card, payment code or Mobile Money identifier is requested to open an account or to record a payment.")
+                </li>
+                <li>
+                    <strong>@L.T("Assistance et sécurité :", "Support and security:")</strong>
+                    @L.T(
+                        "contenu des demandes et avis, références de diagnostic, journaux d’erreurs et d’actions importantes. L’adresse réseau peut être utilisée temporairement pour limiter les tentatives abusives. Les informations d’une demande volontaire doivent se limiter aux éléments nécessaires pour y répondre.",
+                        "content of requests and feedback, diagnostic references, error and significant-action logs. The network address may be used temporarily to limit abusive attempts. Information in a voluntary request must be limited to what is needed to answer it.")
+                </li>
             </ul>
-            <p>Les champs marqués comme obligatoires sont nécessaires à la création de l’espace, à la connexion ou à l’opération demandée. Les champs facultatifs peuvent être laissés vides. Évitez d’insérer dans les champs libres des données de santé, des pièces d’identité ou d’autres informations sensibles qui ne sont pas nécessaires à la gestion commerciale.</p>
+            <p>
+                @L.T(
+                    "Les champs marqués comme obligatoires sont nécessaires à la création de l’espace, à la connexion ou à l’opération demandée. Les champs facultatifs peuvent être laissés vides. Évitez d’insérer dans les champs libres des données de santé, des pièces d’identité ou d’autres informations sensibles qui ne sont pas nécessaires à la gestion commerciale.",
+                    "Fields marked as required are needed to create the workspace, sign in or complete the requested operation. Optional fields may be left empty. Avoid entering health data, identity documents or other sensitive information that is not needed for business management into free-text fields.")
+            </p>
         </section>
         <section>
-            <h2>3. Finalités et fondements</h2>
-            <p>Les informations nécessaires à l’inscription et aux opérations demandées sont utilisées pour fournir le service : ouvrir l’espace, gérer les accès, sauvegarder les écritures actives, établir les documents demandés et traiter les demandes d’assistance. L’éditeur utilise aussi les éléments strictement utiles à la sécurité, à la prévention des abus et à la résolution des incidents, avec une attention particulière à leur confidentialité.</p>
-            <p>Certaines informations peuvent être conservées ou communiquées lorsqu’une obligation applicable l’exige ou pour établir, exercer ou défendre des droits. Lorsqu’une utilisation facultative exige un consentement, celui-ci doit être recueilli séparément et peut être retiré sans effet sur les traitements déjà licites. L’acceptation des conditions d’utilisation n’autorise pas la publicité ni la réutilisation des fichiers de clients à d’autres fins. AD Gestion Hub ne pratique pas le profilage publicitaire et ne vend pas de données personnelles.</p>
+            <h2>@L.T("3. Finalités et fondements", "3. Purposes and legal bases")</h2>
+            <p>
+                @L.T(
+                    "Les informations nécessaires à l’inscription et aux opérations demandées sont utilisées pour fournir le service : ouvrir l’espace, gérer les accès, sauvegarder les écritures actives, établir les documents demandés et traiter les demandes d’assistance. L’éditeur utilise aussi les éléments strictement utiles à la sécurité, à la prévention des abus et à la résolution des incidents, avec une attention particulière à leur confidentialité.",
+                    "The information required for registration and the requested operations is used to provide the service: opening the workspace, managing access, saving active records, producing the requested documents and handling support requests. The publisher also uses the elements strictly needed for security, abuse prevention and incident resolution, with particular attention to their confidentiality.")
+            </p>
+            <p>
+                @L.T(
+                    "Certaines informations peuvent être conservées ou communiquées lorsqu’une obligation applicable l’exige ou pour établir, exercer ou défendre des droits. Lorsqu’une utilisation facultative exige un consentement, celui-ci doit être recueilli séparément et peut être retiré sans effet sur les traitements déjà licites. L’acceptation des conditions d’utilisation n’autorise pas la publicité ni la réutilisation des fichiers de clients à d’autres fins. AD Gestion Hub ne pratique pas le profilage publicitaire et ne vend pas de données personnelles.",
+                    "Some information may be retained or disclosed where an applicable obligation requires it or to establish, exercise or defend rights. Where optional use requires consent, it must be collected separately and may be withdrawn without affecting processing that was already lawful. Accepting the terms of use does not authorise advertising or the reuse of customer files for other purposes. AD Gestion Hub does not carry out advertising profiling and does not sell personal data.")
+            </p>
         </section>
         <section>
-            <h2>4. Accès, destinataires et hébergement</h2>
-            <p>Les membres d’une entreprise accèdent aux données de leur espace selon le rôle attribué. Les destinataires des documents ou exports sont choisis par l’entreprise : une fois un PDF, un reçu imprimé ou un fichier exporté transmis, l’entreprise doit en maîtriser la diffusion et la conservation.</p>
-            <p>Le personnel habilité de l’éditeur et, le cas échéant, les intervenants techniques chargés de l’hébergement, de la maintenance ou du support peuvent traiter les informations nécessaires à leur mission, sous des règles de sécurité et de confidentialité proportionnées. Une communication peut également être requise par une autorité habilitée dans les conditions prévues par le droit applicable.</p>
-            <p>Pour connaître les conditions d’hébergement, les destinataires techniques et le lieu d’hébergement de l’instance utilisée, contactez l’éditeur. Si un traitement hors de la République démocratique du Congo est envisagé, il doit être encadré conformément aux règles applicables, notamment quant aux garanties et formalités requises avant le transfert.</p>
+            <h2>@L.T("4. Accès, destinataires et hébergement", "4. Access, recipients and hosting")</h2>
+            <p>
+                @L.T(
+                    "Les membres d’une entreprise accèdent aux données de leur espace selon le rôle attribué. Les destinataires des documents ou exports sont choisis par l’entreprise : une fois un PDF, un reçu imprimé ou un fichier exporté transmis, l’entreprise doit en maîtriser la diffusion et la conservation.",
+                    "Members of a business access their workspace data according to the role assigned to them. The recipients of documents or exports are chosen by the business: once a PDF, a printed receipt or an exported file has been sent, the business must control its distribution and retention.")
+            </p>
+            <p>
+                @L.T(
+                    "Le personnel habilité de l’éditeur et, le cas échéant, les intervenants techniques chargés de l’hébergement, de la maintenance ou du support peuvent traiter les informations nécessaires à leur mission, sous des règles de sécurité et de confidentialité proportionnées. Une communication peut également être requise par une autorité habilitée dans les conditions prévues par le droit applicable.",
+                    "The publisher’s authorised staff and, where applicable, the technical providers responsible for hosting, maintenance or support may process the information needed for their task, under proportionate security and confidentiality rules. Disclosure may also be required by a competent authority under the conditions set by applicable law.")
+            </p>
+            <p>
+                @L.T(
+                    "Pour connaître les conditions d’hébergement, les destinataires techniques et le lieu d’hébergement de l’instance utilisée, contactez l’éditeur. Si un traitement hors de la République démocratique du Congo est envisagé, il doit être encadré conformément aux règles applicables, notamment quant aux garanties et formalités requises avant le transfert.",
+                    "To find out about the hosting conditions, the technical recipients and where the instance in use is hosted, contact the publisher. If processing outside the Democratic Republic of the Congo is envisaged, it must be framed in accordance with applicable rules, in particular as regards the guarantees and formalities required before any transfer.")
+            </p>
         </section>
         <section>
-            <h2>5. Durées de conservation</h2>
-            <p>Les données du compte et de l’espace sont conservées pendant leur utilisation. Pour les écritures et pièces commerciales, la durée pertinente dépend notamment du besoin de justification des opérations, des instructions de l’entreprise et de ses obligations de conservation. La suppression d’un compte employé ne supprime pas à elle seule les ventes ou autres écritures de l’entreprise.</p>
-            <p>Les preuves d’acceptation, journaux et échanges d’assistance sont conservés selon leur utilité pour établir un engagement, traiter une demande, examiner un incident ou répondre à une obligation. Après fermeture, les données sans motif de conservation doivent être supprimées ou rendues anonymes ; des copies de sauvegarde peuvent subsister temporairement jusqu’à leur rotation. L’éditeur peut expliquer sur demande les règles de conservation applicables à la situation concernée.</p>
+            <h2>@L.T("5. Durées de conservation", "5. Retention periods")</h2>
+            <p>
+                @L.T(
+                    "Les données du compte et de l’espace sont conservées pendant leur utilisation. Pour les écritures et pièces commerciales, la durée pertinente dépend notamment du besoin de justification des opérations, des instructions de l’entreprise et de ses obligations de conservation. La suppression d’un compte employé ne supprime pas à elle seule les ventes ou autres écritures de l’entreprise.",
+                    "Account and workspace data is kept while it is in use. For commercial records and documents, the relevant period depends in particular on the need to justify operations, the business’s instructions and its retention obligations. Deleting a staff account does not by itself delete the business’s sales or other records.")
+            </p>
+            <p>
+                @L.T(
+                    "Les preuves d’acceptation, journaux et échanges d’assistance sont conservés selon leur utilité pour établir un engagement, traiter une demande, examiner un incident ou répondre à une obligation. Après fermeture, les données sans motif de conservation doivent être supprimées ou rendues anonymes ; des copies de sauvegarde peuvent subsister temporairement jusqu’à leur rotation. L’éditeur peut expliquer sur demande les règles de conservation applicables à la situation concernée.",
+                    "Proofs of acceptance, logs and support exchanges are kept according to their usefulness to evidence a commitment, handle a request, review an incident or meet an obligation. After closure, data with no retention basis must be deleted or anonymised; backup copies may remain temporarily until they are rotated. The publisher can explain on request the retention rules that apply to the situation concerned.")
+            </p>
         </section>
         <section>
-            <h2>6. Protection de l’espace et des données</h2>
-            <p>Le service utilise des accès authentifiés, des contrôles par boutique et par rôle, une protection des formulaires et une journalisation de certaines actions. Ces mesures réduisent les risques sans pouvoir éliminer tout incident. En cas d’anomalie, l’éditeur prend les mesures appropriées de limitation et d’information, selon les circonstances et les obligations qui lui incombent.</p>
-            <p>De son côté, l’entreprise gère les habilitations, protège les postes et appareils utilisés et garde des copies des exports essentiels dans un emplacement sûr. Un logo est redimensionné si nécessaire et réencodé au moment de son dépôt ; les métadonnées du fichier d’origine ne sont pas conservées.</p>
+            <h2>@L.T("6. Protection de l’espace et des données", "6. Protecting the workspace and data")</h2>
+            <p>
+                @L.T(
+                    "Le service utilise des accès authentifiés, des contrôles par boutique et par rôle, une protection des formulaires et une journalisation de certaines actions. Ces mesures réduisent les risques sans pouvoir éliminer tout incident. En cas d’anomalie, l’éditeur prend les mesures appropriées de limitation et d’information, selon les circonstances et les obligations qui lui incombent.",
+                    "The service uses authenticated access, per-store and per-role controls, form protection and logging of certain actions. These measures reduce risk but cannot eliminate every incident. In the event of an anomaly, the publisher takes appropriate containment and notification measures, according to the circumstances and its obligations.")
+            </p>
+            <p>
+                @L.T(
+                    "De son côté, l’entreprise gère les habilitations, protège les postes et appareils utilisés et garde des copies des exports essentiels dans un emplacement sûr. Un logo est redimensionné si nécessaire et réencodé au moment de son dépôt ; les métadonnées du fichier d’origine ne sont pas conservées.",
+                    "For its part, the business manages permissions, protects the devices used and keeps copies of essential exports in a safe location. A logo is resized if necessary and re-encoded when uploaded; the original file’s metadata is not kept.")
+            </p>
         </section>
         <section>
-            <h2>7. Accès à vos données et exercice de vos droits</h2>
-            <p>Selon votre situation et les règles applicables, vous pouvez demander à être informé d’un traitement, accéder à vos données, obtenir leur rectification ou leur effacement, demander une limitation, vous opposer à certains usages, demander la portabilité lorsqu’elle est applicable, ou retirer un consentement. Une demande d’effacement peut être limitée par la nécessité de conserver un justificatif, une preuve ou une information imposée par une obligation applicable.</p>
-            <p>Pour une donnée enregistrée dans le fichier d’un commerçant (par exemple une vente à votre nom), adressez-vous en priorité à ce commerçant. Pour les traitements relevant de l’éditeur, écrivez à <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a> en indiquant la demande et, si utile, l’adresse associée à votre compte. Nous pouvons demander les éléments strictement nécessaires pour vérifier votre identité et éviter de communiquer des données à un tiers. Vous pouvez saisir l’autorité compétente si vous considérez que vos droits ne sont pas respectés.</p>
+            <h2>@L.T("7. Accès à vos données et exercice de vos droits", "7. Access to your data and exercising your rights")</h2>
+            <p>
+                @L.T(
+                    "Selon votre situation et les règles applicables, vous pouvez demander à être informé d’un traitement, accéder à vos données, obtenir leur rectification ou leur effacement, demander une limitation, vous opposer à certains usages, demander la portabilité lorsqu’elle est applicable, ou retirer un consentement. Une demande d’effacement peut être limitée par la nécessité de conserver un justificatif, une preuve ou une information imposée par une obligation applicable.",
+                    "Depending on your situation and the applicable rules, you may ask to be informed about processing, access your data, have it corrected or erased, request a restriction, object to certain uses, request portability where it applies, or withdraw consent. An erasure request may be limited by the need to keep a supporting document, evidence or information required by an applicable obligation.")
+            </p>
+            <p>
+                @L.T(
+                    "Pour une donnée enregistrée dans le fichier d’un commerçant (par exemple une vente à votre nom), adressez-vous en priorité à ce commerçant. Pour les traitements relevant de l’éditeur, écrivez à",
+                    "For data recorded in a retailer’s file (for example a sale in your name), contact that retailer first. For processing carried out by the publisher, write to")
+                <a href="mailto:@LegalPublication.Email">@LegalPublication.Email</a>
+                @L.T(
+                    "en indiquant la demande et, si utile, l’adresse associée à votre compte. Nous pouvons demander les éléments strictement nécessaires pour vérifier votre identité et éviter de communiquer des données à un tiers. Vous pouvez saisir l’autorité compétente si vous considérez que vos droits ne sont pas respectés.",
+                    "stating your request and, if useful, the address linked to your account. We may ask for the elements strictly needed to verify your identity and avoid disclosing data to a third party. You may refer the matter to the competent authority if you believe your rights are not respected.")
+            </p>
         </section>
         <section>
-            <h2>8. Cookies et mises à jour</h2>
-            <p>La <a asp-action="Cookies">politique relative aux cookies</a> détaille les traceurs nécessaires au fonctionnement. La présente information peut évoluer avec le service. Les modifications importantes sont portées à la connaissance des utilisateurs concernés et ne se substituent pas à un consentement distinct lorsqu’il est requis.</p>
+            <h2>@L.T("8. Cookies et mises à jour", "8. Cookies and updates")</h2>
+            <p>
+                @L.T("La", "The")
+                <a asp-action="Cookies">@L.T("politique relative aux cookies", "cookie policy")</a>
+                @L.T(
+                    "détaille les traceurs nécessaires au fonctionnement. La présente information peut évoluer avec le service. Les modifications importantes sont portées à la connaissance des utilisateurs concernés et ne se substituent pas à un consentement distinct lorsqu’il est requis.",
+                    "details the trackers needed for the service to work. This information may change as the service evolves. Significant changes are brought to the attention of affected users and do not replace a separate consent where one is required.")
+            </p>
         </section>
     </div>
 </article>

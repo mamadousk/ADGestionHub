@@ -1,7 +1,7 @@
 @model ShopSettingsInput
 @{
     var setup = ViewData["Setup"] is true;
-    ViewData["Title"] = setup ? "Configurer ma boutique" : "Paramètres de l’entreprise";
+    ViewData["Title"] = setup ? L.T("Configurer ma boutique", "Set up my store") : L.T("Paramètres de l’entreprise", "Business settings");
     ViewData["PublicShell"] = setup;
     ViewData["AccountFlow"] = setup;
     var locked = ViewData["CurrencyLocked"] is true;
@@ -10,61 +10,61 @@
 }
 <div class="page-heading">
     <div>
-        <p class="section-eyebrow">@(setup ? "Première connexion · Configuration facultative" : "Administration")</p>
+        <p class="section-eyebrow">@(setup ? L.T("Première connexion", "First sign-in") + " · " + L.T("Configuration facultative", "Optional setup") : L.T("Administration", "Administration"))</p>
         <h1>@ViewData["Title"]</h1>
-        <p>@(setup ? "Personnalisez votre espace maintenant ou commencez avec les réglages par défaut. Vous retrouverez ce formulaire dans Paramètres." : "Identité de la boutique, documents, devises et modes de règlement.")</p>
+        <p>@(setup ? L.T("Personnalisez votre espace maintenant ou commencez avec les réglages par défaut. Vous retrouverez ce formulaire dans Paramètres.", "Customise your workspace now or start with the default settings. You will find this form again in Settings.") : L.T("Identité de la boutique, documents, devises et modes de règlement.", "Store identity, documents, currencies and payment methods."))</p>
     </div>
     @if (!setup)
     {
-        <div class="d-flex flex-wrap gap-2"><a asp-action="Audit" class="btn btn-secondary-outline">Journal d’activité</a><a asp-controller="Users" asp-action="Index" class="btn btn-secondary-outline">Gérer l’équipe</a></div>
+        <div class="d-flex flex-wrap gap-2"><a asp-action="Audit" class="btn btn-secondary-outline">@L.T("Journal d’activité", "Activity log")</a><a asp-controller="Users" asp-action="Index" class="btn btn-secondary-outline">@L.T("Gérer l’équipe", "Manage the team")</a></div>
     }
 </div>
 <form asp-action="@(setup ? "Setup" : "Edit")" method="post" enctype="multipart/form-data" class="settings-form">
     <div asp-validation-summary="All" class="validation-banner" role="alert"></div>
     <div class="dashboard-columns report-pair">
         <section class="panel-card p-3 p-md-4">
-            <h2 class="h6 mb-3">Coordonnées de l’entreprise</h2>
-            <div class="mb-3"><label asp-for="StoreName" class="form-label">Nom de l’entreprise</label><input asp-for="StoreName" class="form-control" autocomplete="organization" required /></div>
-            <div class="mb-3"><label asp-for="Address" class="form-label">Adresse</label><input asp-for="Address" class="form-control" autocomplete="street-address" /></div>
-            <div class="mb-3"><label asp-for="Phone" class="form-label">Téléphone</label><input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" placeholder="+243" /></div>
-            <div class="mb-3"><label asp-for="ContactEmail" class="form-label">E-mail de contact</label><input asp-for="ContactEmail" type="email" class="form-control" autocomplete="email" /></div>
-            <div><label asp-for="Description" class="form-label">Description de l’activité</label><textarea asp-for="Description" class="form-control" rows="2"></textarea></div>
+            <h2 class="h6 mb-3">@L.T("Coordonnées de l’entreprise", "Business details")</h2>
+            <div class="mb-3"><label asp-for="StoreName" class="form-label">@L.T("Nom de l’entreprise", "Business name")</label><input asp-for="StoreName" class="form-control" autocomplete="organization" required /></div>
+            <div class="mb-3"><label asp-for="Address" class="form-label">@L.T("Adresse", "Address")</label><input asp-for="Address" class="form-control" autocomplete="street-address" /></div>
+            <div class="mb-3"><label asp-for="Phone" class="form-label">@L.T("Téléphone", "Phone")</label><input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" placeholder="+243" /></div>
+            <div class="mb-3"><label asp-for="ContactEmail" class="form-label">@L.T("E-mail de contact", "Contact email")</label><input asp-for="ContactEmail" type="email" class="form-control" autocomplete="email" /></div>
+            <div><label asp-for="Description" class="form-label">@L.T("Description de l’activité", "Business description")</label><textarea asp-for="Description" class="form-control" rows="2"></textarea></div>
         </section>
         <div class="d-grid gap-3">
             <section class="panel-card p-3 p-md-4">
-                <h2 class="h6 mb-3">Reçus et factures</h2>
+                <h2 class="h6 mb-3">@L.T("Reçus et factures", "Receipts and invoices")</h2>
                 @if (logo != null)
                 {
-                    <div class="settings-logo-preview mb-3"><img class="receipt-logo" src="@logo" alt="Logo actuel de la boutique" /></div>
+                    <div class="settings-logo-preview mb-3"><img class="receipt-logo" src="@logo" alt="@L.T("Logo actuel de la boutique", "Current store logo")" /></div>
                 }
                 <div class="mb-3">
-                    <label asp-for="Logo" class="form-label">@(logo == null ? "Logo de la boutique" : "Remplacer le logo")</label>
+                    <label asp-for="Logo" class="form-label">@(logo == null ? L.T("Logo de la boutique", "Store logo") : L.T("Remplacer le logo", "Replace the logo"))</label>
                     <input asp-for="Logo" type="file" class="form-control" accept="image/png,image/jpeg" aria-describedby="logo-help" />
-                    <div class="form-text" id="logo-help">Facultatif. PNG ou JPEG, 2 Mo et 2 048 pixels par côté au maximum. Le logo s’affiche sur les documents consultés, imprimés ou téléchargés en PDF.</div>
+                    <div class="form-text" id="logo-help">@L.T("Facultatif. PNG ou JPEG, 2 Mo et 2 048 pixels par côté au maximum. Le logo s’affiche sur les documents consultés, imprimés ou téléchargés en PDF.", "Optional. PNG or JPEG, up to 2 MB and 2,048 pixels per side. The logo appears on the documents viewed, printed or downloaded as PDF.")</div>
                     @if (logo != null)
                     {
-                        <div class="form-check mt-2"><input asp-for="RemoveLogo" class="form-check-input" /><label asp-for="RemoveLogo" class="form-check-label">Supprimer le logo actuel</label></div>
+                        <div class="form-check mt-2"><input asp-for="RemoveLogo" class="form-check-input" /><label asp-for="RemoveLogo" class="form-check-label">@L.T("Supprimer le logo actuel", "Remove the current logo")</label></div>
                     }
                 </div>
-                <div><label asp-for="FooterMessage" class="form-label">Message sur les documents</label><textarea asp-for="FooterMessage" class="form-control" rows="2"></textarea></div>
+                <div><label asp-for="FooterMessage" class="form-label">@L.T("Message sur les documents", "Message on documents")</label><textarea asp-for="FooterMessage" class="form-control" rows="2"></textarea></div>
             </section>
             <section class="panel-card p-3 p-md-4">
-                <h2 class="h6 mb-3">Devises et paiements</h2>
-                <div class="mb-3"><label asp-for="PrimaryCurrencyCode" class="form-label">Devise du catalogue</label>
+                <h2 class="h6 mb-3">@L.T("Devises et paiements", "Currencies and payments")</h2>
+                <div class="mb-3"><label asp-for="PrimaryCurrencyCode" class="form-label">@L.T("Devise du catalogue", "Catalogue currency")</label>
                     @if (locked)
                     {
                         <input asp-for="PrimaryCurrencyCode" class="form-control" readonly />
-                        <div class="form-text">Verrouillée après votre premier produit ou votre première opération pour ne pas relibeller les montants.</div>
+                        <div class="form-text">@L.T("Verrouillée après votre premier produit ou votre première opération pour ne pas relibeller les montants.", "Locked after your first product or first transaction so amounts are not relabelled.")</div>
                     }
                     else
                     {
-                        <select asp-for="PrimaryCurrencyCode" class="form-select"><option value="CDF">Franc congolais (CDF)</option><option value="USD">Dollar américain (USD)</option></select>
+                        <select asp-for="PrimaryCurrencyCode" class="form-select"><option value="CDF">@L.T("Franc congolais (CDF)", "Congolese franc (CDF)")</option><option value="USD">@L.T("Dollar américain (USD)", "US dollar (USD)")</option></select>
                     }
                 </div>
                 <div class="mb-3">
-                    <label asp-for="CdfPerUsd" class="form-label">Taux de change manuel</label>
-                    <div class="input-group"><span class="input-group-text">1 USD =</span><input asp-for="CdfPerUsd" asp-format="{0:0.######}" class="form-control num" inputmode="decimal" placeholder="Ex. 2800" /><span class="input-group-text">CDF</span></div>
-                    <div class="form-text">Sans taux, saisissez vos opérations dans la devise du catalogue. Un nouveau taux ne modifie pas les opérations déjà enregistrées.</div>
+                    <label asp-for="CdfPerUsd" class="form-label">@L.T("Taux de change manuel", "Manual exchange rate")</label>
+                    <div class="input-group"><span class="input-group-text">1 USD =</span><input asp-for="CdfPerUsd" asp-format="{0:0.######}" class="form-control num" inputmode="decimal" placeholder="@L.T("Ex. 2800", "E.g. 2800")" /><span class="input-group-text">CDF</span></div>
+                    <div class="form-text">@L.T("Sans taux, saisissez vos opérations dans la devise du catalogue. Un nouveau taux ne modifie pas les opérations déjà enregistrées.", "Without a rate, record your transactions in the catalogue currency. A new rate does not change transactions already recorded.")</div>
                 </div>
                 <div class="mb-3">
                     <label asp-for="CustomPaymentMethods" class="form-label">@L.T("Autres moyens de paiement", "Additional payment methods")</label>
@@ -74,8 +74,8 @@
                 <div>
                     <label asp-for="PreferredLanguage" class="form-label">@L.T("Langue de l’interface", "Interface language")</label>
                     <select asp-for="PreferredLanguage" class="form-select">
-                        <option value="fr">Français (FR)</option>
-                        <option value="en">English (EN)</option>
+                        <option value="fr">@L.T("Français (FR)", "French (FR)")</option>
+                        <option value="en">@L.T("English (EN)", "English (EN)")</option>
                     </select>
                     <div class="form-text">@L.T("Choisissez la langue par défaut affichée pour votre boutique.", "Choose the default language displayed for your store.")</div>
                     <nav class="lang-switcher lang-switcher--profile mt-2" aria-label="@L.T("Changer la langue maintenant", "Switch language now")">
@@ -87,8 +87,8 @@
         </div>
     </div>
     <div class="form-actions">
-        @if (setup) { <button type="submit" form="skip-setup" class="btn btn-secondary-outline">Configurer plus tard</button> }
-        <button type="submit" class="btn btn-accent">@(setup ? "Enregistrer et accéder à mon espace" : "Enregistrer les paramètres")</button>
+        @if (setup) { <button type="submit" form="skip-setup" class="btn btn-secondary-outline">@L.T("Configurer plus tard", "Set up later")</button> }
+        <button type="submit" class="btn btn-accent">@(setup ? L.T("Enregistrer et accéder à mon espace", "Save and open my workspace") : L.T("Enregistrer les paramètres", "Save settings"))</button>
     </div>
 </form>
 @if (setup) { <form asp-action="SkipSetup" method="post" id="skip-setup"></form> }

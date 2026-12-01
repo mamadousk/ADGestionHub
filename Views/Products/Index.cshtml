@@ -1,6 +1,6 @@
 @model IReadOnlyList<Product>
 @{
-    ViewData["Title"] = "Produits et stocks";
+    ViewData["Title"] = L["Nav.Products"];
     var isAdmin = User.IsInRole("Admin");
     var currency = (await TenantCtx.GetContextAsync()).PrimaryCurrency.Code;
     var status = ViewData["Status"] as string;

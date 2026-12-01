@@ -3,29 +3,29 @@
     var settings = (StoreSettings)ViewData["TradeSettings"]!;
 }
 <fieldset class="pos-payment">
-    <legend>Règlement</legend>
+    <legend>@L.T("Règlement", "Payment")</legend>
     <div class="pos-payment-modes">
-        <label for="pos-pay-full"><input asp-for="PaymentMode" type="radio" value="Full" id="pos-pay-full" /><span>Comptant</span></label>
-        <label for="pos-pay-partial"><input asp-for="PaymentMode" type="radio" value="Partial" id="pos-pay-partial" /><span>Acompte</span></label>
-        <label for="pos-pay-unpaid"><input asp-for="PaymentMode" type="radio" value="Unpaid" id="pos-pay-unpaid" /><span>À crédit</span></label>
+        <label for="pos-pay-full"><input asp-for="PaymentMode" type="radio" value="Full" id="pos-pay-full" /><span>@L.T("Comptant", "Paid in full")</span></label>
+        <label for="pos-pay-partial"><input asp-for="PaymentMode" type="radio" value="Partial" id="pos-pay-partial" /><span>@L.T("Acompte", "Deposit")</span></label>
+        <label for="pos-pay-unpaid"><input asp-for="PaymentMode" type="radio" value="Unpaid" id="pos-pay-unpaid" /><span>@L.T("À crédit", "On credit")</span></label>
     </div>
     <div class="pos-payment-fields">
         <div data-payment-method>
-            <label asp-for="PaymentMethod" class="form-label">Moyen de paiement</label>
+            <label asp-for="PaymentMethod" class="form-label">@L.T("Moyen de paiement", "Payment method")</label>
             <select asp-for="PaymentMethod" class="form-select">
-                @foreach (var method in PaymentMeans.All(settings)) { <option value="@method">@method</option> }
+                @foreach (var method in PaymentMeans.All(settings)) { <option value="@method">@PaymentMeans.Display(method, L.IsEnglish)</option> }
             </select>
         </div>
         <div data-partial-payment>
-            <label asp-for="InitialPayment" class="form-label">Acompte reçu</label>
+            <label asp-for="InitialPayment" class="form-label">@L.T("Acompte reçu", "Deposit received")</label>
             <input asp-for="InitialPayment" class="form-control num" inputmode="decimal" placeholder="0,00" />
         </div>
     </div>
     <details class="pos-cash" data-pos-cash hidden>
-        <summary>Calculer la monnaie</summary>
+        <summary>@L.T("Calculer la monnaie", "Calculate change")</summary>
         <div class="pos-cash-fields">
-            <div><label for="pos-tendered" class="form-label">Somme remise</label><input id="pos-tendered" class="form-control num" inputmode="decimal" autocomplete="off" placeholder="0,00" data-pos-tendered /></div>
-            <div><span class="form-label">Monnaie à rendre</span><strong class="num" data-pos-change>—</strong></div>
+            <div><label for="pos-tendered" class="form-label">@L.T("Somme remise", "Amount handed over")</label><input id="pos-tendered" class="form-control num" inputmode="decimal" autocomplete="off" placeholder="0,00" data-pos-tendered /></div>
+            <div><span class="form-label">@L.T("Monnaie à rendre", "Change due")</span><strong class="num" data-pos-change>—</strong></div>
         </div>
     </details>
 </fieldset>

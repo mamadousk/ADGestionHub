@@ -5,25 +5,25 @@
 }
 @if (!Money.IsMvpCurrency(Model.Currency))
 {
-    <div class="alert alert-info no-print">Cette devise historique est consultable, mais aucun nouveau règlement n’est possible dans cette version.</div>
+    <div class="alert alert-info no-print">@L.T("Cette devise historique est consultable, mais aucun nouveau règlement n’est possible dans cette version.", "This legacy currency can be viewed, but no new payment can be recorded in this version.")</div>
     return;
 }
 <section class="panel-card p-3 p-md-4 mb-3 no-print">
-    <h2 class="h6 mb-1">Enregistrer un règlement</h2>
-    <p class="text-slate small mb-3">Reste à régler : <strong class="num">@Money.Display(Model.Balance, Model.Currency)</strong>.</p>
+    <h2 class="h6 mb-1">@L.T("Enregistrer un règlement", "Record a payment")</h2>
+    <p class="text-slate small mb-3">@L.T("Reste à régler :", "Balance due:") <strong class="num">@Money.Display(Model.Balance, Model.Currency)</strong>.</p>
     <form asp-controller="Payments" asp-action="Settle" asp-route-id="@Model.Id" asp-route-target="@Model.Action" method="post" class="row g-3 align-items-end">
-        <div class="col-sm-4 col-lg"><label for="settleAmount" class="form-label">Montant</label><input id="settleAmount" name="Amount" value="@Money.Input(Model.Balance)" class="form-control num" inputmode="decimal" required /></div>
-        <div class="col-sm-3 col-lg"><label for="settleCurrency" class="form-label">Devise versée</label><select id="settleCurrency" name="CurrencyCode" class="form-select">
+        <div class="col-sm-4 col-lg"><label for="settleAmount" class="form-label">@L.T("Montant", "Amount")</label><input id="settleAmount" name="Amount" value="@Money.Input(Model.Balance)" class="form-control num" inputmode="decimal" required /></div>
+        <div class="col-sm-3 col-lg"><label for="settleCurrency" class="form-label">@L.T("Devise versée", "Currency paid")</label><select id="settleCurrency" name="CurrencyCode" class="form-select">
             <option value="@Model.Currency">@Model.Currency</option>
             @if (alt != null) { <option value="@alt">@alt</option> }
         </select></div>
-        <div class="col-sm-5 col-lg"><label for="settleMethod" class="form-label">Moyen de paiement</label><select id="settleMethod" name="Method" class="form-select">
-            @foreach (var method in PaymentMeans.All(settings)) { <option value="@method">@method</option> }
+        <div class="col-sm-5 col-lg"><label for="settleMethod" class="form-label">@L.T("Moyen de paiement", "Payment method")</label><select id="settleMethod" name="Method" class="form-select">
+            @foreach (var method in PaymentMeans.All(settings)) { <option value="@method">@PaymentMeans.Display(method, L.IsEnglish)</option> }
         </select></div>
-        <div class="col-12 col-lg-auto"><button type="submit" class="btn btn-accent">Enregistrer le règlement</button></div>
+        <div class="col-12 col-lg-auto"><button type="submit" class="btn btn-accent">@L.T("Enregistrer le règlement", "Record payment")</button></div>
     </form>
     @if (alt != null && settings.CdfPerUsd is decimal rate)
     {
-        <p class="form-text mb-0">Si vous changez la devise versée, saisissez le montant réellement reçu ou versé dans cette devise. Taux de règlement : @Money.RateLabel(rate).</p>
+        <p class="form-text mb-0">@L.T("Si vous changez la devise versée, saisissez le montant réellement reçu ou versé dans cette devise. Taux de règlement :", "If you change the currency paid, enter the amount actually received or paid in that currency. Settlement rate:") @Money.RateLabel(rate).</p>
     }
 </section>

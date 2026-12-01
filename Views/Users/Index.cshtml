@@ -1,18 +1,18 @@
 @model IReadOnlyList<UserViewModel>
 @{
-    ViewData["Title"] = "Équipe et accès";
+    ViewData["Title"] = L.T("Équipe et accès", "Team & access");
 }
 <div class="staff-page">
     <div class="page-heading staff-heading">
-        <div><p class="section-eyebrow"><span></span> Administration</p><h1>Équipe et accès</h1><p>Choisissez ce que chaque collaborateur peut faire et consulter.</p></div>
-        <a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") Nouvel employé</a>
+        <div><p class="section-eyebrow"><span></span> @L.T("Administration", "Administration")</p><h1>@L.T("Équipe et accès", "Team & access")</h1><p>@L.T("Choisissez ce que chaque collaborateur peut faire et consulter.", "Choose what each team member can do and see.")</p></div>
+        <a asp-action="Create" class="btn btn-accent">@LucideIcons.Svg("plus", 17, "me-1") @L.T("Nouvel employé", "New staff member")</a>
     </div>
     @if (Model.Count == 0)
     {
         <div class="panel-card empty-panel">
             <span class="staff-symbol">@LucideIcons.Svg("users", 23)</span>
-            <h2 class="h5 mt-3">Aucun employé pour le moment</h2>
-            <p class="text-slate mb-0">Créez un compte individuel. Le profil Caisse uniquement est proposé par défaut.</p>
+            <h2 class="h5 mt-3">@L.T("Aucun employé pour le moment", "No staff member yet")</h2>
+            <p class="text-slate mb-0">@L.T("Créez un compte individuel. Le profil Caisse uniquement est proposé par défaut.", "Create an individual account. The “Till only” profile is offered by default.")</p>
         </div>
     }
     else
@@ -27,17 +27,17 @@
                         <div><h2><a asp-action="History" asp-route-id="@user.Id">@(user.FullName ?? user.UserName)</a></h2><p>@(user.FullName != null ? $"{user.UserName} · " : "")@user.Email</p></div>
                     </header>
                     <div class="staff-member-permissions">
-                        <span class="status-pill info">@StaffAccessRules.ProfileName(user.Permissions)</span>
+                        <span class="status-pill info">@StaffAccessRules.ProfileName(user.Permissions, L.IsEnglish)</span>
                         @if (features.Count > 0)
                         {
-                            <ul class="staff-tags" aria-label="Fonctionnalités autorisées">
-                                @foreach (var feature in features) { <li>@feature.Name</li> }
+                            <ul class="staff-tags" aria-label="@L.T("Fonctionnalités autorisées", "Allowed features")">
+                                @foreach (var feature in features) { <li>@feature.FeatureName(L.IsEnglish)</li> }
                             </ul>
                         }
                     </div>
                     <footer>
-                        <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-secondary-outline">@LucideIcons.Svg("edit-3", 16, "me-1") Modifier les accès</a>
-                        <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger-outline" aria-label="Supprimer le compte de @user.UserName">@LucideIcons.Svg("trash-2", 16)</a>
+                        <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-secondary-outline">@LucideIcons.Svg("edit-3", 16, "me-1") @L.T("Modifier les accès", "Edit access")</a>
+                        <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger-outline" aria-label="@L.T("Supprimer le compte de", "Delete the account of") @user.UserName">@LucideIcons.Svg("trash-2", 16)</a>
                     </footer>
                 </article>
             }

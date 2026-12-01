@@ -1,6 +1,6 @@
 @model BusinessReport
 @{
-    ViewData["Title"] = "Tableau de bord";
+    ViewData["Title"] = L["Nav.Dashboard"];
     var admin = User.IsInRole("Admin");
     var permissions = await StaffCtx.CurrentAsync();
     var canViewStock = permissions.Has(StaffPermission.Catalogue);
@@ -12,24 +12,24 @@
 
     var stats = new List<(string Label, string Value, string Icon, string Info, string Tone, string? Currency, string? DetailAmount)>
     {
-        ("Chiffre d’affaires", Format(Model.Revenue), "bar-chart-3", "Ventes hors taxes historiques", "orange", Model.Currency, null),
-        ("Total des ventes", Format(Model.Invoiced), "receipt", $"{Model.Sales.Count} vente(s) sur la période", "orange-soft", Model.Currency, null)
+        (L.T("Chiffre d’affaires", "Revenue"), Format(Model.Revenue), "bar-chart-3", L.T("Ventes hors taxes historiques", "Historical sales excluding tax"), "orange", Model.Currency, null),
+        (L.T("Total des ventes", "Total sales"), Format(Model.Invoiced), "receipt", L.T($"{Model.Sales.Count} vente(s) sur la période", $"{Model.Sales.Count} sale(s) in the period"), "orange-soft", Model.Currency, null)
     };
     if (admin)
     {
-        stats.Add(("Recettes encaissées", Format(Model.Received), "wallet", "Dont ventes :", "green", Model.Currency, Format(Model.SalesReceipts)));
-        stats.Add(("Créances clients", Format(Model.Receivables), "clock", "Reste à recevoir à la fin de période", "amber", Model.Currency, null));
-        stats.Add(("Dépenses", Format(Model.Expensed), "wallet", "Charges courantes sur la période", "orange", Model.Currency, null));
+        stats.Add((L.T("Recettes encaissées", "Cash received"), Format(Model.Received), "wallet", L.T("Dont ventes :", "Of which sales:"), "green", Model.Currency, Format(Model.SalesReceipts)));
+        stats.Add((L.T("Créances clients", "Customer receivables"), Format(Model.Receivables), "clock", L.T("Reste à recevoir à la fin de période", "Still to collect at period end"), "amber", Model.Currency, null));
+        stats.Add((L["Nav.Expenses"], Format(Model.Expensed), "wallet", L.T("Charges courantes sur la période", "Running costs in the period"), "orange", Model.Currency, null));
         var stockCurrency = Model.Settings.PrimaryCurrencyCode;
-        stats.Add(("Valeur du stock", Money.Display(Model.StockValue, stockCurrency), "package", $"{Model.StockUnits} unité(s) · coût catalogue actuel", "orange-soft", stockCurrency, null));
+        stats.Add((L.T("Valeur du stock", "Stock value"), Money.Display(Model.StockValue, stockCurrency), "package", L.T($"{Model.StockUnits} unité(s) · coût catalogue actuel", $"{Model.StockUnits} unit(s) · current catalog cost"), "orange-soft", stockCurrency, null));
     }
     else if (canViewStock)
     {
-        stats.Add(("Stock disponible", $"{Model.StockUnits} unité(s)", "package", $"{low.Count} article(s) sous le seuil", "orange-soft", null, null));
+        stats.Add((L.T("Stock disponible", "Stock available"), L.T($"{Model.StockUnits} unité(s)", $"{Model.StockUnits} unit(s)"), "package", L.T($"{low.Count} article(s) sous le seuil", $"{low.Count} item(s) below threshold"), "orange-soft", null, null));
     }
     if (Model.Profit is { } profit)
     {
-        stats.Add(("Bénéfice", profit.Total is decimal total ? Format(total) : "—", "trending-up", profit.Note, "green", profit.Total.HasValue ? Model.Currency : null, null));
+        stats.Add((L.T("Bénéfice", "Profit"), profit.Total is decimal total ? Format(total) : "—", "trending-up", profit.Note, "green", profit.Total.HasValue ? Model.Currency : null, null));
     }
 
     var trend = Model.Trend();
@@ -77,10 +77,10 @@
         <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="flowhub-date-pill d-none d-md-inline-flex num">
                 @LucideIcons.Svg("calendar", 15)
-                <span>@Model.Period.Start.ToString("dd MMM yyyy") – @Model.Period.End.ToString("dd MMM yyyy")</span>
+                <span>@Model.Period.Start.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(L.IsEnglish ? "en-GB" : "fr-CD")) – @Model.Period.End.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(L.IsEnglish ? "en-GB" : "fr-CD"))</span>
             </span>
             <button type="button" class="btn btn-secondary-outline dashboard-amount-toggle" data-dashboard-amount-toggle
-                    aria-label="Masquer les montants" title="Masquer les montants" hidden>
+                    aria-label="@L.T("Masquer les montants", "Hide amounts")" title="@L.T("Masquer les montants", "Hide amounts")" hidden>
                 <span data-dashboard-eye>@LucideIcons.Svg("eye", 18)</span>
                 <span data-dashboard-eye-off hidden>@LucideIcons.Svg("eye-off", 18)</span>
             </button>
@@ -96,16 +96,16 @@
         <div class="dashboard-guide mb-3">
             <div class="guide-icon">@LucideIcons.Svg(Model.Stock.Count == 0 ? "package" : "settings", 21)</div>
             <div>
-                <strong>@(Model.Stock.Count == 0 ? "Commencez par votre premier produit" : "Activez les opérations dans les deux devises")</strong>
-                <div class="small">@(Model.Stock.Count == 0 ? "Renseignez un prix et un stock initial, puis enregistrez votre première vente." : "Saisissez votre taux manuel dans les paramètres. Les opérations passées garderont leur taux.")</div>
+                <strong>@(Model.Stock.Count == 0 ? L.T("Commencez par votre premier produit", "Start with your first product") : L.T("Activez les opérations dans les deux devises", "Enable operations in both currencies"))</strong>
+                <div class="small">@(Model.Stock.Count == 0 ? L.T("Renseignez un prix et un stock initial, puis enregistrez votre première vente.", "Enter a price and an opening stock, then record your first sale.") : L.T("Saisissez votre taux manuel dans les paramètres. Les opérations passées garderont leur taux.", "Enter your manual rate in the settings. Past transactions keep their rate."))</div>
             </div>
             @if (Model.Stock.Count == 0)
             {
-                <a asp-controller="Products" asp-action="Create" class="btn btn-secondary-outline">Ajouter un produit</a>
+                <a asp-controller="Products" asp-action="Create" class="btn btn-secondary-outline">@L.T("Ajouter un produit", "Add a product")</a>
             }
             else
             {
-                <a asp-controller="Settings" asp-action="Index" class="btn btn-secondary-outline">Configurer le taux</a>
+                <a asp-controller="Settings" asp-action="Index" class="btn btn-secondary-outline">@L.T("Configurer le taux", "Set the rate")</a>
             }
         </div>
     }
@@ -234,11 +234,11 @@
                                         <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="d-block text-truncate">@product.Name</a>
                                         @if (!string.IsNullOrWhiteSpace(product.Sku))
                                         {
-                                            <span class="text-slate" style="font-size:0.72rem;">Réf. @product.Sku</span>
+                                            <span class="text-slate" style="font-size:0.72rem;">@L.T("Réf.", "Ref.") @product.Sku</span>
                                         }
                                     </div>
                                 </div>
-                                <span class="status-pill @(product.Quantity == 0 ? "danger" : "warning") num">@product.Quantity en stock</span>
+                                <span class="status-pill @(product.Quantity == 0 ? "danger" : "warning") num">@product.Quantity @L.T("en stock", "in stock")</span>
                             </div>
                         }
                     </div>
@@ -250,7 +250,7 @@
     <!-- RÉSUMÉ OPÉRATIONNEL COMPACT EN GRILLE PROPRE (SANS PETITS CERCLES) -->
     @if (admin || canViewStock)
     {
-        <section class="panel-card flowhub-panel flowhub-chain-panel p-3 p-md-4 mb-4" aria-label="Flux opérationnel de la boutique">
+        <section class="panel-card flowhub-panel flowhub-chain-panel p-3 p-md-4 mb-4" aria-label="@L.T("Flux opérationnel de la boutique", "Store operational flow")">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h2 class="h6 mb-0">@L.T("Synthèse opérationnelle", "Operational summary")</h2>
                 <span class="status-pill @(low.Count == 0 ? "success" : "warning")">@(low.Count == 0 ? L.T("Opérationnel", "Up to date") : $"{low.Count} " + L.T("alerte(s) stock", "stock alert(s)"))</span>
@@ -262,7 +262,7 @@
                         <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 18)</span>
                         <div>
                             <strong>@L.T("Catalogue", "Catalogue")</strong>
-                            <span class="num d-block">@Model.Stock.Count article(s) · @Model.StockUnits u.</span>
+                            <span class="num d-block">@Model.Stock.Count @L.T("article(s)", "item(s)") · @Model.StockUnits @L.T("u.", "u.")</span>
                         </div>
                     </div>
                 }
@@ -270,7 +270,7 @@
                     <span class="metric-icon orange-soft">@LucideIcons.Svg("shopping-bag", 18)</span>
                     <div>
                         <strong>@L.T("Ventes période", "Period sales")</strong>
-                        <span class="num d-block">@Model.Sales.Count enregistrée(s)</span>
+                        <span class="num d-block">@Model.Sales.Count @L.T("enregistrée(s)", "recorded")</span>
                     </div>
                 </div>
                 @if (admin)
