@@ -9,10 +9,11 @@
     var feedbacks = ViewBag.Feedbacks as IEnumerable<AdGestionHub.Models.UserFeedback>;
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<div class="page-heading dash-heading flowhub-header mb-4">
     <div>
-        <h1 class="h4 mb-1">@L.T("Console d'administration plateforme", "Platform Administration Console")</h1>
-        <p class="text-slate small mb-0">@L.T("Supervision des entreprises, annonces et retours utilisateurs", "Multi-tenant oversight, global notices, and user feedback")</p>
+        <p class="section-eyebrow"><span class="tiny-dot"></span> Console système</p>
+        <h1>@L.T("Console d'administration plateforme", "Platform Administration Console")</h1>
+        <p>@L.T("Supervision des entreprises, annonces et retours utilisateurs", "Multi-tenant oversight, global notices, and user feedback")</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a asp-action="ManagePopups" class="btn btn-accent">@LucideIcons.Svg("globe", 17, "me-1") Pop-ups publics</a>
@@ -25,31 +26,31 @@
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-label">@L.T("Établissements actifs", "Active Establishments")</div>
-            <div class="kpi-value">@activeBoutiqueCount / @boutiqueCount</div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-label">@L.T("Ventes enregistrées", "Recorded Sales")</div>
-            <div class="kpi-value">@saleCount.ToString("N0")</div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-label">@L.T("Articles référencés", "Catalog Items")</div>
-            <div class="kpi-value">@totalProducts</div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-label">@L.T("Inscriptions Pro", "Pro Signups")</div>
-            <div class="kpi-value">@waitingListCount</div>
-        </div>
-    </div>
+<div class="metric-grid flowhub-kpi-grid mb-4">
+    <article class="panel-card metric-tile flowhub-kpi-card">
+        <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble orange">@LucideIcons.Svg("building-2", 19)</span></div>
+        <div class="metric-title"><h2>@L.T("Établissements actifs", "Active Establishments")</h2></div>
+        <strong class="metric-value num">@activeBoutiqueCount / @boutiqueCount</strong>
+        <small class="flowhub-kpi-foot"><span class="flowhub-trend-dot" aria-hidden="true">@LucideIcons.Svg("trending-up", 13)</span><span>Boutiques supervisées</span></small>
+    </article>
+    <article class="panel-card metric-tile flowhub-kpi-card">
+        <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble orange-soft">@LucideIcons.Svg("receipt", 19)</span></div>
+        <div class="metric-title"><h2>@L.T("Ventes enregistrées", "Recorded Sales")</h2></div>
+        <strong class="metric-value num">@saleCount.ToString("N0")</strong>
+        <small class="flowhub-kpi-foot"><span class="flowhub-trend-dot" aria-hidden="true">@LucideIcons.Svg("trending-up", 13)</span><span>Transactions cumulées</span></small>
+    </article>
+    <article class="panel-card metric-tile flowhub-kpi-card">
+        <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble green">@LucideIcons.Svg("package", 19)</span></div>
+        <div class="metric-title"><h2>@L.T("Articles référencés", "Catalog Items")</h2></div>
+        <strong class="metric-value num">@totalProducts</strong>
+        <small class="flowhub-kpi-foot"><span class="flowhub-trend-dot" aria-hidden="true">@LucideIcons.Svg("trending-up", 13)</span><span>Produits au catalogue</span></small>
+    </article>
+    <article class="panel-card metric-tile flowhub-kpi-card">
+        <div class="flowhub-kpi-top"><span class="metric-icon flowhub-icon-bubble amber">@LucideIcons.Svg("users", 19)</span></div>
+        <div class="metric-title"><h2>@L.T("Inscriptions Pro", "Pro Signups")</h2></div>
+        <strong class="metric-value num">@waitingListCount</strong>
+        <small class="flowhub-kpi-foot"><span class="flowhub-trend-dot" aria-hidden="true">@LucideIcons.Svg("trending-up", 13)</span><span>Liste d’attente</span></small>
+    </article>
 </div>
 
 <div class="row g-4 mb-4">

@@ -1,5 +1,12 @@
 @model BusinessReport
-<form asp-action="Index" method="get" class="panel-card filter-panel mb-3">
+<form asp-action="Index" method="get" class="panel-card filter-panel flowhub-period-bar mb-3">
+    <div class="flowhub-period-badge d-none d-xl-flex align-items-center gap-2 me-auto">
+        <span class="flowhub-period-icon">@LucideIcons.Svg("calendar", 16)</span>
+        <div class="lh-sm">
+            <span class="d-block fw-bold small text-dark num">@Model.Period.Start.ToString("dd MMM yyyy") – @Model.Period.End.ToString("dd MMM yyyy")</span>
+            <small class="text-slate" style="font-size:0.72rem;">Période active · @Model.Currency</small>
+        </div>
+    </div>
     <div><label for="periodStart" class="form-label">Du</label><input id="periodStart" name="startDate" type="date" class="form-control" value="@Model.Period.Start.ToString("yyyy-MM-dd")" required /></div>
     <div><label for="periodEnd" class="form-label">Au</label><input id="periodEnd" name="endDate" type="date" class="form-control" value="@Model.Period.End.ToString("yyyy-MM-dd")" max="@DateTime.Today.ToString("yyyy-MM-dd")" required /></div>
     <div><label for="periodCurrency" class="form-label">Devise des totaux</label><select id="periodCurrency" name="currency" class="form-select">
