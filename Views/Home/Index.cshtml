@@ -77,7 +77,7 @@
         <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="flowhub-date-pill d-none d-md-inline-flex num">
                 @LucideIcons.Svg("calendar", 15)
-                <span>@Model.Period.Start.ToString("dd MMM yyyy") – @Model.Period.End.ToString("dd MMM yyyy")</span>
+                <span>@Model.Period.Start.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(L.IsEnglish ? "en-GB" : "fr-CD")) – @Model.Period.End.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(L.IsEnglish ? "en-GB" : "fr-CD"))</span>
             </span>
             <button type="button" class="btn btn-secondary-outline dashboard-amount-toggle" data-dashboard-amount-toggle
                     aria-label="@L.T("Masquer les montants", "Hide amounts")" title="@L.T("Masquer les montants", "Hide amounts")" hidden>
