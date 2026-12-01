@@ -376,8 +376,11 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             # The tour is a silent film, played from the page, never autoplayed on load.
             video = visitor.locator('#demo-video')
             video.scroll_into_view_if_needed()
-            expect(video).to_have_js_property('readyState', re.compile(r'[1-4]'))
-            expect(video).to_have_js_property('duration', re.compile(r'2[0-9]'))
+            visitor.wait_for_function(
+                "() => document.querySelector('#demo-video').readyState >= 1 && "
+                "document.querySelector('#demo-video').duration > 0", timeout=15000)
+            duration = visitor.evaluate("() => document.querySelector('#demo-video').duration")
+            assert 25 <= duration <= 27, duration
             assert visitor.evaluate("() => document.querySelector('#demo-video').paused")
             visitor.get_by_role('button', name='Lire la découverte', exact=True).click()
             visitor.wait_for_function("() => !document.querySelector('#demo-video').paused", timeout=8000)
