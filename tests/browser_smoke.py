@@ -92,7 +92,7 @@ def assert_touch_demo(browser, base):
         page = context.new_page()
         assert page.goto(base + '/', wait_until='domcontentloaded').ok
         # The action must work even before the entry animation settles.
-        page.locator('.marketing-actions a[href="#demo"]').tap()
+        page.locator('a[href="#demo"]').first.tap()
         heading = page.locator('#demo-title')
         expect(heading).to_be_in_viewport()
         assert urlparse(page.url).fragment == 'demo'
