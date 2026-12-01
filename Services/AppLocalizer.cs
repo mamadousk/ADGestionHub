@@ -38,7 +38,7 @@ namespace AdGestionHub.Services
                     return NormalizeLanguage(cookieLang);
                 }
 
-                if (ctx.Items.TryGetValue("AdGestionHub.TenantFiscalContext", out var cached) && cached is TenantFiscalContext tenantCtx)
+                if (ctx.Items.TryGetValue(TenantContextService.HttpCacheKey, out var cached) && cached is TenantFiscalContext tenantCtx)
                 {
                     return NormalizeLanguage(tenantCtx.Language);
                 }

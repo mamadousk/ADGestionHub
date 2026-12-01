@@ -10,7 +10,7 @@ namespace AdGestionHub.Services
 {
     public sealed class TenantContextService : ITenantContextService
     {
-        private const string HttpCacheKey = "AdGestionHub.TenantFiscalContext";
+        internal const string HttpCacheKey = "AdGestionHub.TenantFiscalContext";
 
         private readonly ApplicationDbContext _db;
         private readonly IBoutiqueService _boutiqueService;

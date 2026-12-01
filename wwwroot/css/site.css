@@ -101,7 +101,7 @@ body.workspace-body {
 }
 
 body.marketing-body {
-    background-color: #FFFFFF !important;
+    background-color: #FDFCFC !important;
     background-image: none !important;
 }
 
@@ -1215,7 +1215,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .modal-header {
-    background: linear-gradient(180deg, #F8FAFC, #FFFFFF);
+    background: #FFFFFF;
+    border-bottom: 1px solid #E6E4E6;
 }
 
 /* Diffusion publique : contenu défilable sans masquer les commandes de fermeture. */
