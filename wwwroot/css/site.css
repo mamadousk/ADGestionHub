@@ -3122,7 +3122,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap !important; gap:.45rem !important; min-width:0; }
     .public-nav-cta .btn { min-height:38px; padding:.36rem .7rem !important; font-size:.8rem; border-radius:999px; white-space:nowrap; }
     .public-nav-cta .lang-switcher { padding:2px; }
-    .public-nav-cta .lang-switcher-btn { padding:.24rem .48rem; font-size:.72rem; }
+    .public-nav-cta .lang-switcher-btn { min-height:32px; padding:.24rem .48rem; font-size:.72rem; }
     .marketing-hero { grid-template-columns:1fr; gap:1.55rem; }
     .marketing-hero-copy { max-width:39rem; }
     .marketing-preview { width:100%; max-width:40rem; justify-self:center; }
