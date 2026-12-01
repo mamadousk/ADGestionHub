@@ -357,13 +357,22 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             hero_actions = visitor.locator('.marketing-hero .marketing-actions a')
             expect(hero_actions).to_have_count(1)
             expect(hero_actions.first).to_have_text(re.compile('Créer mon compte gratuit'))
-            # The rotating verb changes on its own, then falls back under reduced motion.
+            # The rotating verb changes on its own (the page was set to reduced motion above).
+            visitor.emulate_media(reduced_motion='no-preference')
             rotator = visitor.locator('#hero-rotator')
+            expect(rotator).to_have_attribute('aria-live', 'off')
             first_word = rotator.inner_text()
             visitor.wait_for_function(
                 "word => document.querySelector('#hero-rotator').textContent.trim() !== word",
                 arg=first_word, timeout=8000)
-            expect(rotator).to_have_attribute('aria-live', 'off')
+            # Under reduced motion the phrase stays on its first wording.
+            visitor.emulate_media(reduced_motion='reduce')
+            visitor.wait_for_function(
+                "() => document.querySelector('#hero-rotator').textContent.trim() === 'combien vous encaissez.'",
+                timeout=4000)
+            visitor.wait_for_timeout(3800)
+            expect(rotator).to_have_text('combien vous encaissez.')
+            visitor.emulate_media(reduced_motion='no-preference')
             # The tour is a silent film, played from the page, never autoplayed on load.
             video = visitor.locator('#demo-video')
             video.scroll_into_view_if_needed()
