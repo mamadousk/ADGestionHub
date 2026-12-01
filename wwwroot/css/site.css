@@ -3116,13 +3116,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .public-nav-links { display:none; }
     /* Slim, single-line public header on phones and tablets. */
     .public-topbar { min-height:50px; }
-    .public-nav { min-height:0; padding-block:.3rem; flex-wrap:nowrap; gap:.4rem .6rem; align-items:center; }
+    .public-nav { min-height:0; padding-block:.4rem; flex-wrap:nowrap; gap:.4rem .6rem; align-items:center; }
     .public-brand { flex:0 1 auto; min-width:0; }
-    .public-brand .brand-logo { width:clamp(6.2rem, 23vw, 8.4rem); }
-    .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap !important; gap:.3rem !important; min-width:0; }
-    .public-nav-cta .btn { min-height:34px; padding:.3rem .55rem !important; font-size:.74rem; border-radius:999px; white-space:nowrap; }
-    .public-nav-cta .lang-switcher { padding:1px; }
-    .public-nav-cta .lang-switcher-btn { padding:.16rem .38rem; font-size:.66rem; }
+    .public-brand .brand-logo { width:clamp(6.6rem, 22vw, 8.6rem); }
+    .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap !important; gap:.45rem !important; min-width:0; }
+    .public-nav-cta .btn { min-height:38px; padding:.36rem .7rem !important; font-size:.8rem; border-radius:999px; white-space:nowrap; }
+    .public-nav-cta .lang-switcher { padding:2px; }
+    .public-nav-cta .lang-switcher-btn { padding:.24rem .48rem; font-size:.72rem; }
     .marketing-hero { grid-template-columns:1fr; gap:1.55rem; }
     .marketing-hero-copy { max-width:39rem; }
     .marketing-preview { width:100%; max-width:40rem; justify-self:center; }
@@ -3146,12 +3146,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .trade-item { grid-column:1/-1; }
 }
 @media (max-width: 575.98px) {
-    .public-topbar { min-height:48px; }
-    .public-topbar .container { padding-inline:.6rem; }
-    .public-nav { gap:.3rem; }
-    .public-brand .brand-logo { width:clamp(5.4rem, 20vw, 6.8rem); }
-    .public-nav-cta .btn { min-height:32px; font-size:.7rem; padding:.28rem .48rem !important; }
-    .public-nav-cta .btn-login-pill { min-height:32px; padding:.26rem .42rem !important; font-size:.68rem; }
+    /* Phones get a real header: readable logo, tappable controls, nothing shrunken. */
+    .public-topbar { min-height:60px; }
+    .public-topbar .container { padding-inline:.7rem; }
+    .public-nav { padding-block:.5rem; gap:.45rem; }
+    .public-brand .brand-logo { width:clamp(7.4rem, 40vw, 9rem); }
+    .public-nav-cta { gap:.45rem !important; align-items:center; }
+    .public-nav-cta .btn { min-height:40px; font-size:.84rem; padding:.4rem .8rem !important; }
+    .public-nav-cta .btn-login-pill { min-height:40px; padding:.4rem .8rem !important; font-size:.84rem; }
+    .public-nav-cta .lang-switcher { padding:3px; }
+    .public-nav-cta .lang-switcher-btn { min-height:32px; padding:.3rem .58rem; font-size:.8rem; }
+    .public-nav-cta .btn svg { width:15px; height:15px; }
 }
 
 /* Very narrow phones: keep the public header on one line without overflow. */
@@ -3160,13 +3165,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         display: none;
     }
 }
+
+/* Small phones (320–360px): a slightly tighter header, still readable. */
+@media (max-width: 360px) {
+    .public-nav { gap:.3rem; }
+    .public-brand .brand-logo { width:6.6rem; }
+    .public-nav-cta .btn,
+    .public-nav-cta .btn-login-pill { font-size:.8rem; padding:.36rem .62rem !important; }
+    .public-nav-cta .lang-switcher-btn { min-height:30px; padding:.26rem .46rem; font-size:.74rem; }
+}
 @media (max-width: 480px) {
     .filter-panel > div { flex:1 1 120px; }
-    .public-topbar { padding:.3rem 0; }
-    .public-topbar .container { gap:.35rem; padding-inline:.55rem; }
-    .public-topbar--saasify .public-nav { padding:0; gap:.35rem; }
-    .public-topbar .container .btn { font-size:.7rem; padding:.28rem .46rem !important; }
-    .public-brand .brand-logo { width:6rem; }
+    .public-topbar { padding:.25rem 0; }
+    .public-topbar .container { gap:.4rem; padding-inline:.65rem; }
+    .public-topbar--saasify .public-nav { padding-block:.45rem; gap:.4rem; }
+    .public-topbar .container .btn { font-size:.82rem; padding:.4rem .72rem !important; }
+    .public-brand .brand-logo { width:clamp(7rem, 40vw, 8.6rem); }
     .saasify-stats-grid, .saasify-stagger-stats { grid-template-columns:1fr; }
     .marketing-vector-header { height:3.15rem; }
     .marketing-scene-head { inset:.65rem .65rem auto; }

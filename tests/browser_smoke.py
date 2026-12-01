@@ -65,6 +65,27 @@ def assert_landing_entrances(page):
     expect(progress).to_be_in_viewport()
 
 
+def assert_public_header_scale(page):
+    # The phone header used to squeeze logo and controls to unusable sizes.
+    for width in (320, 390, 430, 768):
+        page.set_viewport_size({'width': width, 'height': 800})
+        brand = page.locator('.public-brand .brand-logo')
+        brand_box = brand.bounding_box()
+        assert brand_box['height'] >= 20, (width, brand_box)
+        for control in page.locator('.public-nav-cta .btn, .public-nav-cta .lang-switcher-btn').all():
+            if not control.is_visible():
+                continue
+            box = control.bounding_box()
+            assert box['height'] >= 30 and box['width'] >= 24, (width, box)
+            assert box['y'] >= -1 and box['y'] + box['height'] <= page.evaluate(
+                "() => document.querySelector('.public-topbar').getBoundingClientRect().bottom") + 1, (width, box)
+        fonts = page.locator('.public-nav-cta .btn').evaluate_all(
+            "nodes => nodes.filter(n => n.offsetParent).map(n => parseFloat(getComputedStyle(n).fontSize))")
+        assert fonts and min(fonts) >= 12, (width, fonts)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+    page.set_viewport_size({'width': 1366, 'height': 900})
+
+
 def assert_touch_demo(browser, base):
     with browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True,
                              reduced_motion='no-preference') as context:
@@ -250,6 +271,10 @@ def run_browser(base, cookies, product, second_product, server_pdf):
                 expect(visitor.locator('.marketing-desktop-device img')).to_have_js_property('naturalWidth', 1160)
                 expect(visitor.locator('.marketing-phone-device img')).to_have_js_property('naturalWidth', 824)
                 assert_accent_contrast(cta)  # no hover
+                assert_public_header_scale(visitor)
+                # assert_public_header_scale resizes the page: come back to this size's layout.
+                visitor.set_viewport_size({'width': width, 'height': height})
+                assert visitor.goto(base + '/').ok
 
             expect(visitor.locator('#hero-title')).to_have_text('Pilotez votre entreprise, de la vente aux chiffres.')
             preview = visitor.locator('.marketing-preview')
