@@ -1,8 +1,8 @@
 @{
-    ViewData["Title"] = L.T("Le logiciel de gestion commerciale des PME et commerces", "Business management software for SMEs and retailers");
+    ViewData["Title"] = L.T("La gestion commerciale des PME et commerces", "Business management for SMEs and retailers");
     ViewData["MetaDescription"] = L.T(
-        "AD Gestion Hub est le logiciel de gestion commerciale des petits commerçants, PME et distributeurs : caisse, stocks, créances, dépenses et pilotage en CDF et USD.",
-        "AD Gestion Hub is business management software for small retailers, SMEs and distributors: till, stock, receivables, expenses and reporting in CDF and USD.");
+        "AD Gestion Hub réunit la caisse, les stocks, les créances, les dépenses et le pilotage des petits commerçants, PME et distributeurs, en CDF et USD.",
+        "AD Gestion Hub brings together the till, stock, receivables, expenses and reporting for small retailers, SMEs and distributors, in CDF and USD.");
     ViewData["Marketing"] = true;
 }
 @section Scripts {
@@ -13,17 +13,13 @@
     <!-- HERO : LA PROMESSE HISTORIQUE + LE MOT QUI CHANGE -->
     <section class="pro-hero marketing-hero" aria-labelledby="hero-title">
         <div class="pro-hero-copy" data-landing-stagger>
-            <p class="pro-eyebrow">
-                <span class="pro-eyebrow-dot" aria-hidden="true"></span>
-                @L.T("Gestion commerciale · Pensée pour les PME", "Business management · Built for SMEs")
-            </p>
             @{
                 var heroWords = L.IsEnglish
                     ? new[] { "how much you collect.", "what you must restock.", "who still owes you.", "where your margin goes." }
                     : new[] { "combien vous encaissez.", "ce qu’il faut réapprovisionner.", "qui vous doit encore.", "où passe votre marge." };
                 var heroRotations = string.Join("|", heroWords);
             }
-            <h1 id="hero-title">@L.T("Le logiciel qui dit", "The software that tells you") <span id="hero-rotator" class="hero-rotator" data-hero-rotator data-hero-words="@heroRotations" aria-live="off">@heroWords[0]</span></h1>
+            <h1 id="hero-title">@L.T("Votre activité, en clair :", "Your business, clearly:") <span id="hero-rotator" class="hero-rotator" data-hero-rotator data-hero-words="@heroRotations" aria-live="off">@heroWords[0]</span></h1>
             <p class="pro-hero-lead">@L.T("De la caisse au pilotage, AD Gestion Hub réunit vos ventes, vos stocks, vos encaissements et vos dépenses. Conçu pour les petits commerçants, les PME et les distributeurs qui veulent une gestion professionnelle — sans la complexité d’un ERP.", "From the till to reporting, AD Gestion Hub unifies sales, stock, collections and expenses. Built for small retailers, SMEs and distributors who want professional management — without ERP complexity.")</p>
             <div class="pro-hero-actions marketing-actions">
                 <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
@@ -37,7 +33,10 @@
                 <li>@LucideIcons.Svg("check", 15) @L.T("Mobile, tablette, PC", "Mobile, tablet, desktop")</li>
             </ul>
         </div>
-        <partial name="_MarketingCommandCenter" />
+        <div class="pro-hero-visual">
+            <partial name="_MarketingDevices" />
+            <partial name="_MarketingCommandCenter" />
+        </div>
     </section>
 
     <!-- CIBLES MÉTIER : DU PETIT COMMERCE À LA PME STRUCTURÉE -->
@@ -58,11 +57,17 @@
 
     <!-- PREUVES CHIFFRÉES : DES FAITS PRODUIT, PAS DES PROMESSES VAGUES -->
     <section class="pro-proof" aria-label="@L.T("Le produit en quelques repères", "Product highlights")" data-landing-reveal>
-        <div class="pro-proof-item"><strong class="num">1×</strong><span>@L.T("Chaque vente saisie une seule fois", "Each sale entered once")</span></div>
+        <div class="pro-proof-item"><strong class="num">@L.T("1 saisie", "1 entry")</strong><span>@L.T("Stock, créance et chiffre du jour se mettent à jour ensemble", "Stock, receivables and daily figures update together")</span></div>
         <div class="pro-proof-item"><strong class="num">100%</strong><span>@L.T("Stock et soldes synchronisés", "Stock and balances in sync")</span></div>
         <div class="pro-proof-item"><strong class="num">CDF · USD</strong><span>@L.T("Deux devises, jamais additionnées", "Two currencies, never mixed")</span></div>
         <div class="pro-proof-item"><strong class="num">24/7</strong><span>@L.T("Sur téléphone, tablette et ordinateur", "On phone, tablet and desktop")</span></div>
     </section>
+
+    <!-- APERÇU RÉEL : LE PARCOURS EN QUATRE ÉCRANS -->
+    <partial name="_MarketingWorkflow" />
+
+    <!-- VIDÉO DE DÉCOUVERTE COMMENTÉE -->
+    <partial name="_MarketingDemo" />
 
     <!-- VISITE PRODUIT INTERACTIVE -->
     <partial name="_MarketingTour" />
@@ -72,7 +77,7 @@
         <div class="pro-split-heading" data-landing-reveal>
             <div>
                 <p class="section-eyebrow">@L.T("Pourquoi AD Gestion Hub", "Why AD Gestion Hub")</p>
-                <h2 id="benefits-title">@L.T("La rigueur d’un logiciel de gestion. La simplicité d’un outil de comptoir.", "The rigor of management software. The simplicity of a counter tool.")</h2>
+                <h2 id="benefits-title">@L.T("La rigueur d’une gestion professionnelle. La simplicité d’un outil de comptoir.", "The rigor of professional management. The simplicity of a counter tool.")</h2>
             </div>
             <p>@L.T("Pensé avec des commerçants en RDC, le produit couvre le cycle réel d’une vente : article, stock, règlement, créance et chiffre du jour. Pas de double saisie, pas de tableur parallèle.", "Designed with merchants in the DRC, the product covers the real life cycle of a sale: item, stock, payment, receivable and daily figures. No double entry, no side spreadsheet.")</p>
         </div>
@@ -107,9 +112,9 @@
     <!-- PLATEFORME : LES MODULES -->
     <section id="fonctionnalites" class="marketing-section pro-platform" aria-labelledby="features-title">
         <div class="marketing-section-heading pro-platform-heading" data-landing-reveal>
-            <p class="section-eyebrow">@L.T("La plateforme", "The platform")</p>
-            <h2 id="features-title">@L.T("Tout le cycle commercial, dans un seul espace.", "The entire sales cycle, in one workspace.")</h2>
-            <p>@L.T("Du premier article au rapport de fin de mois, chaque module parle aux autres. Activez seulement ce dont votre équipe a besoin.", "From the first item to the month-end report, every module talks to the others. Enable only what your team needs.")</p>
+            <p class="section-eyebrow">@L.T("Les modules", "Modules")</p>
+            <h2 id="features-title">@L.T("De la caisse au rapport, tout se tient.", "From the till to the report, everything connects.")</h2>
+            <p>@L.T("Chaque écran parle aux autres : une vente met à jour le stock, la créance et le chiffre du jour. Activez seulement ce dont votre équipe a besoin.", "Every screen talks to the others: one sale updates stock, receivables and daily figures. Enable only what your team needs.")</p>
         </div>
         <div class="pro-module-grid" data-landing-stagger>
             <article class="pro-module-card">
@@ -180,7 +185,7 @@
         <div data-landing-reveal>
             <p class="section-eyebrow">@L.T("Réellement adapté à la RDC", "Truly built for the DRC")</p>
             <h2 id="currency-title">@L.T("Le franc congolais et le dollar, sans les mélanger.", "Congolese francs and dollars, without mixing them.")</h2>
-            <p>@L.T("Votre catalogue a une devise de référence et un taux que vous maîtrisez. Chaque opération conserve sa devise et son taux du jour. Les rapports calculent des totaux séparés : vos chiffres restent exacts.", "Your catalogue has a reference currency and a rate you control. Each transaction keeps its currency and daily rate. Reports calculate separate totals: your figures stay accurate.")</p>
+            <p>@L.T("Votre catalogue a une devise de référence et un taux que vous maîtrisez. Chaque opération conserve sa devise et le taux que vous avez défini. Les rapports calculent des totaux séparés : vos chiffres restent exacts.", "Your catalogue has a reference currency and a rate you control. Each transaction keeps its currency and the rate you set. Reports calculate separate totals: your figures stay accurate.")</p>
             <ul class="pro-currency-points list-unstyled">                <li>@LucideIcons.Svg("check", 16) @L.T("Taux 1 USD = X CDF configurable", "Configurable 1 USD = X CDF rate")</li>
                 <li>@LucideIcons.Svg("check", 16) @L.T("Taux figé sur chaque document", "Rate locked on each document")</li>
                 <li>@LucideIcons.Svg("check", 16) @L.T("Règlement possible dans l’autre devise", "Payment can be made in the other currency")</li>
@@ -188,7 +193,7 @@
         </div>
         <div class="pro-currency-board" data-landing-stagger>
             <div class="pro-currency-card"><span>@L.T("Devise catalogue", "Catalogue currency")</span><strong class="num">CDF</strong><small>@L.T("Franc congolais", "Congolese franc")</small></div>
-            <div class="pro-currency-rate"><span>@L.T("Taux du jour", "Today’s rate")</span><strong class="num">1 USD = 2 800 CDF</strong></div>
+            <div class="pro-currency-rate"><span>@L.T("Votre taux de change", "Your exchange rate")</span><strong class="num">@L.T("Configurable", "Configurable")</strong><small>@L.T("Ajustable à tout moment", "Adjustable at any time")</small></div>
             <div class="pro-currency-card"><span>@L.T("Devise secondaire", "Secondary currency")</span><strong class="num">USD</strong><small>@L.T("Dollar américain", "US dollar")</small></div>
         </div>
     </section>
@@ -334,7 +339,7 @@
         </div>
         <div class="marketing-faq-list" data-landing-stagger>
             <details class="panel-card"><summary>@L.T("AD Gestion Hub convient-il à un petit commerce comme à une PME ?", "Does AD Gestion Hub fit a small shop and an SME?")</summary><p>@L.T("Oui. Un commerçant seul commence gratuitement avec la caisse, le stock, les clients et les dépenses. Une PME ajoute les factures PDF, les employés, les permissions, le pilotage et les exports quand elle en a besoin.", "Yes. A solo merchant starts free with the till, stock, customers and expenses. An SME adds PDF invoices, staff, permissions, reporting and exports when needed.")</p></details>
-            <details class="panel-card"><summary>@L.T("Le logiciel fonctionne-t-il sur téléphone ?", "Does the software work on a phone?")</summary><p>@L.T("Oui. La caisse, le catalogue, les clients et le tableau de bord sont adaptés au téléphone, à la tablette et à l’ordinateur. Une connexion Internet et un navigateur récent suffisent.", "Yes. The till, catalogue, customers and dashboard work on phone, tablet and desktop. An internet connection and a modern browser are enough.")</p></details>
+            <details class="panel-card"><summary>@L.T("AD Gestion Hub fonctionne-t-il sur téléphone ?", "Does AD Gestion Hub work on a phone?")</summary><p>@L.T("Oui. La caisse, le catalogue, les clients et le tableau de bord sont adaptés au téléphone, à la tablette et à l’ordinateur. Une connexion Internet et un navigateur récent suffisent.", "Yes. The till, catalogue, customers and dashboard work on phone, tablet and desktop. An internet connection and a modern browser are enough.")</p></details>
             <details class="panel-card"><summary>@L.T("AD Gestion Hub est-il gratuit ?", "Is AD Gestion Hub free?")</summary><p>@L.T("Oui, l’offre Accès gratuit reste gratuite et sans carte bancaire : caisse, reçus, catalogue, clients, créances et dépenses. Les offres Pro et Business ajoutent les factures PDF, le tableau de bord, les rapports, les exports et les comptes employés.", "Yes, the Free plan stays free and needs no bank card: till, receipts, catalogue, customers, receivables and expenses. Pro and Business add PDF invoices, the dashboard, reports, exports and staff accounts.")</p></details>
             <details class="panel-card"><summary>@L.T("Puis-je travailler en CDF et en USD ?", "Can I work in CDF and USD?")</summary><p>@L.T("Oui. Choisissez la devise du catalogue et votre taux. Chaque vente ou règlement garde sa devise et son taux. Les rapports ne font jamais un total mélangeant CDF et USD.", "Yes. Choose the catalogue currency and your rate. Each sale or payment keeps its currency and rate. Reports never total CDF and USD together.")</p></details>
             <details class="panel-card"><summary>@L.T("Comment fonctionne le paiement annuel ?", "How does yearly billing work?")</summary><p>@L.T("Vous choisissez le mensuel ou l’annuel. L’annuel se règle en une fois et vous fait bénéficier de deux mois offerts : 90 $ par an pour Pro au lieu de 108 $, 190 $ par an pour Business au lieu de 228 $. Vous pouvez changer d’offre à tout moment.", "You choose monthly or yearly. Yearly is paid in one go and gives you two months free: 90 $ per year for Pro instead of 108 $, 190 $ per year for Business instead of 228 $. You can change plans at any time.")</p></details>

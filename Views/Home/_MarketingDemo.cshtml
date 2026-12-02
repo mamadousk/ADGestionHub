@@ -12,15 +12,15 @@
             Text: L.T("Le tableau de bord sépare les ventes, l’argent encaissé et les créances ouvertes.", "The dashboard separates sales, cash collected and open receivables."))
     };
 }
-<section id="demo" class="marketing-section marketing-demo" aria-labelledby="demo-title">
+<section id="video-demo" class="marketing-section marketing-demo" aria-labelledby="video-demo-title">
     <div class="marketing-section-heading" data-landing-reveal>
         <p class="section-eyebrow">@L.T("Découverte · Sans inscription", "Tour · No sign-up")</p>
-        <h2 id="demo-title">@L.T("Voyez le logiciel travailler.", "Watch the software at work.")</h2>
+        <h2 id="video-demo-title">@L.T("Voyez AD Gestion Hub en action.", "See AD Gestion Hub in action.")</h2>
         <p>@L.T("Une vente enregistrée au comptoir, le stock qui suit, les créances, puis les chiffres du jour : les gestes de votre commerce, à l’écran. Vingt-six secondes, sans inscription, sur données fictives.", "A sale recorded at the counter, the stock that follows, the receivables, then the day’s figures: your shop’s gestures, on screen. Twenty-six seconds, no sign-up, on sample data.")</p>
     </div>
 
     <div class="marketing-film" data-landing-reveal>
-        <video id="demo-video" class="marketing-film-player" controls muted loop playsinline preload="metadata"
+        <video id="demo-video" class="marketing-film-player" controls playsinline preload="metadata"
                poster="@videoPoster" width="1280" height="720"
                aria-label="@L.T("Découverte animée : une vente, le stock qui suit et les chiffres du jour.", "Animated tour: a sale, the stock that follows and the day’s figures.")"
                aria-describedby="demo-video-caption">
@@ -31,12 +31,8 @@
             </p>
         </video>
         <div class="marketing-film-bar">
-            <button type="button" class="btn btn-secondary-outline btn-pill marketing-film-play" data-film-toggle aria-pressed="false">
-                @LucideIcons.Svg("play", 16, "marketing-film-icon-play") @LucideIcons.Svg("pause", 16, "marketing-film-icon-pause")
-                <span data-film-label>@L.T("Lire la découverte", "Play the tour")</span>
-            </button>
             <p id="demo-video-caption" class="marketing-film-note">
-                @L.T("Film muet, sans texte : les écrans montrent leurs propres libellés, en français comme en anglais. Aperçus illustrés · Données fictives.", "Silent film without captions: the screens carry their own labels, in French as well as in English. Illustrated previews · Sample data.")
+                @L.T("Vidéo commentée en français · Données fictives.", "Video narrated in French · Sample data.")
             </p>
         </div>
         <dl class="marketing-demo-metrics" aria-label="@L.T("Montants de la vente d’exemple", "Sample sale amounts")">
