@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Test d’envoi e-mail";
+}
+<div class="page-heading"><h1>Test d’envoi e-mail</h1></div>
+<section class="panel-card p-4">
+    <p>Un e-mail de test sera envoyé à l’adresse de votre compte SuperAdmin.</p>
+    @if (TempData["EmailTestResult"] is string result)
+    {
+        <p role="status">@result</p>
+    }
+    <form asp-action="Send" method="post">
+        <button type="submit" class="btn btn-accent">Envoyer l’e-mail de test</button>
+    </form>
+    <p class="form-text mt-3">L’acceptation par Resend ne garantit pas la livraison : consultez le statut dans ses journaux.</p>
+</section>

@@ -10,7 +10,7 @@ namespace AdGestionHub.Controllers;
 
 [Authorize(Policy = StaffAccessRules.Catalogue)]
 public sealed class ProductsController(ApplicationDbContext db, IBoutiqueService boutiques, ITenantContextService tenant,
-    CommerceWriter writer, StockService stock, OperationJournal journal, IAppLocalizer localizer) : Controller
+    CommerceWriter writer, StockService stock, OperationJournal journal, IAppLocalizer localizer, LowStockNotifier stockNotifier) : Controller
 {
     public async Task<IActionResult> Index(string? search, string? status)
     {
@@ -81,15 +81,17 @@ public sealed class ProductsController(ApplicationDbContext db, IBoutiqueService
         }
         try
         {
-            await writer.ExecuteAsync(shop, async () =>
+            var crossing = await writer.ExecuteAsync(shop, async () =>
             {
                 var product = await Products(shop).AsNoTracking().SingleOrDefaultAsync(p => p.Id == id && !p.IsArchived)
                     ?? throw new CommerceNotFoundException();
                 var delta = model.IsEntry ? model.Quantity : -model.Quantity;
-                await stock.ApplyAsync(shop, product, delta, "Ajustement manuel", model.Reason.Trim(), DateTime.Now, actorUserId: writer.ActorUserId);
+                var remaining = await stock.ApplyAsync(shop, product, delta, "Ajustement manuel", model.Reason.Trim(), DateTime.Now, actorUserId: writer.ActorUserId);
                 await writer.AuditAsync(shop, $"Ajustement stock du produit #{id} : {delta:+0;-0}", model.Reason.Trim());
-                return true;
+                return delta < 0 && remaining - delta > product.StockAlertThreshold && remaining <= product.StockAlertThreshold
+                    ? new LowStockChange(product.Name, remaining) : null;
             });
+            if (crossing != null) await stockNotifier.NotifyAsync(shop, [crossing]);
             TempData["SuccessMessage"] = localizer.T("Mouvement de stock enregistré.", "Stock movement recorded.");
         }
         catch (CommerceRuleException error) { TempData["ErrorMessage"] = UiTranslation.Localize(error.Message, localizer.IsEnglish); }

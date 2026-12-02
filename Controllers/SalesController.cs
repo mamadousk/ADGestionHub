@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.ComponentModel.DataAnnotations;
 using AdGestionHub.Data;
 using AdGestionHub.Models;
 using AdGestionHub.Models.ViewModels;
@@ -12,7 +13,7 @@ namespace AdGestionHub.Controllers;
 [Authorize(Policy = "ShopMember")]
 public sealed class SalesController(ApplicationDbContext db, IBoutiqueService boutiques, ITenantContextService tenant,
     CommerceOperations commerce, IPdfReportService pdf, StaffAccess access, OperationJournal journal,
-    IAppLocalizer localizer) : TradeController(db, boutiques, tenant)
+    IAppLocalizer localizer, IEmailService emails, LowStockNotifier stockNotifier, ILogger<SalesController> logger) : TradeController(db, boutiques, tenant)
 {
     [Authorize(Policy = StaffAccessRules.SalesHistory)]
     public async Task<IActionResult> Index()
@@ -54,6 +55,7 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
                 TempData["SuccessMessage"] = $"Vente {sale.Number} enregistrée. Le stock a été mis à jour.";
                 if (sale.StockWarnings > 0)
                     TempData["StockNotice"] = $"{sale.StockWarnings} produit(s) de cette vente sont au seuil d’alerte ou en dessous.";
+                await stockNotifier.NotifyAsync(shop, sale.LowStockChanges);
                 return RedirectToAction(nameof(Details), new { id = sale.Id });
             }
             catch (CommerceRuleException error) { ModelState.AddModelError("", UiTranslation.Localize(error.Message, localizer.IsEnglish)); }
@@ -69,6 +71,9 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
         if (await ShopAsync() is not int shop) return Forbid();
         var sale = await FindAsync(shop, id);
         if (sale == null) return NotFound();
+        var permissions = await access.CurrentAsync();
+        if (permissions.Has(StaffPermission.Clients) && sale.ClientId is int clientId)
+            ViewData["CustomerEmail"] = await Db.Clients.AsNoTracking().Where(c => c.BoutiqueId == shop && c.Id == clientId).Select(c => c.Email).SingleOrDefaultAsync();
         if ((await access.CurrentAsync()).Has(StaffPermission.SalesHistory | StaffPermission.Profit))
             ViewData["SaleProfit"] = SaleProfit.ForSale(sale);
         if (User.IsInRole("Admin"))
@@ -90,6 +95,36 @@ public sealed class SalesController(ApplicationDbContext db, IBoutiqueService bo
         ViewData["StoreSettings"] = settings;
         if (logo != null) ViewData["LogoDataUrl"] = StoreLogoImages.DataUrl(logo);
         return View(sale);
+    }
+
+    [HttpPost, Authorize(Policy = StaffAccessRules.SaleDocuments)]
+    public async Task<IActionResult> EmailDocument(int id, string? recipient)
+    {
+        if (await ShopAsync() is not int shop) return Forbid();
+        var sale = await FindAsync(shop, id);
+        if (sale == null) return NotFound();
+        var address = recipient?.Trim();
+        if (string.IsNullOrWhiteSpace(address) || address.Length > 256 || !new EmailAddressAttribute().IsValid(address))
+        {
+            TempData["ErrorMessage"] = localizer.T("Indiquez une adresse e-mail valide.", "Enter a valid email address.");
+            return RedirectToAction(nameof(Details), new { id });
+        }
+        try
+        {
+            var settings = (await Tenant.GetContextAsync()).Settings;
+            var logo = await Db.StoreLogos.AsNoTracking().Where(l => l.BoutiqueId == shop).Select(l => l.Png).SingleOrDefaultAsync();
+            var result = await emails.SendDocumentAsync(address, settings.StoreName, sale.Number, pdf.SalePdf(sale, settings, logo, localizer.IsEnglish));
+            if (result.Accepted)
+                TempData["SuccessMessage"] = localizer.T("Document accepté pour envoi. Vérifiez sa livraison auprès du destinataire.", "Document accepted for sending. Confirm delivery with the recipient.");
+            else
+                TempData["ErrorMessage"] = localizer.T("L’e-mail n’a pas pu être envoyé. Réessayez plus tard.", "The email could not be sent. Please try again later.");
+        }
+        catch (Exception error)
+        {
+            logger.LogWarning("Envoi du document impossible ({ErrorType}).", error.GetType().Name);
+            TempData["ErrorMessage"] = localizer.T("L’e-mail n’a pas pu être envoyé. Réessayez plus tard.", "The email could not be sent. Please try again later.");
+        }
+        return RedirectToAction(nameof(Details), new { id });
     }
 
     [HttpGet, Authorize(Roles = "Admin")]

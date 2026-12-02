@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using AdGestionHub.Services;
 
 namespace AdGestionHub.Models
 {
@@ -73,6 +74,7 @@ namespace AdGestionHub.Models
 
         [NotMapped] public string Number => string.IsNullOrWhiteSpace(DocumentNumber) ? $"#{Id}" : DocumentNumber;
         [NotMapped] public int StockWarnings { get; set; }
+        [NotMapped] public List<LowStockChange> LowStockChanges { get; set; } = [];
         [NotMapped] public decimal Paid => Payments.Sum(p => p.AppliedAmount);
         [NotMapped] public decimal Balance => IsCancelled ? 0m : FinalPrice - Paid;
         [NotMapped] public string PaymentStatus => IsCancelled ? "Annulée" : Balance == 0 ? "Réglée" : Paid == 0 ? "Impayée" : "Partiellement réglée";
