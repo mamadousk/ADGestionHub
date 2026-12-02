@@ -14,6 +14,12 @@ public static class Money
 
     public static bool IsMvpCurrency(string? code) => code is "CDF" or "USD";
 
+    public static bool IsSupportedCurrency(string? code) =>
+        CountryProfileCatalog.IsSupportedCurrency(code) && CountryProfileCatalog.GetCurrency(code).Decimals <= 2;
+
+    public static bool UsesCdfUsd(StoreSettings settings) =>
+        string.Equals(settings.CountryCode, "CD", StringComparison.OrdinalIgnoreCase) && IsMvpCurrency(settings.PrimaryCurrencyCode);
+
     public static decimal Round(decimal value, string code) =>
         decimal.Round(value, CountryProfileCatalog.GetCurrency(code).Decimals, MidpointRounding.AwayFromZero);
 
@@ -47,7 +53,7 @@ public static class Money
     public static string Input(decimal? value) => value?.ToString(CultureInfo.InvariantCulture) ?? "";
 
     public static IReadOnlyList<string> AvailableCurrencies(StoreSettings settings) =>
-        settings.CdfPerUsd is > 0 && IsMvpCurrency(settings.PrimaryCurrencyCode)
+        settings.CdfPerUsd is > 0 && UsesCdfUsd(settings)
             ? Currencies : [settings.PrimaryCurrencyCode];
 }
 

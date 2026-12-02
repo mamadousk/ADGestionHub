@@ -51,9 +51,9 @@ namespace AdGestionHub.Services
             {
                 resolvedLang = AppLocalizer.NormalizeLanguage(cookieLang);
             }
-            var countryProfile = CountryProfileCatalog.GetCountry("CD");
+            var countryProfile = CountryProfileCatalog.GetCountry(settings.CountryCode);
             var primaryCurrency = CountryProfileCatalog.GetCurrency(settings.PrimaryCurrencyCode);
-            var secondaryCurrency = Money.IsMvpCurrency(primaryCurrency.Code) && settings.CdfPerUsd is > 0
+            var secondaryCurrency = Money.UsesCdfUsd(settings) && settings.CdfPerUsd is > 0
                 ? CountryProfileCatalog.GetCurrency(primaryCurrency.Code == "CDF" ? "USD" : "CDF") : null;
 
             var ctx = new TenantFiscalContext

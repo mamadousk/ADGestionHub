@@ -2675,25 +2675,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     color:var(--text-secondary);
 }
 .marketing-film-fallback { padding:1rem; color:var(--text-secondary); font-size:.86rem; }
-.marketing-demo-chapters-title {
-    margin:clamp(1.5rem, 3vw, 2.1rem) 0 .85rem;
-    font-size:clamp(1.02rem, 1.7vw, 1.2rem);
-    letter-spacing:-.02em;
-}
-.marketing-film-chapters {
-    display:grid;
-    grid-template-columns:repeat(4, minmax(0, 1fr));
-    gap:.85rem;
-}
-.marketing-film-chapters > li {
-    display:flex;
-    align-items:flex-start;
-    gap:.6rem;
-    padding:.9rem 1rem;
-}
-.marketing-film-chapters h4 { margin:0 0 .3rem; font-size:.94rem; letter-spacing:-.015em; }
-.marketing-film-chapters p { margin:0; font-size:.83rem; line-height:1.5; color:var(--text-secondary); }
-.marketing-film-chapters .marketing-step-index { flex:none; padding:.27rem .45rem; font-size:.75rem; }
 .marketing-pricing { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
 
 /* Pricing cards (IMG_6937: dark highlighted primary plan + clean light plan) */
@@ -3213,7 +3194,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .saasify-plan-compare { padding:.9rem; border-radius:18px; }
     .saasify-compare-table { min-width:560px; font-size:.8rem; }
     .marketing-features, .marketing-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .marketing-film-chapters { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     .marketing-film-bar { gap:.7rem; }
     .saasify-stat-box--offset, .saasify-stat-card--mid, .saasify-stat-card--bottom { transform:none; }
     .trade-line { grid-template-columns:minmax(0,1fr) auto; }
@@ -3273,7 +3253,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .marketing-features, .marketing-steps { grid-template-columns:1fr; }
     .marketing-film { padding:.5rem; border-radius:18px; }
     .marketing-film-player { border-radius:14px; }
-    .marketing-film-chapters { grid-template-columns:1fr; }
     .marketing-film-play { width:100%; justify-content:center; }
     .marketing-demo-metrics { grid-template-columns:1fr; gap:0; border:1px solid #E6E4E6; border-radius:11px; overflow:hidden; }
     .marketing-demo-metrics > div { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; padding:.65rem .75rem; border:0; border-radius:0; }
@@ -4002,19 +3981,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .pro-workflow-grid { grid-template-columns:1fr; }
 }
 
-/* A restrained product preview and direct navigation within the narrated film. */
+/* A restrained product preview. */
 .pro-product-preview { margin:0; padding:.55rem; border:1px solid #e3e1e4; border-radius:14px; background:#fff; box-shadow:0 12px 28px rgba(47,48,53,.08); }
 .pro-product-preview a { display:block; border-radius:8px; overflow:hidden; }
 .pro-product-preview img { display:block; width:100%; height:auto; }
 .pro-product-preview figcaption { padding:.6rem .25rem .1rem; color:#585a63; font-size:.78rem; }
-.marketing-film-hint { color:#585a63; font-size:.9rem; margin:0 0 .8rem; }
-.marketing-film-chapters > li { padding:0; }
-.marketing-chapter { display:flex; align-items:flex-start; gap:.75rem; width:100%; height:100%; padding:1rem; text-align:left; color:inherit; background:#fff; border:1px solid #e3e1e4; border-radius:12px; cursor:pointer; transition:border-color .15s, background-color .15s; }
-.marketing-chapter:hover, .marketing-chapter:focus-visible { border-color:#c35a28; background:#fdf8f5; }
-.marketing-chapter-time { flex:none; color:#9e3e14; font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:700; }
-.marketing-chapter strong, .marketing-chapter small { display:block; }
-.marketing-chapter strong { font-size:.94rem; }
-.marketing-chapter small { margin-top:.35rem; color:#585a63; font-size:.82rem; line-height:1.5; }
 @media (prefers-reduced-motion: no-preference) {
     .pro-product-preview img { transition:transform .2s ease; }
     .pro-product-preview a:hover img, .pro-product-preview a:focus-visible img { transform:scale(1.015); }

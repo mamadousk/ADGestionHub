@@ -25,8 +25,7 @@
                 <option value="@product.Id" selected="@(product.Id == Model.Line.ProductId)"
                         data-name="@product.Name" data-sku="@product.Sku" data-category="@product.Category"
                         data-stock="@product.Stock" data-low="@product.StockAlertThreshold"
-                        data-price-cdf="@(product.Prices.TryGetValue("CDF", out var cdf) ? Money.Input(cdf) : null)"
-                        data-price-usd="@(product.Prices.TryGetValue("USD", out var usd) ? Money.Input(usd) : null)">@label</option>
+                        data-prices="@System.Text.Json.JsonSerializer.Serialize(product.Prices.ToDictionary(entry => entry.Key, entry => Money.Input(entry.Value)))">@label</option>
             }
         </select>
     </div>

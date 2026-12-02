@@ -2,7 +2,12 @@
     'use strict';
     const form = document.querySelector('form[data-pos]');
     if (!form || !window.AdghTrade) return;
-    const { cents, display, decimalInput, quantity, searchKey, quickMatch, paymentPreview, messages: frMessages, enMessages } = window.AdghTrade;
+    const { quantity, searchKey, quickMatch, messages: frMessages, enMessages } = window.AdghTrade;
+    const precision = () => Number(form.querySelector('[data-trade-currency]')?.selectedOptions[0]?.dataset.decimals ?? 2);
+    const cents = value => window.AdghTrade.cents(value, precision());
+    const display = (value, code) => window.AdghTrade.display(value, code, precision());
+    const decimalInput = value => window.AdghTrade.decimalInput(value, precision());
+    const paymentPreview = (total, mode, deposit, tendered, messages) => window.AdghTrade.paymentPreview(total, mode, deposit, tendered, messages, precision());
     const english = form.dataset.language === 'en';
     const copy = english ? enMessages : frMessages;
     const t = (fr, en) => english ? en : fr;
@@ -33,12 +38,14 @@
     const catalogue = [...fallback.querySelector('select[data-role="product"]').options]
         .filter(option => option.dataset.name && option.value)
         .map(option => {
-            const { name, sku, category, stock, low, priceCdf, priceUsd } = option.dataset;
+            const { name, sku, category, stock, low } = option.dataset;
+            let prices = {};
+            try { prices = JSON.parse(option.dataset.prices || "{}"); } catch { /* leave product unavailable */ }
             const nameKey = searchKey(name);
             const skuKey = searchKey(sku);
             const categoryKey = searchKey(category);
             return { id: option.value, name, sku, category, nameKey, skuKey, categoryKey, stock: Number(stock),
-                low: Number(low), prices: { CDF: cents(priceCdf), USD: cents(priceUsd) }, keywords: `${nameKey} ${skuKey} ${categoryKey}` };
+                low: Number(low), prices, keywords: `${nameKey} ${skuKey} ${categoryKey}` };
         });
     const products = new Map(catalogue.map(product => [product.id, product]));
     const groups = new Map(catalogue.filter(product => product.categoryKey).map(product => [product.categoryKey, product.category]));
@@ -58,7 +65,7 @@
     const mode = () => find('input[name="PaymentMode"]:checked')?.value;
     const articleCount = value => `${value} ${value > 1 ? t('articles', 'items') : t('article', 'item')}`;
     const remaining = product => Math.max(0, product.stock - (quantities.get(product.id) || 0));
-    const getPrice = product => product?.prices[currency.value] ?? null;
+    const getPrice = product => cents(product?.prices[currency.value]);
     const announce = message => text('[data-pos-announcement]', message);
     const notice = find('[data-pos-catalog-message]');
     function catalogNotice(message) {

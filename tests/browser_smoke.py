@@ -92,7 +92,7 @@ def assert_touch_demo(browser, base):
         page = context.new_page()
         assert page.goto(base + '/', wait_until='domcontentloaded').ok
         # The action must work even before the entry animation settles.
-        page.get_by_role('link', name='Voir la vidéo', exact=True).tap()
+        page.get_by_role('link', name='Revoir la vidéo', exact=True).tap()
         heading = page.locator('#video-demo-title')
         expect(heading).to_be_in_viewport()
         assert urlparse(page.url).fragment == 'demo'
@@ -139,6 +139,9 @@ def assert_dashboard_amounts(page, base):
         tooltips = page.locator('[data-dashboard-tooltip]')
         labels = page.locator('.metric-title h2, .trend-slot small, .metric-tile small:not(:has([data-dashboard-amount])), .quick-line .status-pill')
         profit = page.locator('.metric-tile').filter(has=page.get_by_role('heading', name='Bénéfice', exact=True))
+        for title in ('Chiffre d’affaires', 'Dépenses'):
+            card = page.locator('.metric-tile').filter(has=page.get_by_role('heading', name=title, exact=True))
+            expect(card.locator('.metric-icon')).to_have_class(re.compile(r'\borange-soft\b'))
         expect(profit.locator('.metric-value')).to_have_text(re.compile(r'2\s199,30 CDF'))
         expect(toggle).to_have_attribute('aria-label', 'Masquer les montants')
         expect(toggle.locator('[data-dashboard-eye]')).to_be_visible()
@@ -307,13 +310,13 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             assert visitor.evaluate('!document.getAnimations().some(a => a.animationName?.startsWith("marketing-"))')
             visitor.emulate_media(reduced_motion='no-preference')
 
-            # A single narrated video with direct, keyboard-accessible chapter navigation.
+            # A single narrated video, without chapter cards.
             expect(visitor.locator('video')).to_have_count(1)
             video = visitor.locator('#demo-video')
             expect(video).to_have_js_property('paused', True)
-            visitor.locator('[data-film-seek="8"]').click()
-            expect(video).to_have_js_property('currentTime', 8)
-            expect(video).to_have_js_property('paused', True)
+            expect(visitor.locator('[data-film-seek]')).to_have_count(0)
+            expect(visitor.locator('.pro-proof')).to_contain_text('Une saisie')
+            expect(visitor.locator('.pro-hero').get_by_role('link', name='Voir la vidéo', exact=True)).to_have_count(0)
             assert visitor.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             visitor.set_viewport_size({'width': 390, 'height': 844})
             visitor.locator('.public-footer').get_by_role('link', name='Politique de confidentialité').click()

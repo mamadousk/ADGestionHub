@@ -12,14 +12,14 @@
 
     var stats = new List<(string Label, string Value, string Icon, string Info, string Tone, string? Currency, string? DetailAmount)>
     {
-        (L.T("Chiffre d’affaires", "Revenue"), Format(Model.Revenue), "bar-chart-3", L.T("Ventes hors taxes historiques", "Historical sales excluding tax"), "orange", Model.Currency, null),
+        (L.T("Chiffre d’affaires", "Revenue"), Format(Model.Revenue), "bar-chart-3", L.T("Ventes hors taxes historiques", "Historical sales excluding tax"), "orange-soft", Model.Currency, null),
         (L.T("Total des ventes", "Total sales"), Format(Model.Invoiced), "receipt", L.T($"{Model.Sales.Count} vente(s) sur la période", $"{Model.Sales.Count} sale(s) in the period"), "orange-soft", Model.Currency, null)
     };
     if (admin)
     {
         stats.Add((L.T("Recettes encaissées", "Cash received"), Format(Model.Received), "wallet", L.T("Dont ventes :", "Of which sales:"), "green", Model.Currency, Format(Model.SalesReceipts)));
         stats.Add((L.T("Créances clients", "Customer receivables"), Format(Model.Receivables), "clock", L.T("Reste à recevoir à la fin de période", "Still to collect at period end"), "amber", Model.Currency, null));
-        stats.Add((L["Nav.Expenses"], Format(Model.Expensed), "wallet", L.T("Charges courantes sur la période", "Running costs in the period"), "orange", Model.Currency, null));
+        stats.Add((L["Nav.Expenses"], Format(Model.Expensed), "wallet", L.T("Charges courantes sur la période", "Running costs in the period"), "orange-soft", Model.Currency, null));
         var stockCurrency = Model.Settings.PrimaryCurrencyCode;
         stats.Add((L.T("Valeur du stock", "Stock value"), Money.Display(Model.StockValue, stockCurrency), "package", L.T($"{Model.StockUnits} unité(s) · coût catalogue actuel", $"{Model.StockUnits} unit(s) · current catalog cost"), "orange-soft", stockCurrency, null));
     }

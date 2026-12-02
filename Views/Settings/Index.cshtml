@@ -6,7 +6,6 @@
     ViewData["AccountFlow"] = setup;
     var locked = ViewData["CurrencyLocked"] is true;
     var logo = ViewData["LogoDataUrl"] as string;
-    var settingsLangReturnUrl = Context.Request.Path + Context.Request.QueryString.ToUriComponent();
 }
 <div class="page-heading">
     <div>
@@ -25,8 +24,24 @@
         <section class="panel-card p-3 p-md-4">
             <h2 class="h6 mb-3">@L.T("Coordonnées de l’entreprise", "Business details")</h2>
             <div class="mb-3"><label asp-for="StoreName" class="form-label">@L.T("Nom de l’entreprise", "Business name")</label><input asp-for="StoreName" class="form-control" autocomplete="organization" required /></div>
+            <div class="mb-3"><label asp-for="CountryCode" class="form-label">@L.T("Pays de l’entreprise", "Business country")</label>
+                @if (locked)
+                {
+                    <input asp-for="CountryCode" class="form-control" readonly />
+                    <div class="form-text">@L.T("Pays conservé après la première opération pour préserver les documents existants.", "Country retained after the first transaction to preserve existing documents.")</div>
+                }
+                else
+                {
+                    <select asp-for="CountryCode" class="form-select" data-country-select>
+                        @foreach (var country in AfricanCountryCatalog.All)
+                        {
+                            <option value="@country.Code" data-dial="@country.CallingCode" data-currency="@country.CurrencyCode">@(L.IsEnglish ? country.NameEn : country.NameFr)</option>
+                        }
+                    </select>
+                }
+            </div>
             <div class="mb-3"><label asp-for="Address" class="form-label">@L.T("Adresse", "Address")</label><input asp-for="Address" class="form-control" autocomplete="street-address" /></div>
-            <div class="mb-3"><label asp-for="Phone" class="form-label">@L.T("Téléphone", "Phone")</label><input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" placeholder="+243" /></div>
+            <div class="mb-3"><label asp-for="Phone" class="form-label">@L.T("Téléphone", "Phone")</label><input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" placeholder="+243" data-country-phone /></div>
             <div class="mb-3"><label asp-for="ContactEmail" class="form-label">@L.T("E-mail de contact", "Contact email")</label><input asp-for="ContactEmail" type="email" class="form-control" autocomplete="email" /></div>
             <div><label asp-for="Description" class="form-label">@L.T("Description de l’activité", "Business description")</label><textarea asp-for="Description" class="form-control" rows="2"></textarea></div>
         </section>
@@ -58,14 +73,24 @@
                     }
                     else
                     {
-                        <select asp-for="PrimaryCurrencyCode" class="form-select"><option value="CDF">@L.T("Franc congolais (CDF)", "Congolese franc (CDF)")</option><option value="USD">@L.T("Dollar américain (USD)", "US dollar (USD)")</option></select>
+                        <select asp-for="PrimaryCurrencyCode" class="form-select" data-country-currency required>
+                            <option value="">@L.T("Choisir une devise", "Choose a currency")</option>
+                            @foreach (var currency in CountryProfileCatalog.AllCurrencies.Where(c => Money.IsSupportedCurrency(c.Code)).OrderBy(c => c.Code))
+                            {
+                                <option value="@currency.Code">@currency.Code — @(L.IsEnglish ? currency.NameEn : currency.NameFr)</option>
+                            }
+                        </select>
+                        <div class="form-text" data-currency-unavailable hidden>@L.T("La devise locale à trois décimales n’est pas encore disponible. Choisissez une autre devise pour le catalogue.", "The local three-decimal currency is not yet available. Choose another catalogue currency.")</div>
                     }
                 </div>
+                @if (Model.CountryCode == "CD")
+                {
                 <div class="mb-3">
                     <label asp-for="CdfPerUsd" class="form-label">@L.T("Taux de change manuel", "Manual exchange rate")</label>
                     <div class="input-group"><span class="input-group-text">1 USD =</span><input asp-for="CdfPerUsd" asp-format="{0:0.######}" class="form-control num" inputmode="decimal" placeholder="@L.T("Ex. 2800", "E.g. 2800")" /><span class="input-group-text">CDF</span></div>
                     <div class="form-text">@L.T("Sans taux, saisissez vos opérations dans la devise du catalogue. Un nouveau taux ne modifie pas les opérations déjà enregistrées.", "Without a rate, record your transactions in the catalogue currency. A new rate does not change transactions already recorded.")</div>
                 </div>
+                }
                 <div class="mb-3">
                     <label asp-for="CustomPaymentMethods" class="form-label">@L.T("Autres moyens de paiement", "Additional payment methods")</label>
                     <textarea asp-for="CustomPaymentMethods" class="form-control" rows="3" placeholder="@L.T("Un moyen par ligne", "One method per line")"></textarea>
@@ -77,11 +102,7 @@
                         <option value="fr">@L.T("Français (FR)", "French (FR)")</option>
                         <option value="en">@L.T("English (EN)", "English (EN)")</option>
                     </select>
-                    <div class="form-text">@L.T("Choisissez la langue par défaut affichée pour votre boutique.", "Choose the default language displayed for your store.")</div>
-                    <nav class="lang-switcher lang-switcher--profile mt-2" aria-label="@L.T("Changer la langue maintenant", "Switch language now")">
-                        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="fr" asp-route-returnUrl="@settingsLangReturnUrl" class="lang-switcher-btn @(L.CurrentLanguage == "fr" ? "is-active" : "")" aria-current="@(L.CurrentLanguage == "fr" ? "true" : null)" hreflang="fr">@L.T("Appliquer FR", "Apply FR")</a>
-                        <a asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-lang="en" asp-route-returnUrl="@settingsLangReturnUrl" class="lang-switcher-btn @(L.CurrentLanguage == "en" ? "is-active" : "")" aria-current="@(L.CurrentLanguage == "en" ? "true" : null)" hreflang="en">@L.T("Appliquer EN", "Apply EN")</a>
-                    </nav>
+                    <div class="form-text">@L.T("Langue par défaut de la boutique. Elle sera appliquée lorsque vous enregistrerez les paramètres.", "Default store language. It will be applied when you save the settings.")</div>
                 </div>
             </section>
         </div>
@@ -92,3 +113,5 @@
     </div>
 </form>
 @if (setup) { <form asp-action="SkipSetup" method="post" id="skip-setup"></form> }
+
+@section Scripts { <script src="~/js/country-defaults.js" asp-append-version="true"></script> }

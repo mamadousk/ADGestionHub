@@ -13,7 +13,7 @@ public sealed class DebtsController(ApplicationDbContext db, IBoutiqueService bo
     public async Task<IActionResult> Index(string? currency)
     {
         if (await boutiques.GetCurrentBoutiqueIdAsync() is not int shop) return Forbid();
-        var balances = await reports.OutstandingAsync(shop, DateTime.Today.AddDays(1), Money.IsMvpCurrency(currency) ? currency : null);
+        var balances = await reports.OutstandingAsync(shop, DateTime.Today.AddDays(1), Money.IsSupportedCurrency(currency) ? currency : null);
         ViewData["OperationAuthors"] = await journal.AuthorsAsync(shop, balances.Select(b => b.CreatedByUserId), HttpContext.RequestAborted);
         return View(balances);
     }

@@ -20,7 +20,7 @@ public abstract class TradeController(ApplicationDbContext db, IBoutiqueService 
         var products = await Db.Products.AsNoTracking().Where(p => p.BoutiqueId == shop && !p.IsArchived
             && p.StockQuantity > 0).OrderBy(p => p.Name).ThenBy(p => p.Id)
             .Select(p => new { p.Id, p.Name, p.Sku, p.Category, p.StockQuantity, p.StockAlertThreshold, p.SalePrice }).ToListAsync();
-        var codes = Money.IsMvpCurrency(settings.PrimaryCurrencyCode) ? Money.AvailableCurrencies(settings) : Array.Empty<string>();
+        var codes = Money.IsSupportedCurrency(settings.PrimaryCurrencyCode) ? Money.AvailableCurrencies(settings) : Array.Empty<string>();
         ViewData["TradeProducts"] = products.Select(p =>
         {
             var prices = new Dictionary<string, decimal>();

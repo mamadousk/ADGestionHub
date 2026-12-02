@@ -42,7 +42,7 @@
                     <div class="pos-currency">
                         <label asp-for="CurrencyCode">@L.T("Devise", "Currency")</label>
                         <select asp-for="CurrencyCode" class="form-select num" data-trade-currency>
-                            @foreach (var code in Money.AvailableCurrencies(settings)) { <option value="@code">@code</option> }
+                            @foreach (var code in Money.AvailableCurrencies(settings)) { <option value="@code" data-decimals="@CountryProfileCatalog.GetCurrency(code).Decimals">@code</option> }
                         </select>
                     </div>
                 </header>
@@ -86,11 +86,11 @@
                         </div>
                     </details>
                     <p class="pos-rate" data-pos-rate>
-                        @if (settings.CdfPerUsd is decimal rate && rate > 0)
+                        @if (Money.UsesCdfUsd(settings) && settings.CdfPerUsd is decimal rate && rate > 0)
                         {
                             <span>@Money.RateLabel(rate) · @L.T("taux de la vente", "sale rate")</span>
                         }
-                        else
+                        else if (Money.UsesCdfUsd(settings))
                         {
                             <span>@L.T("Une seule devise tant que le taux CDF/USD n’est pas configuré.", "A single currency until the CDF/USD rate is configured.")</span>
                             @if (isAdmin) { <a asp-controller="Settings" asp-action="Index">@L.T("Configurer le taux", "Set the rate")</a> }

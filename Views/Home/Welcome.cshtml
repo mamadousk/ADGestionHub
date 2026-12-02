@@ -1,8 +1,8 @@
 @{
     ViewData["Title"] = L.T("La gestion commerciale des PME et commerces", "Business management for SMEs and retailers");
     ViewData["MetaDescription"] = L.T(
-        "AD Gestion Hub réunit la caisse, les stocks, les créances, les dépenses et le pilotage des petits commerçants, PME et distributeurs, en CDF et USD.",
-        "AD Gestion Hub brings together the till, stock, receivables, expenses and reporting for small retailers, SMEs and distributors, in CDF and USD.");
+        "AD Gestion Hub réunit la caisse, les stocks, les créances, les dépenses et le pilotage des petits commerçants, PME et distributeurs, dans la devise choisie.",
+        "AD Gestion Hub brings together the till, stock, receivables, expenses and reporting for small retailers, SMEs and distributors, in the selected currency.");
     ViewData["Marketing"] = true;
 }
 @section Scripts {
@@ -22,13 +22,12 @@
             <p class="pro-hero-lead">@L.T("De la caisse au pilotage, AD Gestion Hub réunit vos ventes, vos stocks, vos encaissements et vos dépenses. Conçu pour les petits commerçants, les PME et les distributeurs qui veulent une gestion professionnelle — sans la complexité d’un ERP.", "From the till to reporting, AD Gestion Hub unifies sales, stock, collections and expenses. Built for small retailers, SMEs and distributors who want professional management — without ERP complexity.")</p>
             <div class="pro-hero-actions marketing-actions">
                 <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
-                <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Voir la vidéo", "Watch the video")</a>
             </div>
             <p class="pro-hero-note">@LucideIcons.Svg("shield-check", 15) @L.T("Gratuit, sans carte bancaire. Prêt en quelques minutes. Vos données restent les vôtres.", "Free, no bank card. Ready in minutes. Your data stays yours.")</p>
             <ul class="pro-hero-checks list-unstyled mb-0">
                 <li>@LucideIcons.Svg("check", 15) @L.T("Caisse & reçus", "Till & receipts")</li>
                 <li>@LucideIcons.Svg("check", 15) @L.T("Stocks & alertes", "Stock & alerts")</li>
-                <li>@LucideIcons.Svg("check", 15) @L.T("CDF et USD", "CDF & USD")</li>
+                <li>@LucideIcons.Svg("check", 15) @L.T("Devises au choix", "Currency choice")</li>
                 <li>@LucideIcons.Svg("check", 15) @L.T("Mobile, tablette, PC", "Mobile, tablet, desktop")</li>
             </ul>
         </div>
@@ -55,9 +54,9 @@
 
     <!-- PREUVES CHIFFRÉES : DES FAITS PRODUIT, PAS DES PROMESSES VAGUES -->
     <section class="pro-proof" aria-label="@L.T("Le produit en quelques repères", "Product highlights")" data-landing-reveal>
-        <div class="pro-proof-item"><strong class="num">@L.T("1 saisie", "1 entry")</strong><span>@L.T("Stock, créance et chiffre du jour se mettent à jour ensemble", "Stock, receivables and daily figures update together")</span></div>
+        <div class="pro-proof-item"><strong class="num">@L.T("Une saisie", "One entry")</strong><span>@L.T("Stock, créance et chiffre du jour se mettent à jour ensemble", "Stock, receivables and daily figures update together")</span></div>
         <div class="pro-proof-item"><strong class="num">100%</strong><span>@L.T("Stock et soldes synchronisés", "Stock and balances in sync")</span></div>
-        <div class="pro-proof-item"><strong class="num">CDF · USD</strong><span>@L.T("Deux devises, jamais additionnées", "Two currencies, never mixed")</span></div>
+        <div class="pro-proof-item"><strong class="num">@L.T("54 pays", "54 countries")</strong><span>@L.T("Inscription ouverte en Afrique", "Registration across Africa") <span aria-label="@L.T("Exemples : RDC, Sénégal, Côte d’Ivoire, Kenya et Maroc", "Examples: DRC, Senegal, Côte d’Ivoire, Kenya and Morocco")">🇨🇩 🇸🇳 🇨🇮 🇰🇪 🇲🇦</span></span></div>
         <div class="pro-proof-item"><strong class="num">24/7</strong><span>@L.T("Sur téléphone, tablette et ordinateur", "On phone, tablet and desktop")</span></div>
     </section>
 
@@ -71,7 +70,7 @@
                 <p class="section-eyebrow">@L.T("Pourquoi AD Gestion Hub", "Why AD Gestion Hub")</p>
                 <h2 id="benefits-title">@L.T("La rigueur d’une gestion professionnelle. La simplicité d’un outil de comptoir.", "The rigor of professional management. The simplicity of a counter tool.")</h2>
             </div>
-            <p>@L.T("Pensé avec des commerçants en RDC, le produit couvre le cycle réel d’une vente : article, stock, règlement, créance et chiffre du jour. Pas de double saisie, pas de tableur parallèle.", "Designed with merchants in the DRC, the product covers the real life cycle of a sale: item, stock, payment, receivable and daily figures. No double entry, no side spreadsheet.")</p>
+            <p>@L.T("Conçu en RDC pour les commerçants et PME en Afrique, le produit couvre le cycle réel d’une vente : article, stock, règlement, créance et chiffre du jour. Pas de double saisie, pas de tableur parallèle.", "Designed in the DRC for merchants and SMEs across Africa, the product covers the real life cycle of a sale: item, stock, payment, receivable and daily figures. No double entry, no side spreadsheet.")</p>
         </div>
         <div class="pro-benefit-grid" data-landing-stagger>
             <article class="pro-benefit-card">
@@ -134,7 +133,7 @@
                 <p>@L.T("Fiches clients, soldes par vente, acomptes et règlements successifs jusqu’au dernier versement.", "Customer records, per-sale balances, deposits and successive payments down to the last one.")</p>
                 <ul>
                     <li>@L.T("Relances avec le montant exact à réclamer", "Follow-ups with the exact amount due")</li>
-                    <li>@L.T("Règlements en CDF ou en USD", "Payments in CDF or USD")</li>
+                    <li>@L.T("Règlements dans la devise de l’entreprise", "Payments in the business currency")</li>
                     <li>@L.T("Historique client toujours accessible", "Customer history always available")</li>
                 </ul>
             </article>
@@ -175,18 +174,18 @@
     <section class="marketing-offer pro-currency" aria-labelledby="currency-title">
         <partial name="_MarketingTrace" />
         <div data-landing-reveal>
-            <p class="section-eyebrow">@L.T("Réellement adapté à la RDC", "Truly built for the DRC")</p>
-            <h2 id="currency-title">@L.T("Le franc congolais et le dollar, sans les mélanger.", "Congolese francs and dollars, without mixing them.")</h2>
-            <p>@L.T("Votre catalogue a une devise de référence et un taux que vous maîtrisez. Chaque opération conserve sa devise et le taux que vous avez défini. Les rapports calculent des totaux séparés : vos chiffres restent exacts.", "Your catalogue has a reference currency and a rate you control. Each transaction keeps its currency and the rate you set. Reports calculate separate totals: your figures stay accurate.")</p>
-            <ul class="pro-currency-points list-unstyled">                <li>@LucideIcons.Svg("check", 16) @L.T("Taux 1 USD = X CDF configurable", "Configurable 1 USD = X CDF rate")</li>
-                <li>@LucideIcons.Svg("check", 16) @L.T("Taux figé sur chaque document", "Rate locked on each document")</li>
-                <li>@LucideIcons.Svg("check", 16) @L.T("Règlement possible dans l’autre devise", "Payment can be made in the other currency")</li>
+            <p class="section-eyebrow">@L.T("Gestion en plusieurs devises", "Multi-currency management")</p>
+            <h2 id="currency-title">@L.T("Votre activité, dans la devise choisie.", "Your business, in your chosen currency.")</h2>
+            <p>@L.T("Choisissez la devise de votre catalogue. En RDC, vous pouvez aussi utiliser le CDF et l’USD avec votre propre taux. Les opérations conservent leur devise ; les totaux ne sont pas mélangés. Certaines devises à trois décimales ne sont pas encore disponibles.", "Choose your catalogue currency. In the DRC, you can also use CDF and USD with your own exchange rate. Transactions retain their currency; totals are kept separate. Some three-decimal currencies are not yet available.")</p>
+            <ul class="pro-currency-points list-unstyled">                <li>@LucideIcons.Svg("check", 16) @L.T("Devise du catalogue au choix", "Choice of catalogue currency")</li>
+                <li>@LucideIcons.Svg("check", 16) @L.T("En RDC : taux CDF/USD configurable", "In the DRC: configurable CDF/USD rate")</li>
+                <li>@LucideIcons.Svg("check", 16) @L.T("Montants conservés dans leur devise", "Amounts retained in their currency")</li>
             </ul>
         </div>
         <div class="pro-currency-board" data-landing-stagger>
-            <div class="pro-currency-card"><span>@L.T("Devise catalogue", "Catalogue currency")</span><strong class="num">CDF</strong><small>@L.T("Franc congolais", "Congolese franc")</small></div>
-            <div class="pro-currency-rate"><span>@L.T("Votre taux de change", "Your exchange rate")</span><strong class="num">@L.T("Configurable", "Configurable")</strong><small>@L.T("Ajustable à tout moment", "Adjustable at any time")</small></div>
-            <div class="pro-currency-card"><span>@L.T("Devise secondaire", "Secondary currency")</span><strong class="num">USD</strong><small>@L.T("Dollar américain", "US dollar")</small></div>
+            <div class="pro-currency-card"><span>@L.T("Devise catalogue", "Catalogue currency")</span><strong class="num">CDF</strong><small>@L.T("Exemple : RDC", "Example: DRC")</small></div>
+            <div class="pro-currency-rate"><span>@L.T("Votre devise", "Your currency")</span><strong class="num">@L.T("Configurable", "Configurable")</strong><small>@L.T("Selon votre activité", "For your business")</small></div>
+            <div class="pro-currency-card"><span>@L.T("Autre exemple", "Another example")</span><strong class="num">XOF</strong><small>@L.T("Exemple : Sénégal", "Example: Senegal")</small></div>
         </div>
     </section>
 

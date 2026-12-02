@@ -57,7 +57,7 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
         return await RenderAsync(boutique.Id, new ShopSettingsInput
         {
             StoreName = settings.StoreName, Address = settings.Address, Phone = settings.Phone, ContactEmail = settings.ContactEmail,
-            Description = settings.Description, FooterMessage = settings.FooterMessage, PrimaryCurrencyCode = settings.PrimaryCurrencyCode,
+            Description = settings.Description, FooterMessage = settings.FooterMessage, CountryCode = settings.CountryCode, PrimaryCurrencyCode = settings.PrimaryCurrencyCode,
             CdfPerUsd = settings.CdfPerUsd, CustomPaymentMethods = settings.CustomPaymentMethods,
             PreferredLanguage = AppLocalizer.NormalizeLanguage(settings.PreferredLanguage)
         }, setup);
@@ -68,6 +68,8 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
         var boutique = await boutiques.GetCurrentBoutiqueAsync();
         if (boutique == null) return Forbid();
         if (setup && !boutique.SetupPending) return RedirectToAction(nameof(Index));
+        if (AfricanCountryCatalog.Find(model.CountryCode) is null)
+            ModelState.AddModelError(nameof(model.CountryCode), localizer.T("Choisissez un pays africain.", "Choose an African country."));
         if (model.Logo != null && model.RemoveLogo)
             ModelState.AddModelError(nameof(model.Logo), localizer.T("Choisissez soit une nouvelle image, soit la suppression du logo actuel.", "Choose either a new image or the removal of the current logo."));
 
@@ -87,16 +89,18 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
                     var shop = await db.Boutiques.SingleAsync(b => b.Id == boutique.Id);
                     if (setup && !shop.SetupPending) return false; // A second tab may already have finished setup.
                     var settings = await writer.SettingsAsync(boutique.Id);
+                    if (!string.Equals(model.CountryCode, settings.CountryCode, StringComparison.OrdinalIgnoreCase) && await CurrencyLockedAsync(boutique.Id))
+                        throw new CommerceRuleException("Le pays ne peut plus être modifié après l'ajout d'un produit ou d'une opération.");
                     if (model.PrimaryCurrencyCode != settings.PrimaryCurrencyCode)
                     {
-                        if (!Money.IsMvpCurrency(model.PrimaryCurrencyCode)) throw new CommerceRuleException("Choisissez le CDF ou l'USD.");
+                        if (!Money.IsSupportedCurrency(model.PrimaryCurrencyCode)) throw new CommerceRuleException("Choisissez une devise prise en charge.");
                         if (await CurrencyLockedAsync(boutique.Id))
                             throw new CommerceRuleException("La devise du catalogue ne peut plus être modifiée après l'ajout d'un produit ou d'une opération.");
                     }
                     var methods = PaymentMeans.Custom(model.CustomPaymentMethods);
                     if (methods.Length > 8 || methods.Any(m => m.Length > 50 || m.Any(char.IsControl)))
                         throw new CommerceRuleException("Ajoutez jusqu'à 8 moyens de paiement, un par ligne (50 caractères chacun).");
-                    var rate = Money.Rate(model.CdfPerUsd);
+                    var rate = string.Equals(model.CountryCode, "CD", StringComparison.OrdinalIgnoreCase) ? Money.Rate(model.CdfPerUsd) : null;
                     var oldRate = settings.CdfPerUsd;
                     settings.StoreName = shop.Nom = model.StoreName.Trim();
                     settings.Address = CommerceOperations.Clean(model.Address);
@@ -106,7 +110,7 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
                     settings.FooterMessage = CommerceOperations.Clean(model.FooterMessage);
                     settings.PrimaryCurrencyCode = model.PrimaryCurrencyCode;
                     settings.CdfPerUsd = rate;
-                    settings.CountryCode = "CD";
+                    settings.CountryCode = AfricanCountryCatalog.Find(model.CountryCode)!.Code;
                     var resolvedLanguage = string.IsNullOrWhiteSpace(model.PreferredLanguage)
                         ? AppLocalizer.NormalizeLanguage(settings.PreferredLanguage)
                         : AppLocalizer.NormalizeLanguage(model.PreferredLanguage);

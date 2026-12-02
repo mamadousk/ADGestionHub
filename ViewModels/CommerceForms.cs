@@ -46,7 +46,7 @@ public sealed class SaleInput : PayableInput
 
 public sealed class PaymentInput
 {
-    [Range(typeof(decimal), "0.01", Money.MaximumText, ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = "Saisissez un montant supérieur à zéro.")]
+    [Range(typeof(decimal), "0.001", Money.MaximumText, ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = "Saisissez un montant supérieur à zéro.")]
     public decimal Amount { get; set; }
     [Required] [StringLength(10)] public string CurrencyCode { get; set; } = "CDF";
     [Required] [StringLength(50)] public string Method { get; set; } = "Espèces";
@@ -72,6 +72,7 @@ public sealed class ShopSettingsInput
     public IFormFile? Logo { get; set; }
     public bool RemoveLogo { get; set; }
     [StringLength(300)] public string? FooterMessage { get; set; }
+    [Required] [StringLength(10)] public string CountryCode { get; set; } = "CD";
     [Required] [StringLength(10)] public string PrimaryCurrencyCode { get; set; } = "CDF";
     [Range(typeof(decimal), "0.000001", "1000000000", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = "Saisissez un taux strictement positif.")]
     public decimal? CdfPerUsd { get; set; }
