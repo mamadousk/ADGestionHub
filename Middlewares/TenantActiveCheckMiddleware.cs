@@ -26,6 +26,7 @@ public sealed class TenantActiveCheckMiddleware(RequestDelegate next)
         if (context.User.IsInRole("SuperAdmin") || context.GetEndpoint() == null || context.Request.Path == "/health"
             || Matches("controller", "Infos") || Matches("page", "/Account/Logout") || Matches("page", "/Account/Login")
             || Matches("page", "/Account/AccessDenied") || Matches("page", "/Account/ConfirmEmail")
+            || Matches("page", "/Account/ConfirmEmailChange")
             || (Matches("controller", "Home") && (Matches("action", "Error") || Matches("action", "SetLanguage"))))
         {
             await next(context);

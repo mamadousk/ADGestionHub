@@ -1,11 +1,12 @@
-﻿// ==================== FILE: Areas/Identity/Pages/Account/Manage/ChangePassword.cshtml.cs ====================
+// ==================== FILE: Areas/Identity/Pages/Account/Manage/ChangePassword.cshtml.cs ====================
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
-using AdGestionHub.Models; // Important
+using AdGestionHub.Models;
+using AdGestionHub.Services;
 
 namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
 {
@@ -14,15 +15,17 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ILogger<ChangePasswordModel> _logger;
+        private readonly IAppLocalizer _localizer;
 
         public ChangePasswordModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            ILogger<ChangePasswordModel> logger)
+            ILogger<ChangePasswordModel> logger, IAppLocalizer localizer)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _logger = logger;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -39,11 +42,12 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
             public string OldPassword { get; set; }
 
             [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 8)]
             [DataType(DataType.Password)]
             [Display(Name = "New password")]
             public string NewPassword { get; set; }
 
+            [Required]
             [DataType(DataType.Password)]
             [Display(Name = "Confirm new password")]
             [Compare("NewPassword", ErrorMessage = "The new password and confirmation password do not match.")]
@@ -92,9 +96,8 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
 
             await _signInManager.RefreshSignInAsync(user);
             _logger.LogInformation("User changed their password successfully.");
-            StatusMessage = "Your password has been changed.";
-
-            return RedirectToPage();
+            TempData["SuccessMessage"] = _localizer.T("Votre mot de passe a été modifié avec succès.", "Your password has been changed successfully.");
+            return RedirectToAction("Index", "Home", new { area = "" });
         }
     }
 }

@@ -1,4 +1,5 @@
 using AdGestionHub.Models;
+using AdGestionHub.Services;
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 #nullable disable
@@ -15,13 +16,16 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace AdGestionHub.Areas.Identity.Pages.Account
 {
+    [AllowAnonymous]
     public class ConfirmEmailModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IAppLocalizer _localizer;
 
-        public ConfirmEmailModel(UserManager<ApplicationUser> userManager)
+        public ConfirmEmailModel(UserManager<ApplicationUser> userManager, IAppLocalizer localizer)
         {
             _userManager = userManager;
+            _localizer = localizer;
         }
 
         /// <summary>
@@ -32,20 +36,39 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
         public string StatusMessage { get; set; }
         public async Task<IActionResult> OnGetAsync(string userId, string code)
         {
-            if (userId == null || code == null)
-            {
-                return RedirectToPage("/Index");
-            }
+            if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(code))
+                return BadRequest();
 
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null)
             {
-                return NotFound($"Unable to load user with ID '{userId}'.");
+                StatusMessage = _localizer.T("Error : ce lien de vérification est invalide ou expiré.", "Error: this verification link is invalid or expired.");
+                return Page();
             }
-
-            code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
+            try { code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code)); }
+            catch (FormatException)
+            {
+                StatusMessage = _localizer.T("Error : ce lien de vérification est invalide ou expiré.", "Error: this verification link is invalid or expired.");
+                return Page();
+            }
             var result = await _userManager.ConfirmEmailAsync(user, code);
-            StatusMessage = result.Succeeded ? "Thank you for confirming your email." : "Error confirming your email.";
+            if (!result.Succeeded)
+            {
+                StatusMessage = _localizer.T("Error : ce lien de vérification est invalide ou expiré.", "Error: this verification link is invalid or expired.");
+                return Page();
+            }
+            var message = _localizer.T("Votre adresse e-mail a été vérifiée.", "Your email address has been verified.");
+            if (User.Identity?.IsAuthenticated == true && _userManager.GetUserId(User) == user.Id)
+            {
+                TempData["SuccessMessage"] = message;
+                return RedirectToAction("Index", "Home", new { area = "" });
+            }
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                TempData["SuccessMessage"] = message + " " + _localizer.T("Connectez-vous pour accéder à votre espace.", "Sign in to access your account.");
+                return RedirectToPage("./Login");
+            }
+            StatusMessage = message;
             return Page();
         }
     }

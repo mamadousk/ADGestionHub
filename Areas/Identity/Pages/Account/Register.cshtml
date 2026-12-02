@@ -53,12 +53,22 @@
                 </div>
                 <div class="col-12">
                     <label asp-for="Input.Password" class="form-label">@L.T("Mot de passe", "Password")</label>
-                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" minlength="8" required />
+                    <div class="password-field">
+                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" minlength="8" required />
+                        <button type="button" class="password-visibility" data-password-toggle aria-controls="Input_Password" aria-pressed="false" aria-label="@L.T("Afficher le mot de passe", "Show password")" data-show-label="@L.T("Afficher le mot de passe", "Show password")" data-hide-label="@L.T("Masquer le mot de passe", "Hide password")" hidden>
+                            <span data-password-show aria-hidden="true">@LucideIcons.Svg("eye", 19)</span><span data-password-hide aria-hidden="true" hidden>@LucideIcons.Svg("eye-off", 19)</span>
+                        </button>
+                    </div>
                     <div class="form-text">@L.T("8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.", "At least 8 characters, with upper case, lower case, a digit and a special character.")</div>
                 </div>
                 <div class="col-12">
                     <label asp-for="Input.ConfirmPassword" class="form-label">@L.T("Confirmer le mot de passe", "Confirm password")</label>
-                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" required />
+                    <div class="password-field">
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" required />
+                        <button type="button" class="password-visibility" data-password-toggle aria-controls="Input_ConfirmPassword" aria-pressed="false" aria-label="@L.T("Afficher la confirmation du mot de passe", "Show password confirmation")" data-show-label="@L.T("Afficher la confirmation du mot de passe", "Show password confirmation")" data-hide-label="@L.T("Masquer la confirmation du mot de passe", "Hide password confirmation")" hidden>
+                            <span data-password-show aria-hidden="true">@LucideIcons.Svg("eye", 19)</span><span data-password-hide aria-hidden="true" hidden>@LucideIcons.Svg("eye-off", 19)</span>
+                        </button>
+                    </div>
                 </div>
             </div>
             <button type="submit" class="btn btn-accent w-100 mt-4">@L.T("Créer mon entreprise", "Create my business")</button>
@@ -71,4 +81,4 @@
     </div>
 </div>
 
-@section Scripts { <script src="~/js/country-defaults.js" asp-append-version="true"></script> <script src="~/js/country-flags.js" asp-append-version="true"></script> }
+@section Scripts { <script src="~/js/country-defaults.js" asp-append-version="true"></script> <script src="~/js/country-flags.js" asp-append-version="true"></script> <script src="~/js/password-visibility.js" asp-append-version="true"></script> }

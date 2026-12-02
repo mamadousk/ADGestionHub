@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: dotnet build AdGestionHub.slnx
-      - run: node --test tests/trade.test.cjs
+      - run: node --test tests/trade.test.cjs tests/country-defaults.test.cjs tests/password-visibility.test.cjs
       - run: dotnet run --project tests/CommerceSmoke --no-build
       - name: Parcours HTTP
         run: python3 tests/http_smoke.py
