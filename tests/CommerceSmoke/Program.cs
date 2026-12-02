@@ -53,6 +53,7 @@ try
     Check(AfricanCountryCatalog.Find("ZZ") is null, "pays inconnu refusé");
     var xofLabel = AfricanCountryCatalog.CurrencyLabel("XOF", false);
     Check(xofLabel.Contains("Côte d’Ivoire") && xofLabel.Contains("Sénégal") && xofLabel.EndsWith("— XOF"), "devise partagée et pays associés");
+    Check(AfricanCountryCatalog.CurrencyLabel("XOF", false, "CI") == "Côte d’Ivoire — XOF", "pays choisi prioritaire pour une devise partagée");
     Check(AfricanCountryCatalog.CurrencyLabel("KES", true).Contains("Kenya") && AfricanCountryCatalog.CurrencyLabel("KES", true).EndsWith("— KES"), "nom du pays en anglais");
     Check(AfricanCountryCatalog.CurrencyLabel("USD", false).Contains("USD"), "devise internationale sans pays africain associé");
 

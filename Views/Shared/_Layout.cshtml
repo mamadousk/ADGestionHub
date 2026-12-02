@@ -81,7 +81,7 @@
                     <a class="sidebar-brand" asp-area="" asp-controller="Home" asp-action="Index">
                         <partial name="_BrandLogo" model="false" />
                     </a>
-                    <button type="button" class="sidebar-close d-lg-none" data-sidebar-close aria-label="@L.T("Fermer le menu", "Close menu")">
+                    <button type="button" class="sidebar-close" data-sidebar-close aria-label="@L.T("Fermer le menu", "Close menu")">
                         @LucideIcons.Svg("x", 19)
                     </button>
                 </div>
@@ -479,6 +479,7 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/sidebar.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -649,6 +649,29 @@ def run(base, db_file, superadmin):
     assert_privacy(public)
     assert_privacy(public, PRIVACY_ACCENTED)
     assert_privacy(public, '/Home/Privacy')
+    # Country and currency chosen at registration must survive onboarding into settings.
+    international = Browser(base)
+    international_email = f'{uuid4().hex}@example.test'
+    path, terms, _ = international.post('/Identity/Account/Register', {
+        'Input.StoreName': 'Pilote Sénégal', 'Input.Email': international_email,
+        'Input.CountryCode': 'SN', 'Input.PrimaryCurrencyCode': 'XOF', 'Input.PhoneNumber': '+221770000000',
+        'Input.Password': password, 'Input.ConfirmPassword': password,
+    })
+    assert path == TERMS, path
+    version = re.search(r'name="version" value="([^"]+)"', terms.decode())[1]
+    path, setup_html, _ = international.post(TERMS, {'version': version, 'acceptTerms': 'true'})
+    assert path == SETUP
+    setup_text = small_text(setup_html)
+    assert re.search(r'<option\s+value="SN"[^>]*selected', setup_text)
+    assert re.search(r'<option\s+value="XOF"[^>]*selected', setup_text)
+    assert re.search(r'<div\s+data-rdc-rate-container>\s*</div>', setup_text)
+    path, _, _ = international.post('/Settings/SkipSetup', {}, source=SETUP)
+    assert path in HOME
+    _, settings_html, _ = international.request('/Settings')
+    assert re.search(r'<option\s+value="SN"[^>]*selected', small_text(settings_html))
+    assert re.search(r'<option\s+value="XOF"[^>]*selected', small_text(settings_html))
+    assert re.search(r'<div\s+data-rdc-rate-container>\s*</div>', small_text(settings_html))
+
     email_a = checkout(a, password, 'Pilote Marchand A', configure=True)
     product_fields = {'Name': 'Riz Pilote', 'PurchasePrice': '900,35', 'SalePrice': '2000,50', 'StockQuantity': '8',
                       'Sku': 'RIZ-P', 'Category': 'Épicerie', 'StockAlertThreshold': '3', 'CatalogCurrencyCode': 'CDF'}
