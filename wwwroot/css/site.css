@@ -4005,3 +4005,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .country-picker-option { width:100%; display:flex; align-items:center; gap:.6rem; padding:.55rem .65rem; text-align:left; color:#25262a; background:none; border:0; border-radius:.35rem; cursor:pointer; }
 .country-picker-option:hover, .country-picker-option:focus-visible, .country-picker-option[aria-current="true"] { background:#fdf2ec; }
 select[data-country-select][hidden] { display:none; }
+
+/* Password reveal is progressively enhanced: without JavaScript, inputs stay masked. */
+.password-field { position: relative; }
+.password-field .form-control { padding-inline-end: 3rem; }
+.password-visibility { position: absolute; inset-inline-end: .25rem; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #626776; cursor: pointer; }
+.password-visibility:hover { color: #2f3035; background: #f4f3f4; }
+.password-visibility:focus-visible { outline: 2px solid #9e3e14; outline-offset: -2px; }
+.password-visibility[hidden], .password-visibility [hidden] { display: none; }

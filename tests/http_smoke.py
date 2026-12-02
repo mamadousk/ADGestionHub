@@ -649,6 +649,12 @@ def run(base, db_file, superadmin):
     assert_privacy(public)
     assert_privacy(public, PRIVACY_ACCENTED)
     assert_privacy(public, '/Home/Privacy')
+    _, login_html, _ = public.request('/Identity/Account/Login')
+    assert 'Mot de passe oublié ?' in small_text(login_html) and '/Identity/Account/ForgotPassword' in small_text(login_html)
+    _, forgot_html, _ = public.request('/Identity/Account/ForgotPassword')
+    assert 'Envoyer le lien' in small_text(forgot_html)
+    public.request('/Identity/Account/ResetPassword?code=%25', expected=400)
+
     # Country and currency chosen at registration must survive onboarding into settings.
     international = Browser(base)
     international_email = f'{uuid4().hex}@example.test'
@@ -671,6 +677,19 @@ def run(base, db_file, superadmin):
     assert re.search(r'<option\s+value="SN"[^>]*selected', small_text(settings_html))
     assert re.search(r'<option\s+value="XOF"[^>]*selected', small_text(settings_html))
     assert re.search(r'<div\s+data-rdc-rate-container>\s*</div>', small_text(settings_html))
+
+    # An authenticated profile password change returns to the dashboard with confirmation.
+    changed_password = 'Nouveau9!MotDePasse'
+    path, changed_html, _ = international.post('/Identity/Account/Manage/ChangePassword', {
+        'Input.OldPassword': password, 'Input.NewPassword': changed_password,
+        'Input.ConfirmPassword': changed_password,
+    })
+    assert path in HOME and 'Votre mot de passe a été modifié avec succès' in small_text(changed_html), path
+    international.post('/Identity/Account/Logout', {}, source='/Home/Index')
+    path, _, _ = international.post('/Identity/Account/Login', {
+        'Input.Email': international_email, 'Input.Password': changed_password,
+    })
+    assert path in HOME, path
 
     email_a = checkout(a, password, 'Pilote Marchand A', configure=True)
     product_fields = {'Name': 'Riz Pilote', 'PurchasePrice': '900,35', 'SalePrice': '2000,50', 'StockQuantity': '8',

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Threading.Tasks;
@@ -7,7 +7,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
-using AdGestionHub.Models; // ApplicationUser
+using AdGestionHub.Models;
+using AdGestionHub.Services;
 
 namespace AdGestionHub.Areas.Identity.Pages.Account
 {
@@ -15,10 +16,14 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
     public class ResetPasswordModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IAppLocalizer _localizer;
 
-        public ResetPasswordModel(UserManager<ApplicationUser> userManager)
+        public ResetPasswordModel(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IAppLocalizer localizer)
         {
             _userManager = userManager;
+            _signInManager = signInManager;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -31,10 +36,11 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
             public string Email { get; set; }
 
             [Required]
-            [StringLength(100, ErrorMessage = "Le {0} doit comporter au moins {2} et au maximum {1} caractères.", MinimumLength = 6)]
+            [StringLength(100, ErrorMessage = "Le {0} doit comporter au moins {2} et au maximum {1} caractères.", MinimumLength = 8)]
             [DataType(DataType.Password)]
             public string Password { get; set; }
 
+            [Required]
             [DataType(DataType.Password)]
             [Display(Name = "Confirmer le mot de passe")]
             [Compare("Password", ErrorMessage = "Les mots de passe ne correspondent pas.")]
@@ -52,11 +58,15 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
             }
             else
             {
-                Input = new InputModel
+                try
                 {
-                    Code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code))
-                };
-                return Page();
+                    Input = new InputModel { Code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code)) };
+                    return Page();
+                }
+                catch (FormatException)
+                {
+                    return BadRequest(_localizer.T("Lien de réinitialisation invalide ou expiré.", "Invalid or expired reset link."));
+                }
             }
         }
 
@@ -77,6 +87,13 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
             var result = await _userManager.ResetPasswordAsync(user, Input.Code, Input.Password);
             if (result.Succeeded)
             {
+                if (User.Identity?.IsAuthenticated == true && _userManager.GetUserId(User) == user.Id)
+                {
+                    await _signInManager.RefreshSignInAsync(user);
+                    TempData["SuccessMessage"] = _localizer.T("Votre mot de passe a été modifié avec succès.", "Your password has been changed successfully.");
+                    return RedirectToAction("Index", "Home", new { area = "" });
+                }
+                // Never sign in automatically: normal sign-in and any second factor still apply.
                 return RedirectToPage("./ResetPasswordConfirmation");
             }
 
