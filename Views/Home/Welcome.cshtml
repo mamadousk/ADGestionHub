@@ -13,12 +13,19 @@
     <section class="marketing-hero saasify-hero" aria-labelledby="hero-title">
         <partial name="_MarketingTrace" />
         <div class="marketing-hero-copy saasify-hero-copy" data-landing-stagger>
-            <h1 id="hero-title">@L.T("Pilotez votre entreprise,", "Run your business,") <span>@L.T("de la vente aux chiffres.", "from checkout to numbers.")</span></h1>
-            <p class="marketing-lead">@L.T("Un seul espace pour les PME, commerces et distributeurs. Reliez vos ventes, vos stocks et vos dépenses pour savoir ce qui se vend, ce qui est encaissé et ce qu’il reste à recevoir.", "One workspace for SMEs, shops and distributors. Connect your sales, stock and expenses to see what sells, what is collected and what remains due.")</p>
+            @{
+                // The verb rotates; the screen reader keeps only the first wording.
+                var heroWords = L.IsEnglish
+                    ? new[] { "how much you collect.", "what you must restock.", "who still owes you.", "where your margin goes." }
+                    : new[] { "combien vous encaissez.", "ce qu’il faut réapprovisionner.", "qui vous doit encore.", "où passe votre marge." };
+                var heroRotations = string.Join("|", heroWords);
+            }
+            <h1 id="hero-title">@L.T("Le logiciel qui dit", "The software that tells you") <span id="hero-rotator" class="hero-rotator" data-hero-rotator data-hero-words="@heroRotations" aria-live="off">@heroWords[0]</span></h1>
+            <p class="marketing-lead">@L.T("Caisse, stock, créances et dépenses dans un seul écran. À la fin de la journée, vous savez ce que vous avez vendu, ce que vous avez encaissé et ce qu’il reste à recevoir — sans additionner des cahiers.", "Till, stock, receivables and expenses in one screen. At the end of the day you know what you sold, what you collected and what is still due — without adding up notebooks.")</p>
             <div class="marketing-actions">
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
-                <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("eye", 18) @L.T("Voir la démo", "See the demo")</a>
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill" aria-describedby="hero-free-note">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
             </div>
+            <p class="hero-free-note" id="hero-free-note">@L.T("Gratuit, sans carte bancaire. Prêt en quelques minutes.", "Free, no bank card. Ready in a few minutes.")</p>
             <ul class="marketing-checks list-unstyled mb-0" aria-label="@L.T("Informations sur l’offre", "Offer highlights")">
                 <li>@LucideIcons.Svg("check", 15) @L.T("Accès gratuit", "Free access")</li>
                 <li>@LucideIcons.Svg("check", 15) @L.T("CDF et USD", "CDF and USD")</li>

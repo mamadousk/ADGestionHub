@@ -607,7 +607,13 @@ def run(base, db_file, superadmin):
     assert path == '/' and 'Accès gratuit' in text and 'Créer mon compte gratuit' in text
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
-    assert '<h1 id="hero-title">Pilotez votre entreprise,' in text and 'Une vente, quatre écrans.' in text
+    # One clear promise, one rotating verb, one single call to action.
+    assert '<h1 id="hero-title">Le logiciel qui dit' in text and 'Voyez le logiciel travailler.' in text
+    assert 'data-hero-rotator' in text and 'combien vous encaissez.' in text
+    assert 'Une vente, quatre écrans.' not in text and 'Voir la démo' not in text
+    # The tour is a silent film, not a gallery of four screenshots.
+    assert '/media/decouverte.mp4' in text and 'type="video/mp4"' in text
+    assert '<video id="demo-video"' in text and 'marketing-demo-grid' not in text
     assert 'Bénéfices pour votre PME' in text
     assert 'non normalisés DGI' in text and 'données fictives' in text
     # Three commercial plans, monthly or yearly billing, and the feature comparison.
@@ -625,8 +631,10 @@ def run(base, db_file, superadmin):
         assert f'id="{section}"' in text and f'href="#{section}"' in text, section
     screenshots = ('vente', 'stock', 'creances', 'tableau-de-bord', 'tableau-de-bord-mobile')
     assets = [f'/images/demo/{name}.webp' for name in screenshots]
-    for asset in assets:
-        assert f'href="{asset}"' in text, asset
+    # The hero still links the two screens it shows; the film carries the rest.
+    for name in ('tableau-de-bord', 'tableau-de-bord-mobile'):
+        assert f'href="/images/demo/{name}.webp"' in text, name
+    assert 'poster="/images/demo/tableau-de-bord.webp"' in text
     for theme in ('logo', 'logo-inverse'):
         asset = f'/images/brand/{theme}.webp'
         assert f'src="{asset}' in text, asset
@@ -635,6 +643,10 @@ def run(base, db_file, superadmin):
         final, image, mime = public.request(asset)
         assert final == asset and mime == 'image/webp' and not public.last_disposition, asset
         assert image[:4] == b'RIFF' and image[8:12] == b'WEBP' and len(image) < 150 * 1024, asset
+    # The discovery film is served locally, stays light and is a real MP4.
+    path, film, _ = public.request('/media/decouverte.mp4')
+    assert path == '/media/decouverte.mp4' and public.last_status == 200 and not public.last_disposition
+    assert film[4:8] == b'ftyp' and len(film) < 3 * 1024 * 1024, len(film)
     for doc in ('CGU', 'MentionsLegales', 'Confidentialite', 'Cookies'):
         path, html, _ = public.request(f'/Infos/{doc}')
         text = small_text(html)

@@ -2258,6 +2258,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     display:block;
     color:#C2410C;
 }
+/* The rotating hero verb: one phrase changes, the promise stays put. */
+.hero-rotator {
+    display:block;
+    transition:opacity .24s var(--ease), transform .24s var(--ease), filter .24s var(--ease);
+}
+.hero-rotator.is-leaving { opacity:0; transform:translateY(-.32em); filter:blur(2px); }
+.hero-rotator.is-entering { animation:hero-word-in .38s var(--ease) both; }
+@keyframes hero-word-in {
+    from { opacity:0; transform:translateY(.38em); filter:blur(2px); }
+    to { opacity:1; transform:none; filter:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-rotator, .hero-rotator.is-leaving, .hero-rotator.is-entering { transition:none; animation:none; opacity:1; transform:none; filter:none; }
+}
 .marketing-lead {
     color:#585A63;
     font-size:clamp(1rem, 1.5vw, 1.14rem);
@@ -2266,6 +2280,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     margin-bottom:1.55rem;
 }
 .marketing-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem; }
+.hero-free-note { margin:.6rem 0 0; font-size:.8rem; color:#585A63; }
 .marketing-actions .btn, .marketing-final .btn {
     display:inline-flex;
     align-items:center;
@@ -2450,7 +2465,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     box-shadow:0 0 0 2px #E6E4E6,0 18px 32px rgba(47, 48, 53, .22);
 }
 .marketing-phone-display { display:block; position:relative; overflow:hidden; border-radius:clamp(.7rem, 1.6vw, 1.35rem); background:#F6F5F7; }
-.marketing-preview img, .marketing-demo-image img { display:block; width:100%; height:auto; }
+.marketing-preview img { display:block; width:100%; height:auto; }
 .marketing-phone-island, .marketing-phone-home { position:absolute; border-radius:99px; background:#131722; }
 .marketing-phone-island { inset:1.1% 34% auto; height:2.35%; }
 .marketing-phone-home { inset:auto 35% .8%; height:1%; opacity:.85; }
@@ -2611,18 +2626,71 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .marketing-demo-metrics dt { color:var(--text-secondary); font-size:.8rem; font-weight:600; }
 .marketing-demo-metrics dd { margin:.18rem 0 0; font-weight:800; font-size:clamp(1.2rem, 2.65vw, 1.9rem); line-height:1.1; letter-spacing:-.04em; white-space:nowrap; }
 .marketing-demo-metrics dd span { font-size:.74rem; letter-spacing:0; color:#C2410C; }
-.marketing-demo-hint { color:var(--text-secondary); font-size:.82rem; margin-bottom:.85rem; }
-.marketing-demo-grid, .marketing-pricing { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
-.marketing-demo-card { height:100%; margin:0; border:1px solid #E6E4E6; border-radius:16px; background:#FFFFFF; box-shadow:var(--shadow-sm); overflow:hidden; }
-.marketing-demo-image { display:block; position:relative; border-radius:15px 15px 0 0; background:#F6F5F7; }
-.marketing-demo-image img { border-radius:15px 15px 0 0; }
-.marketing-demo-zoom { position:absolute; right:.58rem; bottom:.58rem; display:grid; place-items:center; width:36px; height:36px; border:1px solid #E6E4E6; border-radius:10px; background:#fff; color:#C2410C; box-shadow:var(--shadow-sm); }
-.marketing-demo-image:hover .marketing-demo-zoom, .marketing-demo-image:focus-visible .marketing-demo-zoom { color:#18191D; background:#F87941; border-color:transparent; }
-.marketing-demo-card figcaption { padding:clamp(.85rem, 2.25vw, 1.2rem); border-top:1px solid var(--border-color); }
-.marketing-demo-heading { display:flex; align-items:center; gap:.6rem; margin-bottom:.5rem; }
-.marketing-demo-heading h3 { font-size:clamp(.98rem, 1.5vw, 1.12rem); margin:0; }
-.marketing-demo-heading .marketing-step-index { flex:none; padding:.27rem .45rem; font-size:.75rem; }
-.marketing-demo-card p { font-size:.875rem; color:var(--text-secondary); margin:0; }
+
+/* Discovery film: one silent, text-free motion piece instead of four screenshots. */
+.marketing-film {
+    margin-top:clamp(1rem, 2.2vw, 1.6rem);
+    padding:clamp(.7rem, 1.6vw, 1rem);
+    border:1px solid #E6E4E6;
+    border-radius:24px;
+    background:#FFFFFF;
+    box-shadow:var(--shadow-sm);
+}
+.marketing-film-player {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 9;
+    border-radius:16px;
+    background:#F6F5F7;
+}
+.marketing-film-bar {
+    display:flex;
+    align-items:center;
+    gap:.9rem;
+    flex-wrap:wrap;
+    margin-top:.85rem;
+}
+.marketing-film-play {
+    display:inline-flex;
+    align-items:center;
+    gap:.45rem;
+    min-height:42px;
+    font-weight:700;
+    white-space:nowrap;
+}
+.marketing-film-play .marketing-film-icon-pause { display:none; }
+.marketing-film-play[aria-pressed="true"] .marketing-film-icon-pause { display:inline-block; }
+.marketing-film-play[aria-pressed="true"] .marketing-film-icon-play { display:none; }
+.marketing-film-note {
+    flex:1 1 18rem;
+    min-width:0;
+    margin:0;
+    font-size:.79rem;
+    line-height:1.5;
+    color:var(--text-secondary);
+}
+.marketing-film-fallback { padding:1rem; color:var(--text-secondary); font-size:.86rem; }
+.marketing-demo-chapters-title {
+    margin:clamp(1.5rem, 3vw, 2.1rem) 0 .85rem;
+    font-size:clamp(1.02rem, 1.7vw, 1.2rem);
+    letter-spacing:-.02em;
+}
+.marketing-film-chapters {
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:.85rem;
+}
+.marketing-film-chapters > li {
+    display:flex;
+    align-items:flex-start;
+    gap:.6rem;
+    padding:.9rem 1rem;
+}
+.marketing-film-chapters h4 { margin:0 0 .3rem; font-size:.94rem; letter-spacing:-.015em; }
+.marketing-film-chapters p { margin:0; font-size:.83rem; line-height:1.5; color:var(--text-secondary); }
+.marketing-film-chapters .marketing-step-index { flex:none; padding:.27rem .45rem; font-size:.75rem; }
+.marketing-pricing { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
 
 /* Pricing cards (IMG_6937: dark highlighted primary plan + clean light plan) */
 .saasify-pricing-grid,
@@ -3116,13 +3184,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .public-nav-links { display:none; }
     /* Slim, single-line public header on phones and tablets. */
     .public-topbar { min-height:50px; }
-    .public-nav { min-height:0; padding-block:.3rem; flex-wrap:nowrap; gap:.4rem .6rem; align-items:center; }
+    .public-nav { min-height:0; padding-block:.4rem; flex-wrap:nowrap; gap:.4rem .6rem; align-items:center; }
     .public-brand { flex:0 1 auto; min-width:0; }
-    .public-brand .brand-logo { width:clamp(6.2rem, 23vw, 8.4rem); }
-    .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap !important; gap:.3rem !important; min-width:0; }
-    .public-nav-cta .btn { min-height:34px; padding:.3rem .55rem !important; font-size:.74rem; border-radius:999px; white-space:nowrap; }
-    .public-nav-cta .lang-switcher { padding:1px; }
-    .public-nav-cta .lang-switcher-btn { padding:.16rem .38rem; font-size:.66rem; }
+    .public-brand .brand-logo { width:clamp(6.6rem, 22vw, 8.6rem); }
+    .public-nav-cta { flex:1 1 auto; justify-content:flex-end; flex-wrap:nowrap !important; gap:.45rem !important; min-width:0; }
+    .public-nav-cta .btn { min-height:38px; padding:.36rem .7rem !important; font-size:.8rem; border-radius:999px; white-space:nowrap; }
+    .public-nav-cta .lang-switcher { padding:2px; }
+    .public-nav-cta .lang-switcher-btn { min-height:32px; padding:.24rem .48rem; font-size:.72rem; }
     .marketing-hero { grid-template-columns:1fr; gap:1.55rem; }
     .marketing-hero-copy { max-width:39rem; }
     .marketing-preview { width:100%; max-width:40rem; justify-self:center; }
@@ -3132,7 +3200,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 767.98px) {
     /* Compact header means sections need less scroll offset to land below it. */
     .marketing-page section[id] { scroll-margin-top:4.5rem; }
-    .marketing-offer, .marketing-faq, .marketing-demo-grid, .marketing-pricing, .marketing-benefits { grid-template-columns:1fr; }
+    .marketing-offer, .marketing-faq, .marketing-pricing, .marketing-benefits { grid-template-columns:1fr; }
     .saasify-pricing-cards { grid-template-columns:1fr !important; }
     .saasify-pricing-cards > .saasify-plan-card:last-child { grid-column:auto; }
     .saasify-billing-toggle { width:100%; justify-content:center; }
@@ -3141,17 +3209,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .saasify-plan-compare { padding:.9rem; border-radius:18px; }
     .saasify-compare-table { min-width:560px; font-size:.8rem; }
     .marketing-features, .marketing-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .marketing-film-chapters { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .marketing-film-bar { gap:.7rem; }
     .saasify-stat-box--offset, .saasify-stat-card--mid, .saasify-stat-card--bottom { transform:none; }
     .trade-line { grid-template-columns:minmax(0,1fr) auto; }
     .trade-item { grid-column:1/-1; }
 }
 @media (max-width: 575.98px) {
-    .public-topbar { min-height:48px; }
-    .public-topbar .container { padding-inline:.6rem; }
-    .public-nav { gap:.3rem; }
-    .public-brand .brand-logo { width:clamp(5.4rem, 20vw, 6.8rem); }
-    .public-nav-cta .btn { min-height:32px; font-size:.7rem; padding:.28rem .48rem !important; }
-    .public-nav-cta .btn-login-pill { min-height:32px; padding:.26rem .42rem !important; font-size:.68rem; }
+    /* Phones get a real header: readable logo, tappable controls, nothing shrunken. */
+    .public-topbar { min-height:60px; }
+    .public-topbar .container { padding-inline:.7rem; }
+    .public-nav { padding-block:.5rem; gap:.45rem; }
+    .public-brand .brand-logo { width:clamp(7.4rem, 40vw, 9rem); }
+    .public-nav-cta { gap:.45rem !important; align-items:center; }
+    .public-nav-cta .btn { min-height:40px; font-size:.84rem; padding:.4rem .8rem !important; }
+    .public-nav-cta .btn-login-pill { min-height:40px; padding:.4rem .8rem !important; font-size:.84rem; }
+    .public-nav-cta .lang-switcher { padding:3px; }
+    .public-nav-cta .lang-switcher-btn { min-height:32px; padding:.3rem .58rem; font-size:.8rem; }
+    .public-nav-cta .btn svg { width:15px; height:15px; }
 }
 
 /* Very narrow phones: keep the public header on one line without overflow. */
@@ -3160,13 +3235,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
         display: none;
     }
 }
+
+/* Small phones (320–360px): a slightly tighter header, still readable. */
+@media (max-width: 360px) {
+    .public-nav { gap:.3rem; }
+    .public-brand .brand-logo { width:6.6rem; }
+    .public-nav-cta .btn,
+    .public-nav-cta .btn-login-pill { font-size:.8rem; padding:.36rem .62rem !important; }
+    .public-nav-cta .lang-switcher-btn { min-height:30px; padding:.26rem .46rem; font-size:.74rem; }
+}
 @media (max-width: 480px) {
     .filter-panel > div { flex:1 1 120px; }
-    .public-topbar { padding:.3rem 0; }
-    .public-topbar .container { gap:.35rem; padding-inline:.55rem; }
-    .public-topbar--saasify .public-nav { padding:0; gap:.35rem; }
-    .public-topbar .container .btn { font-size:.7rem; padding:.28rem .46rem !important; }
-    .public-brand .brand-logo { width:6rem; }
+    .public-topbar { padding:.25rem 0; }
+    .public-topbar .container { gap:.4rem; padding-inline:.65rem; }
+    .public-topbar--saasify .public-nav { padding-block:.45rem; gap:.4rem; }
+    .public-topbar .container .btn { font-size:.82rem; padding:.4rem .72rem !important; }
+    .public-brand .brand-logo { width:clamp(7rem, 40vw, 8.6rem); }
     .saasify-stats-grid, .saasify-stagger-stats { grid-template-columns:1fr; }
     .marketing-vector-header { height:3.15rem; }
     .marketing-scene-head { inset:.65rem .65rem auto; }
@@ -3183,6 +3267,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .marketing-hero h1 { font-size:clamp(1.95rem, 8vw, 2.25rem); }
     .marketing-lead { line-height:1.55; }
     .marketing-features, .marketing-steps { grid-template-columns:1fr; }
+    .marketing-film { padding:.5rem; border-radius:18px; }
+    .marketing-film-player { border-radius:14px; }
+    .marketing-film-chapters { grid-template-columns:1fr; }
+    .marketing-film-play { width:100%; justify-content:center; }
     .marketing-demo-metrics { grid-template-columns:1fr; gap:0; border:1px solid #E6E4E6; border-radius:11px; overflow:hidden; }
     .marketing-demo-metrics > div { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; padding:.65rem .75rem; border:0; border-radius:0; }
     .marketing-demo-metrics > div + div { border-top:1px solid #E6E4E6; }
