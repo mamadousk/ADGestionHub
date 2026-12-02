@@ -70,8 +70,11 @@ public static class AfricanCountryCatalog
         string.Equals(country.Code, code?.Trim(), StringComparison.OrdinalIgnoreCase));
 
     // A currency can be shared by several countries; keep one option per currency code.
-    public static string CurrencyLabel(string code, bool isEnglish)
+    public static string CurrencyLabel(string code, bool isEnglish, string? preferredCountryCode = null)
     {
+        var preferred = Find(preferredCountryCode);
+        if (preferred != null && string.Equals(preferred.CurrencyCode, code, StringComparison.OrdinalIgnoreCase))
+            return $"{(isEnglish ? preferred.NameEn : preferred.NameFr)} — {code}";
         var countries = Entries.Where(country => string.Equals(country.CurrencyCode, code, StringComparison.OrdinalIgnoreCase))
             .Select(country => isEnglish ? country.NameEn : country.NameFr).ToArray();
         if (countries.Length > 0) return $"{string.Join(", ", countries)} — {code}";

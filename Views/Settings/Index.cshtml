@@ -5,6 +5,7 @@
     ViewData["PublicShell"] = setup;
     ViewData["AccountFlow"] = setup;
     var locked = ViewData["CurrencyLocked"] is true;
+    var isCongo = string.Equals(Model.CountryCode, "CD", StringComparison.OrdinalIgnoreCase);
     var logo = ViewData["LogoDataUrl"] as string;
 }
 <div class="page-heading">
@@ -69,7 +70,7 @@
                     @if (locked)
                     {
                         <input type="hidden" asp-for="PrimaryCurrencyCode" />
-                        <input class="form-control" value="@AfricanCountryCatalog.CurrencyLabel(Model.PrimaryCurrencyCode, L.IsEnglish)" readonly aria-label="@L.T("Devise du catalogue", "Catalogue currency")" />
+                        <input class="form-control" value="@AfricanCountryCatalog.CurrencyLabel(Model.PrimaryCurrencyCode, L.IsEnglish, Model.CountryCode)" readonly aria-label="@L.T("Devise du catalogue", "Catalogue currency")" />
                         <div class="form-text">@L.T("Verrouillée après votre premier produit ou votre première opération pour ne pas relibeller les montants.", "Locked after your first product or first transaction so amounts are not relabelled.")</div>
                     }
                     else
@@ -84,14 +85,17 @@
                         <div class="form-text" data-currency-unavailable hidden>@L.T("La devise locale à trois décimales n’est pas encore disponible. Choisissez une autre devise pour le catalogue.", "The local three-decimal currency is not yet available. Choose another catalogue currency.")</div>
                     }
                 </div>
-                @if (Model.CountryCode == "CD")
-                {
-                <div class="mb-3">
-                    <label asp-for="CdfPerUsd" class="form-label">@L.T("Taux de change manuel", "Manual exchange rate")</label>
-                    <div class="input-group"><span class="input-group-text">1 USD =</span><input asp-for="CdfPerUsd" asp-format="{0:0.######}" class="form-control num" inputmode="decimal" placeholder="@L.T("Ex. 2800", "E.g. 2800")" /><span class="input-group-text">CDF</span></div>
-                    <div class="form-text">@L.T("Sans taux, saisissez vos opérations dans la devise du catalogue. Un nouveau taux ne modifie pas les opérations déjà enregistrées.", "Without a rate, record your transactions in the catalogue currency. A new rate does not change transactions already recorded.")</div>
+                <div data-rdc-rate-container>
+                    @if (isCongo)
+                    {
+                        <partial name="_CdfExchangeRate" model="Model" />
+                    }
                 </div>
+                @if (!locked)
+                {
+                    <template data-rdc-rate-template>@if (!isCongo) { <partial name="_CdfExchangeRate" model="Model" /> }</template>
                 }
+                <noscript><p class="form-text">@L.T("Après avoir changé de pays, enregistrez pour actualiser le formulaire.", "After changing country, save to refresh the form.")</p></noscript>
                 <div class="mb-3">
                     <label asp-for="CustomPaymentMethods" class="form-label">@L.T("Autres moyens de paiement", "Additional payment methods")</label>
                     <textarea asp-for="CustomPaymentMethods" class="form-control" rows="3" placeholder="@L.T("Un moyen par ligne", "One method per line")"></textarea>

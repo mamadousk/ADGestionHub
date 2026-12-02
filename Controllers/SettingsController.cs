@@ -70,6 +70,12 @@ public sealed class SettingsController(ApplicationDbContext db, IBoutiqueService
         if (setup && !boutique.SetupPending) return RedirectToAction(nameof(Index));
         if (AfricanCountryCatalog.Find(model.CountryCode) is null)
             ModelState.AddModelError(nameof(model.CountryCode), localizer.T("Choisissez un pays africain.", "Choose an African country."));
+        if (!string.Equals(model.CountryCode, "CD", StringComparison.OrdinalIgnoreCase))
+        {
+            // A non-DRC business does not use the CDF/USD rate, even if a client submits one.
+            ModelState.Remove(nameof(model.CdfPerUsd));
+            model.CdfPerUsd = null;
+        }
         if (model.Logo != null && model.RemoveLogo)
             ModelState.AddModelError(nameof(model.Logo), localizer.T("Choisissez soit une nouvelle image, soit la suppression du logo actuel.", "Choose either a new image or the removal of the current logo."));
 
