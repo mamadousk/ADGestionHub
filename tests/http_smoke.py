@@ -607,14 +607,15 @@ def run(base, db_file, superadmin):
     assert path == '/' and 'Accès gratuit' in text and 'Créer mon compte gratuit' in text
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
-    # One clear promise, one rotating verb, and two actions: free account + tour.
+    # One clear promise, one rotating verb, and the free account action.
     assert '<h1 id="hero-title">Votre activité, en clair :' in text and 'Voyez AD Gestion Hub en action.' in text
     assert 'data-hero-rotator' in text and 'combien vous encaissez.' in text
     assert 'Une vente, quatre écrans.' not in text and 'Voir la démo' not in text
-    # Only the narrated video is shown; its chapters provide direct access.
+    # Only the narrated video is shown, without chapter cards.
     assert text.count('<video id="demo-video"') == 1 and '/media/decouverte.mp4' in text
     assert 'Vidéo commentée en français' in text and 'id="demo"' in text
-    assert 'data-film-seek="8"' in text and 'data-film-seek="15"' in text
+    assert 'data-film-seek' not in text and 'Explorer la vidéo' not in text
+    assert 'Une saisie' in text and '1 saisie' not in text
     assert 'data-tour' not in text and 'pro-workflow-grid' not in text
     assert 'Bénéfices pour votre PME' not in text and 'Pourquoi AD Gestion Hub' in text
     assert 'Petits commerces' in text and 'PME & distributeurs' in text
@@ -659,7 +660,7 @@ def run(base, db_file, superadmin):
     _, sale_page, _ = a.request('/Sales/Create')
     assert 'name="Items[0].ProductId"' in small_text(sale_page)
     assert 'data-pos-grid' in small_text(sale_page) and 'data-pos-quantity' in small_text(sale_page)
-    assert any(f'data-price-cdf="{price}"' in small_text(sale_page) for price in ('2000.5', '2000.50'))
+    assert any(f'"CDF":"{price}"' in small_text(sale_page) for price in ('2000.5', '2000.50'))
     invalid_path, invalid_sale, _ = a.post('/Sales/Create', {
         'CurrencyCode': 'CDF', 'Items[0].ProductId': product, 'Items[0].Quantity': '2',
         'PaymentMode': 'Full', 'PaymentMethod': 'Espèces', 'ExpectedTotal': '1.00',

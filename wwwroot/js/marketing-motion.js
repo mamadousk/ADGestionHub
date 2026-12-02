@@ -173,15 +173,6 @@
         if (button) {
             button.addEventListener("click", function () { video.paused ? play() : video.pause(); });
         }
-        page.querySelectorAll("[data-film-seek]").forEach(function (chapter) {
-            chapter.addEventListener("click", function () {
-                const time = Number(chapter.dataset.filmSeek);
-                if (!Number.isFinite(time) || time < 0) return;
-                video.currentTime = time;
-                video.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "center" });
-                video.focus({ preventScroll: true });
-            });
-        });
         video.addEventListener("play", function () { sync(true); });
         video.addEventListener("pause", function () { sync(false); });
         if ("IntersectionObserver" in window) {

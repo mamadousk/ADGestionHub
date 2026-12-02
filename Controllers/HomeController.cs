@@ -42,7 +42,7 @@ public sealed class HomeController(IBoutiqueService boutiques, ITenantContextSer
         var showProfit = permissions.Has(StaffPermission.Profit);
         var admin = User.IsInRole("Admin");
         var dashboard = await reports.BuildAsync(shop, settings, period,
-            Money.IsMvpCurrency(currency) ? currency! : settings.PrimaryCurrencyCode, finance: admin,
+            Money.IsSupportedCurrency(currency) ? currency! : settings.PrimaryCurrencyCode, finance: admin,
             includeSaleItems: false, includeProfit: showProfit);
         if (permissions.Has(StaffPermission.SalesHistory))
         {

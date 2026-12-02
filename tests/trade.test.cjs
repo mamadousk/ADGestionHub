@@ -58,3 +58,14 @@ test('Les messages du tunnel de vente suivent la langue de la page', () => {
     strictEqual(paymentPreview(1000n, 'Full', '', 'abc', enMessages).error, 'Check the amount received (two decimals at most).');
     strictEqual(paymentPreview(1000n, 'Full', '', '1', { tenderedFormat: 'x', tenderedShort: 'y' }).error, 'y');
 });
+
+
+test('Devises à zéro et trois décimales : calcul sans perte de précision', () => {
+    strictEqual(cents('123', 0), 123n);
+    strictEqual(cents('123,5', 0), null);
+    strictEqual(display(123n, 'XOF', 0), '123 XOF');
+    strictEqual(cents('12,345', 3), 12345n);
+    strictEqual(decimalInput(12345n, 3), '12.345');
+    strictEqual(display(12345n, 'TND', 3), '12,345 TND');
+    deepStrictEqual(paymentPreview(12345n, 'Partial', '1,005', '', undefined, 3), { balance: 11340n, change: null, error: null });
+});

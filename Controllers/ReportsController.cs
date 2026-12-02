@@ -53,7 +53,7 @@ public sealed class ReportsController(IBoutiqueService boutiques, ITenantContext
     {
         var settings = (await tenant.GetContextAsync()).Settings;
         var showProfit = (await access.CurrentAsync()).Has(StaffPermission.Profit);
-        return await reports.BuildAsync(shop, settings, period, Money.IsMvpCurrency(currency) ? currency! : settings.PrimaryCurrencyCode,
+        return await reports.BuildAsync(shop, settings, period, Money.IsSupportedCurrency(currency) ? currency! : settings.PrimaryCurrencyCode,
             finance: true, includeProfit: showProfit);
     }
 }

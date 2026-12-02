@@ -29,6 +29,29 @@ try
     await RunAsync(sqliteOptions);
     Console.WriteLine("Scénarios métier SQLite réussis.");
 
+    Check(Money.AvailableCurrencies(new StoreSettings { CountryCode = "CD", PrimaryCurrencyCode = "CDF", CdfPerUsd = 2800m }).SequenceEqual(new[] { "CDF", "USD" }),
+        "conversion CDF/USD disponible en RDC avec un taux");
+    Check(Money.AvailableCurrencies(new StoreSettings { CountryCode = "SN", PrimaryCurrencyCode = "USD", CdfPerUsd = 2800m }).SequenceEqual(new[] { "USD" }),
+        "un taux historique CDF/USD ne crée pas de conversion pour un autre pays");
+    Check(!Money.UsesCdfUsd(new StoreSettings { CountryCode = "SN", PrimaryCurrencyCode = "USD" }), "conversion RDC uniquement");
+    Check(Money.IsSupportedCurrency("XOF") && Money.IsSupportedCurrency("KES"), "devises africaines prises en charge");
+    Check(!Money.IsSupportedCurrency("TND") && !Money.IsSupportedCurrency("LYD"), "devises à trois décimales désactivées avant migration SQL");
+    Equal(25m, Money.Amount(25m, "XOF"), "montant entier XOF");
+    try { Money.Amount(25.5m, "XOF"); throw new InvalidOperationException("fraction XOF acceptée"); }
+    catch (CommerceRuleException) { }
+    Equal(12.34m, Money.Convert(12.34m, "KES", "KES", null), "devise locale sans conversion");
+    try { Money.Convert(1m, "KES", "USD", 2800m); throw new InvalidOperationException("conversion KES/USD acceptée"); }
+    catch (CommerceRuleException) { }
+    Check(DocumentNotice.For("SN", false).Contains("conformité fiscale locale"), "mention générale hors RDC");
+    Check(DocumentNotice.For("CD", false).Contains("non normalisé DGI"), "mention DGI en RDC");
+    Check(AfricanCountryCatalog.All.Count == 54, "catalogue des 54 pays africains");
+    Check(AfricanCountryCatalog.All.Select(country => country.Code).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 54,
+        "codes pays africains uniques");
+    Check(AfricanCountryCatalog.Find("cd") is { CallingCode: "+243", CurrencyCode: "CDF" }, "profil de référence RDC");
+    Check(AfricanCountryCatalog.Find("sn") is { CallingCode: "+221", CurrencyCode: "XOF", CurrencyDecimals: 0 }, "profil de référence Sénégal");
+    Check(AfricanCountryCatalog.Find("ke") is { CallingCode: "+254", CurrencyCode: "KES" }, "profil de référence Kenya");
+    Check(AfricanCountryCatalog.Find("ZZ") is null, "pays inconnu refusé");
+
     VerifyPopupHtml();
     VerifyStaffAccess();
     VerifyProfit();

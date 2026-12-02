@@ -10,11 +10,11 @@
     }
 </select>
 <div class="form-text">
-    @if (settings.CdfPerUsd is decimal rate)
+    @if (Money.UsesCdfUsd(settings) && settings.CdfPerUsd is decimal rate)
     {
         <span>@Money.RateLabel(rate) · @L.T("taux enregistré avec l’opération", "rate saved with the transaction")</span>
     }
-    else
+    else if (Money.UsesCdfUsd(settings))
     {
         <span>@L.T("Taux non configuré. Seule la devise du catalogue est disponible.", "Rate not configured. Only the catalogue currency is available.")</span>
         @if (User.IsInRole("Admin")) { <a asp-controller="Settings" asp-action="Index">@L.T("Configurer le taux", "Set the rate")</a> }

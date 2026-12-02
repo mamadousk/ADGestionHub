@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = L.T($"Vente {Model.Number}", $"Sale {Model.Number}");
     var permissions = await StaffCtx.CurrentAsync();
+    var documentCountry = (await TenantCtx.GetContextAsync()).Settings.CountryCode;
     var authors = ViewData["OperationAuthors"] as IReadOnlyDictionary<string, OperationAuthor>;
     var profit = ViewData["SaleProfit"] as decimal?;
     var rate = PdfReportService.HistoricalRate(Model.CdfPerUsd, Model.SecondaryCurrencyCode, Model.ExchangeRateToSecondary, Model.CurrencyCode);
@@ -18,7 +19,7 @@
 }
 @if (Model.IsCancelled) { <div class="alert alert-warning">@L.T("Vente annulée.", "Sale voided.") @Model.CancellationReason</div> }
 <section class="panel-card mb-3">
-    <div class="p-3 p-md-4 pb-md-2"><h2 class="h6 mb-1">@L.T("Articles vendus", "Items sold")</h2><p class="text-slate small mb-0">@L.T("Document commercial ordinaire — non normalisé DGI.", "Ordinary commercial document — not DGI-standardised.")</p></div>
+    <div class="p-3 p-md-4 pb-md-2"><h2 class="h6 mb-1">@L.T("Articles vendus", "Items sold")</h2><p class="text-slate small mb-0">@DocumentNotice.For(documentCountry, L.IsEnglish)</p></div>
     <partial name="_CommercialLines" model="lines" />
     <div class="doc-totals p-3 p-md-4">
         @if (Model.Discount != 0) { <div><span>@L.T("Sous-total", "Subtotal")</span><b>@Money.Display(Model.SubtotalNet, Model.CurrencyCode)</b></div><div><span>@L.T("Remise", "Discount")</span><b>@Money.Display(Model.Discount, Model.CurrencyCode)</b></div> }

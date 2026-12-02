@@ -93,7 +93,7 @@
                         <div class="min-w-0">
                             <div class="sidebar-store-name">@fiscalCtx.Settings.StoreName</div>
                             <div class="sidebar-store-sub num">
-                                @fiscalCtx.PrimaryCurrency.Code · RD Congo
+                                @fiscalCtx.PrimaryCurrency.Code · @(L.IsEnglish ? fiscalCtx.Country.NameEn : fiscalCtx.Country.NameFr)
                             </div>
                         </div>
                     </div>
@@ -384,8 +384,8 @@
                         </a>
                         <p class="saasify-footer-tagline mb-0">
                             @L.T(
-                                "La gestion commerciale des petits commerçants, PME et distributeurs en RDC.",
-                                "Business management for small retailers, SMEs and distributors in the DRC.")
+                                "La gestion commerciale des petits commerçants, PME et distributeurs en Afrique.",
+                                "Business management for small retailers, SMEs and distributors across Africa.")
                         </p>
                     </div>
                 }
@@ -401,8 +401,8 @@
                         {
                             <p class="mb-2">
                                 @L.T(
-                                    "La gestion commerciale des petits commerçants, PME et distributeurs en RDC.",
-                                    "Business management for small retailers, SMEs and distributors in the DRC.")
+                                    "La gestion commerciale des petits commerçants, PME et distributeurs en Afrique.",
+                                    "Business management for small retailers, SMEs and distributors across Africa.")
                             </p>
                         }
                         <span class="status-pill">@LegalPublication.Publisher</span>

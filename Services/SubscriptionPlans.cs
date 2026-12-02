@@ -133,7 +133,7 @@ public static class SubscriptionPlans
             PlanCell.Text("Illimité", "Unlimited")),
         new PlanFeature("Clients, créances et relances", "Customers, receivables and follow-up",
             PlanCell.Yes, PlanCell.Yes, PlanCell.Yes),
-        new PlanFeature("Dépenses, devises CDF / USD", "Expenses, CDF / USD currencies",
+        new PlanFeature("Dépenses et devise au choix", "Expenses and currency choice",
             PlanCell.Yes, PlanCell.Yes, PlanCell.Yes),
         new PlanFeature("Comptes employés", "Staff accounts",
             PlanCell.Text("1 compte", "1 account"), PlanCell.Text("4 comptes", "4 accounts"),

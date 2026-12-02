@@ -20,6 +20,7 @@ public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<App
     {
         [Required(ErrorMessage = "Le nom de l'entreprise est obligatoire.")]
         [StringLength(150)] public string StoreName { get; set; } = "";
+        [Required] [StringLength(10)] public string CountryCode { get; set; } = "CD";
         [Required] [StringLength(10)] public string PrimaryCurrencyCode { get; set; } = "CDF";
         [Phone(ErrorMessage = "Numéro de téléphone invalide.")]
         [StringLength(40)] public string? PhoneNumber { get; set; }
@@ -45,8 +46,10 @@ public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<App
     {
         if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", "Home", new { area = "" });
         ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
-        if (!Money.IsMvpCurrency(Input.PrimaryCurrencyCode))
-            ModelState.AddModelError("Input.PrimaryCurrencyCode", "Choisissez le CDF ou l'USD.");
+        if (AfricanCountryCatalog.Find(Input.CountryCode) is null)
+            ModelState.AddModelError("Input.CountryCode", localizer.T("Choisissez un pays africain.", "Choose an African country."));
+        if (!Money.IsSupportedCurrency(Input.PrimaryCurrencyCode))
+            ModelState.AddModelError("Input.PrimaryCurrencyCode", "Choisissez une devise prise en charge.");
         if (!ModelState.IsValid) return Page();
         var email = Input.Email.Trim();
         if (await users.FindByEmailAsync(email) != null)
@@ -67,7 +70,9 @@ public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<App
                 db.Boutiques.Add(shop);
                 await db.SaveChangesAsync();
                 var settings = CommerceWriter.DefaultSettings(shop);
+                settings.CountryCode = AfricanCountryCatalog.Find(Input.CountryCode)!.Code;
                 settings.PrimaryCurrencyCode = Input.PrimaryCurrencyCode;
+                settings.Phone = Input.PhoneNumber?.Trim();
                 db.StoreSettings.Add(settings);
                 user = new ApplicationUser
                 {

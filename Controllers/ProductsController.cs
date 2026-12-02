@@ -153,7 +153,7 @@ public sealed class ProductsController(ApplicationDbContext db, IBoutiqueService
                     var code = settings.PrimaryCurrencyCode;
                     if (code != model.CatalogCurrencyCode)
                         throw new CommerceRuleException("La devise du catalogue a changé. Vérifiez les prix avant de réessayer.");
-                    if (!Money.IsMvpCurrency(code)) throw new CommerceRuleException("Le catalogue V1 est disponible en CDF et en USD.");
+                    if (!Money.IsSupportedCurrency(code)) throw new CommerceRuleException("Choisissez une devise prise en charge pour votre catalogue.");
                     var product = !id.HasValue ? new Product { BoutiqueId = shop, UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "" }
                         : await Products(shop).SingleOrDefaultAsync(p => p.Id == id && !p.IsArchived) ?? throw new CommerceNotFoundException();
                     product.Name = model.Name.Trim();

@@ -327,6 +327,16 @@ namespace AdGestionHub.Services
                 DefaultPaymentMethods: new[] { "Cash", "Card", "Bank Transfer" })
         };
 
+        static CountryProfileCatalog()
+        {
+            foreach (var country in AfricanCountryCatalog.All)
+                Currencies.TryAdd(country.CurrencyCode, new CurrencyInfo(country.CurrencyCode, country.CurrencyCode,
+                    country.CurrencyCode, country.CurrencyCode, country.CurrencyDecimals));
+        }
+
+        public static bool IsSupportedCurrency(string? code) =>
+            !string.IsNullOrWhiteSpace(code) && Currencies.ContainsKey(code);
+
         public static IReadOnlyList<CountryProfile> AllCountries => Countries;
         public static IReadOnlyCollection<CurrencyInfo> AllCurrencies => Currencies.Values;
 
@@ -336,8 +346,14 @@ namespace AdGestionHub.Services
             {
                 var found = Countries.FirstOrDefault(c => string.Equals(c.Code, code.Trim(), StringComparison.OrdinalIgnoreCase));
                 if (found != null) return found;
+                var african = AfricanCountryCatalog.Find(code);
+                if (african != null)
+                    return new CountryProfile(african.Code, african.NameFr, african.NameEn, "fr", african.CurrencyCode,
+                        "USD", african.CallingCode, "dd/MM/yyyy", "Identifiant fiscal", "Tax ID",
+                        "Registre du commerce", "Trade registration", 0m, Array.Empty<decimal>(),
+                        new[] { "Espèces", "Mobile Money", "Virement bancaire", "Carte bancaire" });
             }
-            return Countries[0]; // CD par défaut
+            return Countries[0]; // CD par défaut pour les anciennes boutiques
         }
 
         public static CurrencyInfo GetCurrency(string? code)

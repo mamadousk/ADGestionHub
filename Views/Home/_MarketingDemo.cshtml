@@ -1,16 +1,6 @@
 @{
     var videoPoster = Url.Content("~/images/demo/tableau-de-bord.webp");
-    var chapters = new[]
-    {
-        (Time: 2, Title: L.T("Enregistrer la vente", "Record the sale"),
-            Text: L.T("La vente, l’acompte reçu et le reste à régler apparaissent sur le même document.", "The sale, the deposit received and the balance due appear on the same document.")),
-        (Time: 8, Title: L.T("Voir le stock suivre", "Watch stock follow"),
-            Text: L.T("Le stock du produit vendu baisse de lui-même, sans sortie à saisir en plus.", "The stock of the product sold drops by itself, with no extra stock-out to enter.")),
-        (Time: 11, Title: L.T("Suivre ce qu’il reste à encaisser", "Track what is still due"),
-            Text: L.T("Chaque client et chaque vente gardent leur solde, jusqu’au dernier versement.", "Every customer and every sale keep their balance, until the last payment.")),
-        (Time: 15, Title: L.T("Lire les chiffres de la période", "Read the period figures"),
-            Text: L.T("Le tableau de bord sépare les ventes, l’argent encaissé et les créances ouvertes.", "The dashboard separates sales, cash collected and open receivables."))
-    };
+
 }
 <section id="demo" class="marketing-section marketing-demo" aria-labelledby="video-demo-title">
     <div class="marketing-section-heading" data-landing-reveal>
@@ -37,15 +27,4 @@
         </div>
     </div>
 
-    <h3 class="marketing-demo-chapters-title">@L.T("Explorer la vidéo", "Explore the video")</h3>
-    <p class="marketing-film-hint">@L.T("Choisissez un sujet pour accéder directement au passage correspondant.", "Choose a topic to jump directly to that part of the video.")</p>
-    <ol class="marketing-film-chapters list-unstyled mb-0">
-        @foreach (var chapter in chapters)
-        {
-            <li><button type="button" class="marketing-chapter" data-film-seek="@chapter.Time" aria-controls="demo-video">
-                <span class="marketing-chapter-time">@(chapter.Time.ToString("00") + " s")</span>
-                <span><strong>@chapter.Title</strong><small>@chapter.Text</small></span>
-            </button></li>
-        }
-    </ol>
 </section>

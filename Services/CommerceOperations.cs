@@ -17,7 +17,7 @@ public sealed class CommerceOperations(ApplicationDbContext db, CommerceWriter w
         var products = await ProductsAsync(shop, input.Items);
         var client = await ClientAsync(shop, input.ClientId);
         var now = DateTime.Now;
-        var sale = NewSale(shop, code, settings.CdfPerUsd, client?.Id, client?.Name ?? Clean(input.CustomerName), now);
+        var sale = NewSale(shop, code, Money.UsesCdfUsd(settings) ? settings.CdfPerUsd : null, client?.Id, client?.Name ?? Clean(input.CustomerName), now);
         sale.CreatedByUserId = writer.ActorUserId;
         foreach (var line in input.Items)
         {
@@ -85,13 +85,15 @@ public sealed class CommerceOperations(ApplicationDbContext db, CommerceWriter w
         {
             "Sale" => await SaleBalanceAsync(shop, id),
             "Debt" => await OldBalanceAsync(shop, id),
-            "Receipt" when description != null && Money.IsMvpCurrency(input.CurrencyCode) && Money.AvailableCurrencies(settings).Contains(input.CurrencyCode) =>
+            "Receipt" when description != null && Money.IsSupportedCurrency(input.CurrencyCode) && Money.AvailableCurrencies(settings).Contains(input.CurrencyCode) =>
                 (description, input.CurrencyCode, Money.MaximumAmount),
             "Receipt" => throw new CommerceRuleException("Indiquez le motif de l'encaissement et une devise valide."),
             _ => throw new CommerceNotFoundException()
         };
-        if (!Money.IsMvpCurrency(currency) || !Money.IsMvpCurrency(input.CurrencyCode))
-            throw new CommerceRuleException("Seuls les règlements en CDF et USD sont disponibles dans cette version.");
+        if (!Money.IsSupportedCurrency(currency) || !Money.IsSupportedCurrency(input.CurrencyCode))
+            throw new CommerceRuleException("Choisissez une devise prise en charge pour le règlement.");
+        if (!string.Equals(input.CurrencyCode, currency, StringComparison.Ordinal) && !Money.UsesCdfUsd(settings))
+            throw new CommerceRuleException("Le règlement doit être effectué dans la devise du document.");
         var amount = Money.Amount(input.Amount, input.CurrencyCode);
         var applied = Money.Convert(amount, input.CurrencyCode, currency, settings.CdfPerUsd);
         if (applied <= 0 || applied > balance)
@@ -133,7 +135,7 @@ public sealed class CommerceOperations(ApplicationDbContext db, CommerceWriter w
 
     private static string DocumentCurrency(string code, StoreSettings settings)
     {
-        if (!Money.IsMvpCurrency(code)) throw new CommerceRuleException("Choisissez le CDF ou l'USD.");
+        if (!Money.IsSupportedCurrency(code)) throw new CommerceRuleException("Choisissez une devise prise en charge.");
         if (!Money.AvailableCurrencies(settings).Contains(code))
             throw new CommerceRuleException("Configurez le taux CDF/USD pour enregistrer dans cette devise.");
         return code;
@@ -209,7 +211,7 @@ public sealed class CommerceOperations(ApplicationDbContext db, CommerceWriter w
         decimal applied, string? method, DateTime now, string? actorUserId) => new()
     {
         BoutiqueId = shop, CurrencyCode = currency, Amount = amount, AppliedCurrencyCode = appliedCurrency, AppliedAmount = applied,
-        Method = PaymentMeans.Validate(method, settings), CdfPerUsd = settings.CdfPerUsd, RecordedAt = now, CreatedByUserId = actorUserId
+        Method = PaymentMeans.Validate(method, settings), CdfPerUsd = Money.UsesCdfUsd(settings) ? settings.CdfPerUsd : null, RecordedAt = now, CreatedByUserId = actorUserId
     };
 
     private async Task<(string, string, decimal)> SaleBalanceAsync(int shop, int? id)

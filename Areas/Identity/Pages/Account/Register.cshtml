@@ -23,16 +23,29 @@
                     <input asp-for="Input.StoreName" class="form-control" autocomplete="organization" required />
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="Input.PrimaryCurrencyCode" class="form-label">@L.T("Devise du catalogue", "Catalog currency")</label>
-                    <select asp-for="Input.PrimaryCurrencyCode" class="form-select">
-                        <option value="CDF">@L.T("Franc congolais (CDF)", "Congolese franc (CDF)")</option>
-                        <option value="USD">@L.T("Dollar américain (USD)", "US dollar (USD)")</option>
+                    <label asp-for="Input.CountryCode" class="form-label">@L.T("Pays de l’entreprise", "Business country")</label>
+                    <select asp-for="Input.CountryCode" class="form-select" data-country-select>
+                        @foreach (var country in AfricanCountryCatalog.All)
+                        {
+                            <option value="@country.Code" data-dial="@country.CallingCode" data-currency="@country.CurrencyCode">@(L.IsEnglish ? country.NameEn : country.NameFr)</option>
+                        }
                     </select>
-                    <div class="form-text">@L.T("Choisissez la devise de vos prix habituels.", "Pick the currency of your usual prices.")</div>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.PrimaryCurrencyCode" class="form-label">@L.T("Devise du catalogue", "Catalog currency")</label>
+                    <select asp-for="Input.PrimaryCurrencyCode" class="form-select" data-country-currency required>
+                        <option value="">@L.T("Choisir une devise", "Choose a currency")</option>
+                        @foreach (var currency in CountryProfileCatalog.AllCurrencies.Where(c => Money.IsSupportedCurrency(c.Code)).OrderBy(c => c.Code))
+                        {
+                            <option value="@currency.Code">@currency.Code — @(L.IsEnglish ? currency.NameEn : currency.NameFr)</option>
+                        }
+                    </select>
+                    <div class="form-text">@L.T("La devise du pays est proposée si elle est disponible ; vous pouvez en choisir une autre.", "The country's currency is suggested when available; you can choose another.")</div>
+                    <div class="form-text" data-currency-unavailable hidden>@L.T("La devise locale à trois décimales n’est pas encore disponible. Choisissez une autre devise pour le catalogue.", "The local three-decimal currency is not yet available. Choose another catalogue currency.")</div>
                 </div>
                 <div class="col-md-6">
                     <label asp-for="Input.PhoneNumber" class="form-label">@L.T("Téléphone", "Phone") <small class="text-slate">@L.T("(facultatif)", "(optional)")</small></label>
-                    <input asp-for="Input.PhoneNumber" type="tel" class="form-control" autocomplete="tel" placeholder="+243" />
+                    <input asp-for="Input.PhoneNumber" type="tel" class="form-control" autocomplete="tel" placeholder="+243" data-country-phone />
                 </div>
                 <div class="col-12">
                     <label asp-for="Input.Email" class="form-label">@L.T("Adresse e-mail", "Email address")</label>
@@ -57,3 +70,5 @@
         </p>
     </div>
 </div>
+
+@section Scripts { <script src="~/js/country-defaults.js" asp-append-version="true"></script> }

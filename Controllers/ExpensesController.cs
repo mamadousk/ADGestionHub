@@ -100,13 +100,13 @@ public sealed class ExpensesController(ApplicationDbContext db, IBoutiqueService
                     }
                     else
                     {
-                        if (!Money.IsMvpCurrency(currency) || !Money.AvailableCurrencies(settings).Contains(currency))
+                        if (!Money.IsSupportedCurrency(currency) || !Money.AvailableCurrencies(settings).Contains(currency))
                             throw new CommerceRuleException("Choisissez une devise configurée pour votre entreprise.");
                         var info = CountryProfileCatalog.GetCurrency(currency);
                         row = new Expense
                         {
                             BoutiqueId = shop, CurrencyCode = currency, CurrencySymbol = info.Symbol, CurrencyDecimals = info.Decimals,
-                            CdfPerUsd = settings.CdfPerUsd, UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? ""
+                            CdfPerUsd = Money.UsesCdfUsd(settings) ? settings.CdfPerUsd : null, UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? ""
                         };
                         db.Expenses.Add(row);
                     }
