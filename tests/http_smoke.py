@@ -608,15 +608,16 @@ def run(base, db_file, superadmin):
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
     # One clear promise, one rotating verb, and two actions: free account + tour.
-    assert '<h1 id="hero-title">Le logiciel qui dit' in text and 'Voyez le logiciel travailler, pour de vrai.' in text
+    assert '<h1 id="hero-title">Votre activité, en clair :' in text and 'Voyez votre gestion prendre vie.' in text
     assert 'data-hero-rotator' in text and 'combien vous encaissez.' in text
     assert 'Une vente, quatre écrans.' not in text and 'Voir la démo' not in text
-    # The product tour is interactive, not a silent film nor a screenshot gallery.
+    # The narrated video complements the interactive product tour.
     assert 'pro-tour' in text and 'data-tour' in text and 'pro-tour-tabs' not in text
     assert 'data-tour-panel="0"' in text and 'data-tour-panel="3"' in text
     assert 'data-tour-product' in text and 'data-tour-pay="deposit"' in text
     assert 'pro-tour-voice' in text and 'data-tour-play' in text
-    assert '<video id="demo-video"' not in text and 'marketing-demo-grid' not in text
+    assert '<video id="demo-video"' in text and '/media/decouverte.mp4' in text
+    assert 'Vidéo commentée en français' in text and 'id="video-demo"' in text
     assert 'Bénéfices pour votre PME' not in text and 'Pourquoi AD Gestion Hub' in text
     assert 'Petits commerces' in text and 'PME & distributeurs' in text
     assert 'non normalisés DGI' in text and 'Données fictives' in text
@@ -630,6 +631,8 @@ def run(base, db_file, superadmin):
     assert 'marketing-reading-progress' in text
     assert 'data-landing-reveal' in text and 'data-landing-stagger' in text and 'data-landing-draw' in text
     assert 'Aperçu illustratif · Données fictives' in text
+    assert 'Aperçus réels · Données fictives' in text
+    assert 'pro-workflow-grid' in text and 'Une vente, quatre écrans qui se répondent.' in text
     assert 'href="/favicon.ico' in text and 'href="/images/brand/mark.png' in text
     for section in ('benefices', 'demo', 'fonctionnalites', 'tarifs'):
         assert f'id="{section}"' in text and f'href="#{section}"' in text, section

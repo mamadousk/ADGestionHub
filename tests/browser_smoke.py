@@ -277,11 +277,13 @@ def run_browser(base, cookies, product, second_product, server_pdf):
                 assert visitor.goto(base + '/').ok
 
             expect(visitor.locator('#hero-title')).to_contain_text(
-                'Le logiciel qui dit combien vous encaissez.')
-            preview = visitor.locator('.marketing-preview')
-            expect(preview.locator('figcaption')).to_have_text('Aperçu illustratif · Données fictives')
+                'Votre activité, en clair : combien vous encaissez.')
+            preview = visitor.locator('.pro-hero-visual > .marketing-preview:not(.pro-command)')
+            expect(preview.locator('figcaption')).to_have_text('Aperçus réels · Données fictives')
             expect(preview.locator('figcaption').get_by_role('button')).to_have_count(0)
-            command = preview.locator('.pro-command')
+            command = visitor.locator('.pro-hero-visual > .pro-command')
+            expect(command.locator('figcaption')).to_have_text('Aperçu illustratif · Données fictives')
+            expect(visitor.locator('.pro-workflow-step')).to_have_count(4)
             expect(command).to_be_visible()
             expect(command.locator('.pro-command-toast')).to_be_visible()
             assert_landing_entrances(visitor)

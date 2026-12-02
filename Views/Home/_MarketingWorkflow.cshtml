@@ -1,0 +1,44 @@
+@{
+    var shots = new[]
+    {
+        (Image: "vente", Number: "01",
+            Title: L.T("Vendre", "Sell"),
+            Text: L.T("Le panier, l’acompte et le reste dû sur un seul écran.", "The basket, deposit and balance due on one screen."),
+            Alt: L.T("Écran de caisse : panier, règlement et reste dû.", "Till screen: basket, payment and balance due.")),
+        (Image: "stock", Number: "02",
+            Title: L.T("Stocker", "Stock"),
+            Text: L.T("La sortie de stock est écrite avec la vente.", "The stock-out is written with the sale."),
+            Alt: L.T("Écran de stock : quantités et seuils d’alerte.", "Stock screen: quantities and alert thresholds.")),
+        (Image: "creances", Number: "03",
+            Title: L.T("Encaisser", "Collect"),
+            Text: L.T("Chaque acompte et chaque solde restent visibles.", "Every deposit and balance stays visible."),
+            Alt: L.T("Écran des créances : soldes et règlements par client.", "Receivables screen: balances and payments per customer.")),
+        (Image: "tableau-de-bord", Number: "04",
+            Title: L.T("Piloter", "Steer"),
+            Text: L.T("Les chiffres du jour se recalculent d’eux-mêmes.", "Today’s figures recalculate themselves."),
+            Alt: L.T("Tableau de bord : ventes, encaissements et alertes.", "Dashboard: sales, collections and alerts."))
+    };
+}
+<section id="apercu" class="marketing-section pro-workflow" aria-labelledby="workflow-title">
+    <div class="marketing-section-heading pro-workflow-heading" data-landing-reveal>
+        <p class="section-eyebrow">@L.T("Le produit, écran par écran", "The product, screen by screen")</p>
+        <h2 id="workflow-title">@L.T("Une vente, quatre écrans qui se répondent.", "One sale, four screens that answer each other.")</h2>
+        <p>@L.T("Voici le vrai parcours dans AD Gestion Hub : du panier au tableau de bord, sans double saisie.", "Here is the real journey in AD Gestion Hub: from the basket to the dashboard, with no double entry.")</p>
+    </div>
+    <ol class="pro-workflow-grid list-unstyled" data-landing-stagger>
+        @foreach (var shot in shots)
+        {
+            <li class="pro-workflow-step">
+                <div class="pro-workflow-copy">
+                    <span class="pro-workflow-number num">@shot.Number</span>
+                    <h3>@shot.Title</h3>
+                    <p>@shot.Text</p>
+                </div>
+                <figure class="pro-workflow-screen">
+                    <img src="@Url.Content($"~/images/demo/{shot.Image}.webp")" asp-append-version="true" width="1160" height="860"
+                         alt="@shot.Alt" loading="lazy" decoding="async" />
+                </figure>
+            </li>
+        }
+    </ol>
+</section>
