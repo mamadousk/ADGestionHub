@@ -68,7 +68,8 @@
                 <div class="mb-3"><label asp-for="PrimaryCurrencyCode" class="form-label">@L.T("Devise du catalogue", "Catalogue currency")</label>
                     @if (locked)
                     {
-                        <input asp-for="PrimaryCurrencyCode" class="form-control" readonly />
+                        <input type="hidden" asp-for="PrimaryCurrencyCode" />
+                        <input class="form-control" value="@AfricanCountryCatalog.CurrencyLabel(Model.PrimaryCurrencyCode, L.IsEnglish)" readonly aria-label="@L.T("Devise du catalogue", "Catalogue currency")" />
                         <div class="form-text">@L.T("Verrouillée après votre premier produit ou votre première opération pour ne pas relibeller les montants.", "Locked after your first product or first transaction so amounts are not relabelled.")</div>
                     }
                     else
@@ -77,7 +78,7 @@
                             <option value="">@L.T("Choisir une devise", "Choose a currency")</option>
                             @foreach (var currency in CountryProfileCatalog.AllCurrencies.Where(c => Money.IsSupportedCurrency(c.Code)).OrderBy(c => c.Code))
                             {
-                                <option value="@currency.Code">@currency.Code — @(L.IsEnglish ? currency.NameEn : currency.NameFr)</option>
+                                <option value="@currency.Code">@AfricanCountryCatalog.CurrencyLabel(currency.Code, L.IsEnglish)</option>
                             }
                         </select>
                         <div class="form-text" data-currency-unavailable hidden>@L.T("La devise locale à trois décimales n’est pas encore disponible. Choisissez une autre devise pour le catalogue.", "The local three-decimal currency is not yet available. Choose another catalogue currency.")</div>

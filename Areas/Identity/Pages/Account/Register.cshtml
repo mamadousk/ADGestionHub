@@ -24,7 +24,7 @@
                 </div>
                 <div class="col-md-6">
                     <label asp-for="Input.CountryCode" class="form-label">@L.T("Pays de l’entreprise", "Business country")</label>
-                    <select asp-for="Input.CountryCode" class="form-select" data-country-select>
+                    <select asp-for="Input.CountryCode" class="form-select" data-country-select data-flag-base="@Url.Content("~/images/flags/")">
                         @foreach (var country in AfricanCountryCatalog.All)
                         {
                             <option value="@country.Code" data-dial="@country.CallingCode" data-currency="@country.CurrencyCode">@(L.IsEnglish ? country.NameEn : country.NameFr)</option>
@@ -37,7 +37,7 @@
                         <option value="">@L.T("Choisir une devise", "Choose a currency")</option>
                         @foreach (var currency in CountryProfileCatalog.AllCurrencies.Where(c => Money.IsSupportedCurrency(c.Code)).OrderBy(c => c.Code))
                         {
-                            <option value="@currency.Code">@currency.Code — @(L.IsEnglish ? currency.NameEn : currency.NameFr)</option>
+                            <option value="@currency.Code">@AfricanCountryCatalog.CurrencyLabel(currency.Code, L.IsEnglish)</option>
                         }
                     </select>
                     <div class="form-text">@L.T("La devise du pays est proposée si elle est disponible ; vous pouvez en choisir une autre.", "The country's currency is suggested when available; you can choose another.")</div>
@@ -71,4 +71,4 @@
     </div>
 </div>
 
-@section Scripts { <script src="~/js/country-defaults.js" asp-append-version="true"></script> }
+@section Scripts { <script src="~/js/country-defaults.js" asp-append-version="true"></script> <script src="~/js/country-flags.js" asp-append-version="true"></script> }

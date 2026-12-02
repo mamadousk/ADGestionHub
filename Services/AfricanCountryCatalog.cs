@@ -68,4 +68,15 @@ public static class AfricanCountryCatalog
     public static IReadOnlyList<AfricanCountry> All => Entries;
     public static AfricanCountry? Find(string? code) => Entries.FirstOrDefault(country =>
         string.Equals(country.Code, code?.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    // A currency can be shared by several countries; keep one option per currency code.
+    public static string CurrencyLabel(string code, bool isEnglish)
+    {
+        var countries = Entries.Where(country => string.Equals(country.CurrencyCode, code, StringComparison.OrdinalIgnoreCase))
+            .Select(country => isEnglish ? country.NameEn : country.NameFr).ToArray();
+        if (countries.Length > 0) return $"{string.Join(", ", countries)} — {code}";
+        var currency = CountryProfileCatalog.AllCurrencies.FirstOrDefault(item =>
+            string.Equals(item.Code, code, StringComparison.OrdinalIgnoreCase));
+        return currency is null ? code : (isEnglish ? currency.NameEn : currency.NameFr);
+    }
 }

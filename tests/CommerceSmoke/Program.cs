@@ -51,6 +51,10 @@ try
     Check(AfricanCountryCatalog.Find("sn") is { CallingCode: "+221", CurrencyCode: "XOF", CurrencyDecimals: 0 }, "profil de référence Sénégal");
     Check(AfricanCountryCatalog.Find("ke") is { CallingCode: "+254", CurrencyCode: "KES" }, "profil de référence Kenya");
     Check(AfricanCountryCatalog.Find("ZZ") is null, "pays inconnu refusé");
+    var xofLabel = AfricanCountryCatalog.CurrencyLabel("XOF", false);
+    Check(xofLabel.Contains("Côte d’Ivoire") && xofLabel.Contains("Sénégal") && xofLabel.EndsWith("— XOF"), "devise partagée et pays associés");
+    Check(AfricanCountryCatalog.CurrencyLabel("KES", true).Contains("Kenya") && AfricanCountryCatalog.CurrencyLabel("KES", true).EndsWith("— KES"), "nom du pays en anglais");
+    Check(AfricanCountryCatalog.CurrencyLabel("USD", false).Contains("USD"), "devise internationale sans pays africain associé");
 
     VerifyPopupHtml();
     VerifyStaffAccess();
