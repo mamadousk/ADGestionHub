@@ -4001,3 +4001,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 767.98px) {
     .pro-workflow-grid { grid-template-columns:1fr; }
 }
+
+/* A restrained product preview and direct navigation within the narrated film. */
+.pro-product-preview { margin:0; padding:.55rem; border:1px solid #e3e1e4; border-radius:14px; background:#fff; box-shadow:0 12px 28px rgba(47,48,53,.08); }
+.pro-product-preview a { display:block; border-radius:8px; overflow:hidden; }
+.pro-product-preview img { display:block; width:100%; height:auto; }
+.pro-product-preview figcaption { padding:.6rem .25rem .1rem; color:#585a63; font-size:.78rem; }
+.marketing-film-hint { color:#585a63; font-size:.9rem; margin:0 0 .8rem; }
+.marketing-film-chapters > li { padding:0; }
+.marketing-chapter { display:flex; align-items:flex-start; gap:.75rem; width:100%; height:100%; padding:1rem; text-align:left; color:inherit; background:#fff; border:1px solid #e3e1e4; border-radius:12px; cursor:pointer; transition:border-color .15s, background-color .15s; }
+.marketing-chapter:hover, .marketing-chapter:focus-visible { border-color:#c35a28; background:#fdf8f5; }
+.marketing-chapter-time { flex:none; color:#9e3e14; font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:700; }
+.marketing-chapter strong, .marketing-chapter small { display:block; }
+.marketing-chapter strong { font-size:.94rem; }
+.marketing-chapter small { margin-top:.35rem; color:#585a63; font-size:.82rem; line-height:1.5; }
+@media (prefers-reduced-motion: no-preference) {
+    .pro-product-preview img { transition:transform .2s ease; }
+    .pro-product-preview a:hover img, .pro-product-preview a:focus-visible img { transform:scale(1.015); }
+}

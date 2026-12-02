@@ -608,16 +608,14 @@ def run(base, db_file, superadmin):
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
     # One clear promise, one rotating verb, and two actions: free account + tour.
-    assert '<h1 id="hero-title">Votre activité, en clair :' in text and 'Voyez votre gestion prendre vie.' in text
+    assert '<h1 id="hero-title">Votre activité, en clair :' in text and 'Voyez AD Gestion Hub en action.' in text
     assert 'data-hero-rotator' in text and 'combien vous encaissez.' in text
     assert 'Une vente, quatre écrans.' not in text and 'Voir la démo' not in text
-    # The narrated video complements the interactive product tour.
-    assert 'pro-tour' in text and 'data-tour' in text and 'pro-tour-tabs' not in text
-    assert 'data-tour-panel="0"' in text and 'data-tour-panel="3"' in text
-    assert 'data-tour-product' in text and 'data-tour-pay="deposit"' in text
-    assert 'pro-tour-voice' in text and 'data-tour-play' in text
-    assert '<video id="demo-video"' in text and '/media/decouverte.mp4' in text
-    assert 'Vidéo commentée en français' in text and 'id="video-demo"' in text
+    # Only the narrated video is shown; its chapters provide direct access.
+    assert text.count('<video id="demo-video"') == 1 and '/media/decouverte.mp4' in text
+    assert 'Vidéo commentée en français' in text and 'id="demo"' in text
+    assert 'data-film-seek="8"' in text and 'data-film-seek="15"' in text
+    assert 'data-tour' not in text and 'pro-workflow-grid' not in text
     assert 'Bénéfices pour votre PME' not in text and 'Pourquoi AD Gestion Hub' in text
     assert 'Petits commerces' in text and 'PME & distributeurs' in text
     assert 'non normalisés DGI' in text and 'Données fictives' in text
@@ -626,13 +624,10 @@ def run(base, db_file, superadmin):
     assert '2 mois offerts' in text and 'data-billing-option="yearly"' in text
     assert 'Comparer les fonctionnalités' in text and 'saasify-compare-table' in text
     assert '9 $' in text and '90 $' in text and '19 $' in text and '190 $' in text
-    assert 'pro-command' in text and 'pro-command-kpi' in text and 'pro-command-toast' in text
-    assert '/js/marketing-motion.js' in text and '/js/marketing-tour.js' in text
+    assert '/js/marketing-motion.js' in text and '/js/marketing-tour.js' not in text
     assert 'marketing-reading-progress' in text
-    assert 'data-landing-reveal' in text and 'data-landing-stagger' in text and 'data-landing-draw' in text
-    assert 'Aperçu illustratif · Données fictives' in text
-    assert 'Aperçus réels · Données fictives' in text
-    assert 'pro-workflow-grid' in text and 'Une vente, quatre écrans qui se répondent.' in text
+    assert 'data-landing-reveal' in text and 'data-landing-stagger' in text
+    assert 'Aperçu du tableau de bord · Données fictives' in text
     assert 'href="/favicon.ico' in text and 'href="/images/brand/mark.png' in text
     for section in ('benefices', 'demo', 'fonctionnalites', 'tarifs'):
         assert f'id="{section}"' in text and f'href="#{section}"' in text, section
@@ -645,10 +640,6 @@ def run(base, db_file, superadmin):
         final, image, mime = public.request(asset)
         assert final == asset and mime == 'image/webp' and not public.last_disposition, asset
         assert image[:4] == b'RIFF' and image[8:12] == b'WEBP' and len(image) < 150 * 1024, asset
-    # The interactive tour script and the optional brand assets are local.
-    path, script, mime = public.request('/js/marketing-tour.js')
-    assert path == '/js/marketing-tour.js' and public.last_status == 200
-    assert b'SpeechSynthesisUtterance' in script and b'data-tour-product' in script
     for doc in ('CGU', 'MentionsLegales', 'Confidentialite', 'Cookies'):
         path, html, _ = public.request(f'/Infos/{doc}')
         text = small_text(html)
