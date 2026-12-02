@@ -107,20 +107,34 @@
         if (words.length < 2) return;
         let index = 0;
         let timer = 0;
+        let swapTimer = 0;
+        let enterTimer = 0;
 
         function swap() {
+            if (reducedMotion.matches) return;
             index = (index + 1) % words.length;
             target.classList.add("is-leaving");
-            window.setTimeout(function () {
+            swapTimer = window.setTimeout(function () {
                 target.textContent = words[index];
                 target.classList.remove("is-leaving");
                 target.classList.add("is-entering");
-                window.setTimeout(function () { target.classList.remove("is-entering"); }, 380);
+                enterTimer = window.setTimeout(function () { target.classList.remove("is-entering"); }, 380);
             }, 260);
         }
 
-        function start() { timer = window.setInterval(swap, 3400); }
-        function stop() { window.clearInterval(timer); timer = 0; }
+        function start() {
+            if (timer || reducedMotion.matches) return;
+            timer = window.setInterval(swap, 3400);
+        }
+        function stop() {
+            window.clearInterval(timer);
+            window.clearTimeout(swapTimer);
+            window.clearTimeout(enterTimer);
+            timer = 0;
+            swapTimer = 0;
+            enterTimer = 0;
+            target.classList.remove("is-leaving", "is-entering");
+        }
 
         // Pause while the tab is hidden or the hero is off screen.
         document.addEventListener("visibilitychange", function () { document.hidden ? stop() : (!timer && start()); });

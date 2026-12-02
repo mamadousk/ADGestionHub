@@ -1,0 +1,77 @@
+@{
+    // Hero illustration drawn in HTML/CSS: it stays sharp, responsive and honest.
+    // Every figure belongs to the same fictional shop used across the tour.
+    var bars = new[] { 34, 48, 42, 64, 58, 78, 72, 92, 84, 100 };
+}
+<figure class="pro-command marketing-preview" data-landing-reveal aria-label="@L.T("Aperçu du tableau de bord : ventes, encaissements, créances et alerte de stock.", "Dashboard preview: sales, collections, receivables and a stock alert.")">
+    <div class="pro-command-top">
+        <span class="pro-command-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="pro-command-shop">@LucideIcons.Svg("store", 14) Comptoir Démo</span>
+        <span class="pro-command-live"><span aria-hidden="true"></span>@L.T("Aperçu", "Preview")</span>
+    </div>
+    <div class="pro-command-body">
+        <div class="pro-command-heading">
+            <div>
+                <span>@L.T("Tableau de bord", "Dashboard")</span>
+                <strong>@L.T("Bonjour, voici votre journée.", "Hello, here is your day.")</strong>
+            </div>
+            <span class="pro-command-period">@LucideIcons.Svg("calendar", 13) @L.T("Aujourd’hui", "Today")</span>
+        </div>
+        <div class="pro-command-kpis" data-landing-stagger>
+            <div class="pro-command-kpi">
+                <span class="pro-command-kpi-label">@LucideIcons.Svg("receipt", 14) @L.T("Ventes", "Sales")</span>
+                <strong class="num">244 000 <small>CDF</small></strong>
+                <span class="pro-command-delta">@LucideIcons.Svg("trending-up", 12) @L.T("3 ventes", "3 sales")</span>
+            </div>
+            <div class="pro-command-kpi">
+                <span class="pro-command-kpi-label">@LucideIcons.Svg("wallet", 14) @L.T("Encaissé", "Collected")</span>
+                <strong class="num">214 000 <small>CDF</small></strong>
+                <span class="pro-command-delta">@L.T("2 règlements", "2 payments")</span>
+            </div>
+            <div class="pro-command-kpi pro-command-kpi--due">
+                <span class="pro-command-kpi-label">@LucideIcons.Svg("clock", 14) @L.T("À recevoir", "Due")</span>
+                <strong class="num">30 000 <small>CDF</small></strong>
+                <span class="pro-command-delta">@L.T("1 client", "1 customer")</span>
+            </div>
+        </div>
+        <div class="pro-command-grid">
+            <div class="pro-command-chart">
+                <div class="pro-command-chart-head">
+                    <span>@L.T("Activité de la semaine", "This week")</span>
+                    <strong class="num">+18%</strong>
+                </div>
+                <div class="pro-command-bars" aria-hidden="true">
+                    @for (var i = 0; i < bars.Length; i++)
+                    {
+                        <span style="--bar:@(bars[i]%);--bar-index:@i"></span>
+                    }
+                </div>
+                <div class="pro-command-days" aria-hidden="true">
+                    <span>@L.T("L", "M")</span><span>@L.T("M", "T")</span><span>@L.T("M", "W")</span><span>@L.T("J", "T")</span><span>@L.T("V", "F")</span><span>@L.T("S", "S")</span><span>@L.T("D", "S")</span><span>@L.T("L", "M")</span><span>@L.T("M", "T")</span><span>@L.T("M", "W")</span>
+                </div>
+            </div>
+            <div class="pro-command-side">
+                <div class="pro-command-alert">
+                    <span class="pro-command-alert-icon">@LucideIcons.Svg("package", 16)</span>
+                    <span>
+                        <strong>@L.T("Stock à surveiller", "Stock to watch")</strong>
+                        <small>@L.T("Riz 25 kg · 10 restants", "Rice 25 kg · 10 left")</small>
+                    </span>
+                    <span class="pro-command-stock-bar" aria-hidden="true"><i></i></span>
+                </div>
+                <div class="pro-command-payment">
+                    <span class="pro-command-payment-icon">@LucideIcons.Svg("check", 15)</span>
+                    <span>
+                        <strong>@L.T("Règlement reçu", "Payment received")</strong>
+                        <small class="num">18 000 CDF · Mobile Money</small>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="pro-command-toast" aria-hidden="true">
+        <span>@LucideIcons.Svg("circle-check", 18)</span>
+        <span><strong>@L.T("Vente enregistrée", "Sale recorded")</strong><small>@L.T("Stock et créances mis à jour", "Stock and receivables updated")</small></span>
+    </div>
+    <figcaption class="pro-command-caption">@L.T("Aperçu illustratif · Données fictives", "Illustrative preview · Sample data")</figcaption>
+</figure>

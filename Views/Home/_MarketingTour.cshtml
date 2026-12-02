@@ -1,0 +1,300 @@
+@{
+    var steps = new[]
+    {
+        (Id: "vendre", Number: "01",
+            Tab: L.T("Vendre", "Sell"),
+            Title: L.T("Encaissez sans ressaisie", "Check out without re-entry"),
+            Text: L.T("Le panier, l’acompte et le reste dû tiennent sur le même écran. La vente confirmée alimente le stock et les créances.", "The basket, deposit and balance due live on one screen. A confirmed sale updates stock and receivables."),
+            Narration: L.T("Bienvenue dans AD Gestion Hub. Encaissez une vente en quelques secondes : choisissez les articles, puis un règlement comptant, un acompte ou un crédit. Le stock et les créances suivent automatiquement.", "Welcome to AD Gestion Hub. Ring up a sale in seconds: pick the items, then take full payment, a deposit or store credit. Stock and receivables update automatically."),
+            Action: L.T("Confirmer la vente", "Confirm the sale")),
+        (Id: "stocker", Number: "02",
+            Tab: L.T("Stocker", "Stock"),
+            Title: L.T("Le stock se met à jour seul", "Stock updates itself"),
+            Text: L.T("La sortie est écrite avec la vente. Les seuils d’alerte indiquent quoi recommander avant la rupture.", "The stock-out is written with the sale. Alert thresholds show what to reorder before a stockout."),
+            Narration: L.T("Chaque vente met le stock à jour en temps réel. Les seuils d’alerte signalent les articles à réapprovisionner avant la rupture, sans inventaire permanent.", "Every sale updates stock in real time. Alert thresholds flag what to reorder before a stockout, with no endless inventory counts."),
+            Action: L.T("Voir les créances", "View receivables")),
+        (Id: "encaisser", Number: "03",
+            Tab: L.T("Encaisser", "Collect"),
+            Title: L.T("Chaque solde reste visible", "Every balance stays visible"),
+            Text: L.T("Acompte, versements et reste dû sont suivis par client et par vente, en CDF comme en USD.", "Deposits, payments and balances are tracked per customer and sale, in CDF and USD."),
+            Narration: L.T("Les créances restent lisibles, client par client. Enregistrez un acompte, suivez le solde et relancez au bon moment, en francs congolais comme en dollars.", "Receivables stay clear, customer by customer. Record a deposit, follow the balance and follow up at the right time, in Congolese francs or dollars."),
+            Action: L.T("Encaisser 30 000 CDF", "Collect 30,000 CDF")),
+        (Id: "piloter", Number: "04",
+            Tab: L.T("Piloter", "Steer"),
+            Title: L.T("Les chiffres du jour, sans tableur", "Today’s figures, no spreadsheet"),
+            Text: L.T("Ventes, encaissements, dépenses et marge par période et par devise. Exports PDF, Excel et CSV.", "Sales, collections, expenses and margin by period and currency. PDF, Excel and CSV exports."),
+            Narration: L.T("Enfin, pilotez l’activité : chiffre d’affaires, encaissements, dépenses et marge, par période et par devise. Exportez en PDF, Excel ou CSV. AD Gestion Hub, la gestion commerciale des PME ambitieuses.", "Finally, steer the business: revenue, collections, expenses and margin, by period and currency. Export to PDF, Excel or CSV. AD Gestion Hub, business management for ambitious SMEs."),
+            Action: L.T("Créer mon compte gratuit", "Create my free account"))
+    };
+}
+<section id="demo" class="marketing-section pro-tour" aria-labelledby="demo-title" data-tour data-tour-state="idle" data-tour-step="0"
+         data-tour-lang="@(L.IsEnglish ? "en" : "fr")"
+         data-tour-label-play='@L.T("Lancer la visite", "Play the tour")'
+         data-tour-label-pause='@L.T("Mettre en pause", "Pause")'
+         data-tour-label-resume='@L.T("Reprendre la visite", "Resume the tour")'
+         data-tour-label-replay='@L.T("Rejouer la visite", "Replay the tour")'
+         data-tour-label-item='@L.T("article", "item")'
+         data-tour-label-items='@L.T("articles", "items")'>
+    <div class="marketing-section-heading pro-tour-heading" data-landing-reveal>
+        <p class="section-eyebrow">@L.T("Visite guidée · Sans inscription", "Guided tour · No sign-up")</p>
+        <h2 id="demo-title">@L.T("Voyez le logiciel travailler, pour de vrai.", "See the software really work.")</h2>
+        <p>@L.T("Une vente, son stock, sa créance puis les chiffres du jour. Lancez la visite commentée ou cliquez vous-même dans les écrans : tout est interactif, sur données fictives.", "A sale, its stock, its receivable, then the day’s figures. Play the narrated tour or click through the screens yourself: everything is interactive, on sample data.")</p>
+    </div>
+
+    <div class="pro-tour-shell" data-tour-shell data-landing-reveal>
+        <div class="pro-tour-toolbar">
+            <div class="pro-tour-toolbar-main">
+                <span class="pro-tour-live"><i></i>@L.T("Démonstration interactive", "Interactive demo")</span>
+                <span class="pro-tour-data">@L.T("Données fictives · Aucun compte requis", "Sample data · No account needed")</span>
+            </div>
+            <div class="pro-tour-tools">
+                <button type="button" class="pro-tour-tool" data-tour-voice aria-pressed="true" title="@L.T("Activer ou couper la voix off", "Turn narration on or off")">
+                    @LucideIcons.Svg("volume-2", 17, "pro-tour-voice-on")
+                    @LucideIcons.Svg("volume-x", 17, "pro-tour-voice-off")
+                    <span>@L.T("Voix off", "Narration")</span>
+                </button>
+                <button type="button" class="pro-tour-tool" data-tour-restart title="@L.T("Recommencer la visite", "Restart the tour")">
+                    @LucideIcons.Svg("rotate-ccw", 16)
+                    <span>@L.T("Rejouer", "Replay")</span>
+                </button>
+                <button type="button" class="pro-tour-tool pro-tour-tool--icon" data-tour-fullscreen title="@L.T("Plein écran", "Full screen")" aria-label="@L.T("Afficher la démonstration en plein écran", "Show the demo full screen")">
+                    @LucideIcons.Svg("scan-line", 17)
+                </button>
+            </div>
+        </div>
+
+        <div class="pro-tour-stage">
+            <div class="pro-tour-rail" role="tablist" aria-label="@L.T("Étapes de la visite", "Tour steps")" data-tour-tabs>
+                @for (var i = 0; i < steps.Length; i++)
+                {
+                    var step = steps[i];
+                    <button type="button" class="pro-tour-tab @(i == 0 ? "is-active" : "")" id="tour-tab-@step.Id"
+                            role="tab" aria-selected="@(i == 0 ? "true" : "false")" aria-controls="tour-panel-@step.Id"
+                            tabindex="@(i == 0 ? "0" : "-1")" data-tour-tab="@i">
+                        <span class="pro-tour-tab-index num">@step.Number</span>
+                        <span class="pro-tour-tab-copy">
+                            <strong>@step.Tab</strong>
+                            <small>@step.Title</small>
+                        </span>
+                        <span class="pro-tour-tab-state" aria-hidden="true">@LucideIcons.Svg("check", 14)</span>
+                    </button>
+                }
+                <div class="pro-tour-rail-note">
+                    @LucideIcons.Svg("mouse-pointer-2", 15)
+                    <span>@L.T("Cliquez dans l’écran ou laissez-vous guider.", "Click inside the screen or let the tour guide you.")</span>
+                </div>
+            </div>
+
+            <div class="pro-tour-viewport" data-tour-viewport>
+                <div class="pro-tour-browser">
+                    <span class="pro-tour-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="pro-tour-browser-url">@LucideIcons.Svg("lock", 11) app.adgestionhub.cd <span data-tour-path>/ventes/nouvelle</span></span>
+                    <span class="pro-tour-browser-badge">@L.T("Démo", "Demo")</span>
+                </div>
+
+                <div class="pro-tour-panels">
+                    <!-- 01 · CAISSE -->
+                    <section class="pro-tour-panel pro-pos is-active" id="tour-panel-vendre" role="tabpanel" aria-labelledby="tour-tab-vendre" data-tour-panel="0" data-tour-path="/ventes/nouvelle"
+                          data-tour-narration="@steps[0].Narration">
+                        <div class="pro-pos-main">
+                            <div class="pro-screen-heading">
+                                <div><span class="pro-screen-eyebrow">@L.T("Caisse", "Till")</span><h3>@L.T("Nouvelle vente", "New sale")</h3></div>
+                                <span class="pro-screen-pill">@LucideIcons.Svg("scan-line", 13) @L.T("Recherche F2", "Search F2")</span>
+                            </div>
+                            <div class="pro-pos-search">@LucideIcons.Svg("search", 14) <span>@L.T("Rechercher un produit ou une référence…", "Search a product or reference…")</span><kbd>F2</kbd></div>
+                            <div class="pro-pos-products" data-landing-stagger>
+                                <button type="button" class="pro-pos-product" data-tour-product data-product="riz" aria-pressed="false">
+                                    <span class="pro-pos-product-icon">@LucideIcons.Svg("package", 20)</span>
+                                    <strong>Riz 25 kg</strong>
+                                    <small class="num">24 000 CDF</small>
+                                    <span class="pro-pos-stock is-low">@L.T("12 en stock", "12 in stock")</span>
+                                    <span class="pro-pos-add" aria-hidden="true">@LucideIcons.Svg("plus", 15)</span>
+                                </button>
+                                <button type="button" class="pro-pos-product" data-tour-product data-product="huile" aria-pressed="false">
+                                    <span class="pro-pos-product-icon">@LucideIcons.Svg("package", 20)</span>
+                                    <strong>@L.T("Huile 5 L", "Oil 5 L")</strong>
+                                    <small class="num">22 500 CDF</small>
+                                    <span class="pro-pos-stock">@L.T("24 en stock", "24 in stock")</span>
+                                    <span class="pro-pos-add" aria-hidden="true">@LucideIcons.Svg("plus", 15)</span>
+                                </button>
+                                <button type="button" class="pro-pos-product" data-tour-product data-product="sucre" aria-pressed="false">
+                                    <span class="pro-pos-product-icon">@LucideIcons.Svg("package", 20)</span>
+                                    <strong>@L.T("Sucre 1 kg", "Sugar 1 kg")</strong>
+                                    <small class="num">3 500 CDF</small>
+                                    <span class="pro-pos-stock">@L.T("36 en stock", "36 in stock")</span>
+                                    <span class="pro-pos-add" aria-hidden="true">@LucideIcons.Svg("plus", 15)</span>
+                                </button>
+                            </div>
+                            <p class="pro-screen-hint" data-tour-hint>@LucideIcons.Svg("mouse-pointer-2", 14) @L.T("Touchez un article pour l’ajouter au panier", "Tap an item to add it to the basket")</p>
+                        </div>
+                        <aside class="pro-pos-ticket">
+                            <div class="pro-pos-ticket-head"><strong>@L.T("Panier", "Basket")</strong><span class="num" data-tour-cart-count>2 @L.T("articles", "items")</span></div>
+                            <div class="pro-pos-lines">
+                                <div class="pro-pos-line" data-tour-line="riz">
+                                    <span><strong>Riz 25 kg</strong><small class="num">2 × 24 000 CDF</small></span>
+                                    <span class="pro-pos-qty">
+                                        <button type="button" data-tour-qty="riz" data-tour-delta="-1" aria-label="@L.T("Retirer un Riz 25 kg", "Remove one Rice 25 kg")">−</button>
+                                        <b class="num" data-tour-qty-value="riz">2</b>
+                                        <button type="button" data-tour-qty="riz" data-tour-delta="1" aria-label="@L.T("Ajouter un Riz 25 kg", "Add one Rice 25 kg")">+</button>
+                                    </span>
+                                    <strong class="num" data-tour-line-total="riz">48 000</strong>
+                                </div>
+                                <div class="pro-pos-line" data-tour-line="huile" hidden>
+                                    <span><strong>@L.T("Huile 5 L", "Oil 5 L")</strong><small class="num">1 × 22 500 CDF</small></span>
+                                    <span class="pro-pos-qty">
+                                        <button type="button" data-tour-qty="huile" data-tour-delta="-1" aria-label="@L.T("Retirer un Huile 5 L", "Remove one Oil 5 L")">−</button>
+                                        <b class="num" data-tour-qty-value="huile">1</b>
+                                        <button type="button" data-tour-qty="huile" data-tour-delta="1" aria-label="@L.T("Ajouter un Huile 5 L", "Add one Oil 5 L")">+</button>
+                                    </span>
+                                    <strong class="num" data-tour-line-total="huile">22 500</strong>
+                                </div>
+                                <div class="pro-pos-line" data-tour-line="sucre" hidden>
+                                    <span><strong>@L.T("Sucre 1 kg", "Sugar 1 kg")</strong><small class="num">1 × 3 500 CDF</small></span>
+                                    <span class="pro-pos-qty">
+                                        <button type="button" data-tour-qty="sucre" data-tour-delta="-1" aria-label="@L.T("Retirer un Sucre 1 kg", "Remove one Sugar 1 kg")">−</button>
+                                        <b class="num" data-tour-qty-value="sucre">1</b>
+                                        <button type="button" data-tour-qty="sucre" data-tour-delta="1" aria-label="@L.T("Ajouter un Sucre 1 kg", "Add one Sugar 1 kg")">+</button>
+                                    </span>
+                                    <strong class="num" data-tour-line-total="sucre">3 500</strong>
+                                </div>
+                            </div>
+                            <div class="pro-pos-payment" role="group" aria-label="@L.T("Mode de règlement", "Payment mode")">
+                                <span class="pro-pos-payment-label">@L.T("Règlement", "Payment")</span>
+                                <div>
+                                    <button type="button" data-tour-pay="full">@L.T("Comptant", "Paid")</button>
+                                    <button type="button" class="is-active" data-tour-pay="deposit" aria-pressed="true">@L.T("Acompte", "Deposit")</button>
+                                    <button type="button" data-tour-pay="credit">@L.T("Crédit", "Credit")</button>
+                                </div>
+                            </div>
+                            <dl class="pro-pos-totals">
+                                <div><dt>@L.T("Total", "Total")</dt><dd class="num" data-tour-total>48 000 CDF</dd></div>
+                                <div data-tour-deposit-row><dt>@L.T("Acompte reçu", "Deposit received")</dt><dd class="num">18 000 CDF</dd></div>
+                                <div class="is-due" data-tour-due-row><dt>@L.T("Reste à régler", "Balance due")</dt><dd class="num" data-tour-due>30 000 CDF</dd></div>
+                            </dl>
+                            <button type="button" class="pro-tour-action" data-tour-action="0">
+                                <span>@L.T("Confirmer la vente", "Confirm the sale") · <b class="num" data-tour-action-total>48 000 CDF</b></span>
+                                @LucideIcons.Svg("arrow-right", 17)
+                            </button>
+                            <p class="pro-pos-proof">@LucideIcons.Svg("shield-check", 13) @L.T("Stock et tableau de bord synchronisés", "Stock and dashboard stay in sync")</p>
+                        </aside>
+                    </section>
+
+                    <!-- 02 · STOCK -->
+                    <section class="pro-tour-panel pro-stock" id="tour-panel-stocker" role="tabpanel" aria-labelledby="tour-tab-stocker" data-tour-panel="1" data-tour-path="/catalogue-stocks" hidden
+                          data-tour-narration="@steps[1].Narration">
+                        <div class="pro-screen-heading">
+                            <div><span class="pro-screen-eyebrow">@L.T("Catalogue & stocks", "Catalogue & stock")</span><h3>@L.T("Stock en temps réel", "Real-time stock")</h3></div>
+                            <span class="pro-screen-pill pro-screen-pill--success">@LucideIcons.Svg("check", 13) @L.T("Vente enregistrée", "Sale recorded")</span>
+                        </div>
+                        <div class="pro-stock-card">
+                            <div class="pro-stock-product">
+                                <span class="pro-pos-product-icon">@LucideIcons.Svg("package", 22)</span>
+                                <span><strong>Riz 25 kg</strong><small>@L.T("Réf. RIZ-25 · Épicerie", "Ref. RIZ-25 · Grocery")</small></span>
+                                <span class="pro-stock-value num"><b data-tour-stock-value>10</b> @L.T("en stock", "in stock")</span>
+                            </div>
+                            <div class="pro-stock-gauge" aria-hidden="true"><span data-tour-gauge></span></div>
+                            <div class="pro-stock-legend"><span>@L.T("Seuil d’alerte : 8 unités", "Alert threshold: 8 units")</span><span class="num" data-tour-stock-count>10 / 12</span></div>
+                        </div>
+                        <div class="pro-stock-timeline">
+                            <h4>@L.T("Dernier mouvement", "Latest movement")</h4>
+                            <div class="pro-stock-movement">
+                                <span class="pro-stock-movement-icon">@LucideIcons.Svg("arrow-up-right", 16)</span>
+                                <span><strong>@L.T("Sortie automatique · Vente", "Automatic stock-out · Sale")</strong><small>@L.T("Il y a quelques secondes · Caisse", "A few seconds ago · Till")</small></span>
+                                <b class="num" data-tour-stock-out>−2</b>
+                            </div>
+                            <div class="pro-stock-movement is-muted">
+                                <span class="pro-stock-movement-icon">@LucideIcons.Svg("plus", 16)</span>
+                                <span><strong>@L.T("Entrée de stock", "Stock in")</strong><small>@L.T("Hier · Réapprovisionnement", "Yesterday · Restocking")</small></span>
+                                <b class="num">+20</b>
+                            </div>
+                        </div>
+                        <button type="button" class="pro-tour-action" data-tour-action="1"><span>@L.T("Voir les créances", "View receivables")</span>@LucideIcons.Svg("arrow-right", 17)</button>
+                    </section>
+
+                    <!-- 03 · CRÉANCES -->
+                    <section class="pro-tour-panel pro-debt" id="tour-panel-encaisser" role="tabpanel" aria-labelledby="tour-tab-encaisser" data-tour-panel="2" data-tour-path="/creances-clients" hidden
+                          data-tour-narration="@steps[2].Narration">
+                        <div class="pro-screen-heading">
+                            <div><span class="pro-screen-eyebrow">@L.T("Créances clients", "Receivables")</span><h3>Client Démo</h3></div>
+                            <span class="pro-screen-pill" data-tour-debt-status>@L.T("Solde ouvert", "Open balance")</span>
+                        </div>
+                        <div class="pro-debt-summary">
+                            <div><span>@L.T("Vente", "Sale")</span><strong class="num">48 000 CDF</strong></div>
+                            <div><span>@L.T("Déjà réglé", "Paid")</span><strong class="num" data-tour-debt-paid>18 000 CDF</strong></div>
+                            <div class="is-due"><span>@L.T("Reste dû", "Balance")</span><strong class="num" data-tour-debt-due>30 000 CDF</strong></div>
+                        </div>
+                        <div class="pro-debt-history">
+                            <div class="pro-debt-event">
+                                <span class="pro-debt-dot is-done"></span>
+                                <span><strong>@L.T("Acompte à la vente", "Deposit at checkout")</strong><small>@L.T("Aujourd’hui · Mobile Money", "Today · Mobile Money")</small></span>
+                                <b class="num">18 000 CDF</b>
+                            </div>
+                            <div class="pro-debt-event" data-tour-debt-event>
+                                <span class="pro-debt-dot"></span>
+                                <span><strong data-tour-debt-event-title>@L.T("Solde à encaisser", "Balance to collect")</strong><small data-tour-debt-event-note>@L.T("Échéance : à réception", "Due: on receipt")</small></span>
+                                <b class="num" data-tour-debt-event-amount>30 000 CDF</b>
+                            </div>
+                        </div>
+                        <div class="pro-debt-success" data-tour-debt-success hidden>
+                            @LucideIcons.Svg("circle-check", 20)
+                            <span><strong>@L.T("Créance soldée", "Receivable settled")</strong><small>@L.T("Le tableau de bord est à jour.", "The dashboard is up to date.")</small></span>
+                        </div>
+                        <button type="button" class="pro-tour-action" data-tour-action="2"><span data-tour-action-label>@L.T("Encaisser 30 000 CDF", "Collect 30,000 CDF")</span>@LucideIcons.Svg("arrow-right", 17)</button>
+                    </section>
+
+                    <!-- 04 · PILOTAGE -->
+                    <section class="pro-tour-panel pro-report" id="tour-panel-piloter" role="tabpanel" aria-labelledby="tour-tab-piloter" data-tour-panel="3" data-tour-path="/tableau-de-bord" hidden
+                          data-tour-narration="@steps[3].Narration">
+                        <div class="pro-screen-heading">
+                            <div><span class="pro-screen-eyebrow">@L.T("Tableau de bord", "Dashboard")</span><h3>@L.T("Votre journée en un coup d’œil", "Your day at a glance")</h3></div>
+                            <span class="pro-screen-pill">@LucideIcons.Svg("calendar", 13) @L.T("Aujourd’hui", "Today")</span>
+                        </div>
+                        <div class="pro-report-kpis">
+                            <div><span>@L.T("Ventes", "Sales")</span><strong class="num" data-tour-report-sales>244 000 CDF</strong><em>@LucideIcons.Svg("trending-up", 12) 18%</em></div>
+                            <div><span>@L.T("Encaissé", "Collected")</span><strong class="num" data-tour-report-collected>214 000 <small>CDF</small></strong><em data-tour-report-note>@L.T("2 règlements", "2 payments")</em></div>
+                            <div class="is-due"><span>@L.T("À recevoir", "Due")</span><strong class="num" data-tour-report-due>30 000 <small>CDF</small></strong><em data-tour-report-due-note>@L.T("1 client", "1 customer")</em></div>
+                        </div>
+                        <div class="pro-report-grid">
+                            <div class="pro-report-chart">
+                                <div class="pro-report-chart-head"><span>@L.T("Ventes de la semaine", "Weekly sales")</span><strong class="num">244 000 CDF</strong></div>
+                                <div class="pro-report-bars" aria-hidden="true">
+                                    <span style="--bar:42%"><i></i></span><span style="--bar:58%"><i></i></span><span style="--bar:48%"><i></i></span><span style="--bar:74%"><i></i></span><span style="--bar:66%"><i></i></span><span style="--bar:88%"><i></i></span><span style="--bar:100%" class="is-today"><i></i></span>
+                                </div>
+                                <div class="pro-report-days" aria-hidden="true"><span>@L.T("Lun", "Mon")</span><span>@L.T("Mar", "Tue")</span><span>@L.T("Mer", "Wed")</span><span>@L.T("Jeu", "Thu")</span><span>@L.T("Ven", "Fri")</span><span>@L.T("Sam", "Sat")</span><span>@L.T("Dim", "Sun")</span></div>
+                            </div>
+                            <div class="pro-report-side">
+                                <div class="pro-report-row"><span>@LucideIcons.Svg("package", 15)</span><span><strong>@L.T("Alerte stock", "Stock alert")</strong><small>@L.T("Riz 25 kg · 10 restants", "Rice 25 kg · 10 left")</small></span></div>
+                                <div class="pro-report-row"><span>@LucideIcons.Svg("wallet", 15)</span><span><strong>@L.T("Dépenses", "Expenses")</strong><small class="num">35 000 CDF</small></span></div>
+                                <div class="pro-report-export"><span>@LucideIcons.Svg("download", 14)</span> PDF · Excel · CSV</div>
+                            </div>
+                        </div>
+                        <a class="pro-tour-action" asp-area="Identity" asp-page="/Account/Register"><span>@L.T("Créer mon compte gratuit", "Create my free account")</span>@LucideIcons.Svg("arrow-right", 17)</a>
+                    </section>
+                </div>
+
+                <button type="button" class="pro-tour-start" data-tour-start aria-label="@L.T("Lancer la visite guidée commentée", "Start the narrated guided tour")">
+                    <span class="pro-tour-start-icon">@LucideIcons.Svg("play", 26)</span>
+                    <strong>@L.T("Lancer la visite guidée", "Start the guided tour")</strong>
+                    <small>@L.T("4 étapes · 1 minute · Voix off en français", "4 steps · 1 minute · Narrated in English")</small>
+                </button>
+
+                <div class="pro-tour-cursor" data-tour-cursor aria-hidden="true">@LucideIcons.Svg("mouse-pointer-2", 22)</div>
+            </div>
+        </div>
+
+        <div class="pro-tour-footer">
+            <button type="button" class="pro-tour-play" data-tour-play aria-pressed="false">
+                @LucideIcons.Svg("play", 17, "pro-tour-icon-play")
+                @LucideIcons.Svg("pause", 17, "pro-tour-icon-pause")
+                <span data-tour-play-label>@L.T("Lancer la visite", "Play the tour")</span>
+            </button>
+            <div class="pro-tour-caption" aria-live="polite" aria-atomic="true" data-tour-caption>
+                <strong>@steps[0].Title</strong>
+                <span>@steps[0].Text</span>
+            </div>
+            <div class="pro-tour-progress" data-tour-progress aria-hidden="true"><i></i></div>
+            <span class="pro-tour-count num" data-tour-count>01 / 04</span>
+        </div>
+        <noscript><p class="pro-tour-noscript">@L.T("Activez JavaScript pour lancer la visite. Les écrans de démonstration restent consultables.", "Enable JavaScript to play the tour. The sample screens remain readable.")</p></noscript>
+    </div>
+</section>

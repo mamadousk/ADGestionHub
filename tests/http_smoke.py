@@ -607,34 +607,33 @@ def run(base, db_file, superadmin):
     assert path == '/' and 'Accès gratuit' in text and 'Créer mon compte gratuit' in text
     assert 'Version 1 gratuite' not in text and 'V1 gratuite' not in text
     assert 'https://fonts.googleapis' not in html.decode() and 'cookieConsent' not in html.decode()
-    # One clear promise, one rotating verb, one single call to action.
-    assert '<h1 id="hero-title">Le logiciel qui dit' in text and 'Voyez le logiciel travailler.' in text
+    # One clear promise, one rotating verb, and two actions: free account + tour.
+    assert '<h1 id="hero-title">Le logiciel qui dit' in text and 'Voyez le logiciel travailler, pour de vrai.' in text
     assert 'data-hero-rotator' in text and 'combien vous encaissez.' in text
     assert 'Une vente, quatre écrans.' not in text and 'Voir la démo' not in text
-    # The tour is a silent film, not a gallery of four screenshots.
-    assert '/media/decouverte.mp4' in text and 'type="video/mp4"' in text
-    assert '<video id="demo-video"' in text and 'marketing-demo-grid' not in text
-    assert 'Bénéfices pour votre PME' in text
-    assert 'non normalisés DGI' in text and 'données fictives' in text
+    # The product tour is interactive, not a silent film nor a screenshot gallery.
+    assert 'pro-tour' in text and 'data-tour' in text and 'pro-tour-tabs' not in text
+    assert 'data-tour-panel="0"' in text and 'data-tour-panel="3"' in text
+    assert 'data-tour-product' in text and 'data-tour-pay="deposit"' in text
+    assert 'pro-tour-voice' in text and 'data-tour-play' in text
+    assert '<video id="demo-video"' not in text and 'marketing-demo-grid' not in text
+    assert 'Bénéfices pour votre PME' not in text and 'Pourquoi AD Gestion Hub' in text
+    assert 'Petits commerces' in text and 'PME & distributeurs' in text
+    assert 'non normalisés DGI' in text and 'Données fictives' in text
     # Three commercial plans, monthly or yearly billing, and the feature comparison.
     assert 'Accès gratuit' in text and 'Pro' in text and 'Business' in text
     assert '2 mois offerts' in text and 'data-billing-option="yearly"' in text
     assert 'Comparer les fonctionnalités' in text and 'saasify-compare-table' in text
     assert '9 $' in text and '90 $' in text and '19 $' in text and '190 $' in text
-    assert 'iPhone 18 Pro Max' in text and 'marketing-vector-flow' in text and 'data-scene-motion-toggle' in text
-    assert '/js/marketing-motion.js' in text and 'marketing-reading-progress' in text
+    assert 'pro-command' in text and 'pro-command-kpi' in text and 'pro-command-toast' in text
+    assert '/js/marketing-motion.js' in text and '/js/marketing-tour.js' in text
+    assert 'marketing-reading-progress' in text
     assert 'data-landing-reveal' in text and 'data-landing-stagger' in text and 'data-landing-draw' in text
-    assert '<figcaption>Aperçus illustrés · Données fictives</figcaption>' in text
-    assert 'Pause de l’animation' not in text and 'marketing-device-labels' not in text
+    assert 'Aperçu illustratif · Données fictives' in text
     assert 'href="/favicon.ico' in text and 'href="/images/brand/mark.png' in text
     for section in ('benefices', 'demo', 'fonctionnalites', 'tarifs'):
         assert f'id="{section}"' in text and f'href="#{section}"' in text, section
-    screenshots = ('vente', 'stock', 'creances', 'tableau-de-bord', 'tableau-de-bord-mobile')
-    assets = [f'/images/demo/{name}.webp' for name in screenshots]
-    # The hero still links the two screens it shows; the film carries the rest.
-    for name in ('tableau-de-bord', 'tableau-de-bord-mobile'):
-        assert f'href="/images/demo/{name}.webp"' in text, name
-    assert 'poster="/images/demo/tableau-de-bord.webp"' in text
+    assets = []
     for theme in ('logo', 'logo-inverse'):
         asset = f'/images/brand/{theme}.webp'
         assert f'src="{asset}' in text, asset
@@ -643,10 +642,10 @@ def run(base, db_file, superadmin):
         final, image, mime = public.request(asset)
         assert final == asset and mime == 'image/webp' and not public.last_disposition, asset
         assert image[:4] == b'RIFF' and image[8:12] == b'WEBP' and len(image) < 150 * 1024, asset
-    # The discovery film is served locally, stays light and is a real MP4.
-    path, film, _ = public.request('/media/decouverte.mp4')
-    assert path == '/media/decouverte.mp4' and public.last_status == 200 and not public.last_disposition
-    assert film[4:8] == b'ftyp' and len(film) < 3 * 1024 * 1024, len(film)
+    # The interactive tour script and the optional brand assets are local.
+    path, script, mime = public.request('/js/marketing-tour.js')
+    assert path == '/js/marketing-tour.js' and public.last_status == 200
+    assert b'SpeechSynthesisUtterance' in script and b'data-tour-product' in script
     for doc in ('CGU', 'MentionsLegales', 'Confidentialite', 'Cookies'):
         path, html, _ = public.request(f'/Infos/{doc}')
         text = small_text(html)
