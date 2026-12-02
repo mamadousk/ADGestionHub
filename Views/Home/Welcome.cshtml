@@ -1,116 +1,237 @@
 @{
-    ViewData["Title"] = L.T("Gestion commerciale pour les PME en RDC", "Business management for SMEs in the DRC");
+    ViewData["Title"] = L.T("Le logiciel de gestion commerciale des PME et commerces", "Business management software for SMEs and retailers");
     ViewData["MetaDescription"] = L.T(
-        "AD Gestion Hub relie ventes, stocks, encaissements et dépenses pour les PME, commerces et distributeurs en RDC. Découvrez le logiciel en images, en CDF et en USD.",
-        "AD Gestion Hub connects sales, stock, receipts and expenses for SMEs, shops and distributors in the DRC. Discover the software in pictures, in CDF and USD.");
+        "AD Gestion Hub est le logiciel de gestion commerciale des petits commerçants, PME et distributeurs : caisse, stocks, créances, dépenses et pilotage en CDF et USD.",
+        "AD Gestion Hub is business management software for small retailers, SMEs and distributors: till, stock, receivables, expenses and reporting in CDF and USD.");
     ViewData["Marketing"] = true;
 }
 @section Scripts {
     <script src="~/js/marketing-motion.js" asp-append-version="true"></script>
+    <script src="~/js/marketing-tour.js" asp-append-version="true"></script>
 }
-<div class="marketing-page saasify-landing">
-    <!-- HERO ÉPURÉ SUR FOND CLAIR (SANS ANNEAUX NI BADGE "GESTION COMMERCIALE · RDC") -->
-    <section class="marketing-hero saasify-hero" aria-labelledby="hero-title">
-        <partial name="_MarketingTrace" />
-        <div class="marketing-hero-copy saasify-hero-copy" data-landing-stagger>
+<div class="marketing-page pro-landing">
+    <!-- HERO : LA PROMESSE HISTORIQUE + LE MOT QUI CHANGE -->
+    <section class="pro-hero marketing-hero" aria-labelledby="hero-title">
+        <div class="pro-hero-copy" data-landing-stagger>
+            <p class="pro-eyebrow">
+                <span class="pro-eyebrow-dot" aria-hidden="true"></span>
+                @L.T("Gestion commerciale · Pensée pour les PME", "Business management · Built for SMEs")
+            </p>
             @{
-                // The verb rotates; the screen reader keeps only the first wording.
                 var heroWords = L.IsEnglish
                     ? new[] { "how much you collect.", "what you must restock.", "who still owes you.", "where your margin goes." }
                     : new[] { "combien vous encaissez.", "ce qu’il faut réapprovisionner.", "qui vous doit encore.", "où passe votre marge." };
                 var heroRotations = string.Join("|", heroWords);
             }
             <h1 id="hero-title">@L.T("Le logiciel qui dit", "The software that tells you") <span id="hero-rotator" class="hero-rotator" data-hero-rotator data-hero-words="@heroRotations" aria-live="off">@heroWords[0]</span></h1>
-            <p class="marketing-lead">@L.T("Caisse, stock, créances et dépenses dans un seul écran. À la fin de la journée, vous savez ce que vous avez vendu, ce que vous avez encaissé et ce qu’il reste à recevoir — sans additionner des cahiers.", "Till, stock, receivables and expenses in one screen. At the end of the day you know what you sold, what you collected and what is still due — without adding up notebooks.")</p>
-            <div class="marketing-actions">
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill" aria-describedby="hero-free-note">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
+            <p class="pro-hero-lead">@L.T("De la caisse au pilotage, AD Gestion Hub réunit vos ventes, vos stocks, vos encaissements et vos dépenses. Conçu pour les petits commerçants, les PME et les distributeurs qui veulent une gestion professionnelle — sans la complexité d’un ERP.", "From the till to reporting, AD Gestion Hub unifies sales, stock, collections and expenses. Built for small retailers, SMEs and distributors who want professional management — without ERP complexity.")</p>
+            <div class="pro-hero-actions marketing-actions">
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
+                <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Voir la visite interactive", "Watch the interactive tour")</a>
             </div>
-            <p class="hero-free-note" id="hero-free-note">@L.T("Gratuit, sans carte bancaire. Prêt en quelques minutes.", "Free, no bank card. Ready in a few minutes.")</p>
-            <ul class="marketing-checks list-unstyled mb-0" aria-label="@L.T("Informations sur l’offre", "Offer highlights")">
-                <li>@LucideIcons.Svg("check", 15) @L.T("Accès gratuit", "Free access")</li>
-                <li>@LucideIcons.Svg("check", 15) @L.T("CDF et USD", "CDF and USD")</li>
-                <li>@LucideIcons.Svg("check", 15) @L.T("Téléphone et ordinateur", "Phone and desktop")</li>
-                <li>@LucideIcons.Svg("check", 15) @L.T("Annuel : 2 mois offerts", "Yearly: 2 months free")</li>
+            <p class="pro-hero-note">@LucideIcons.Svg("shield-check", 15) @L.T("Gratuit, sans carte bancaire. Prêt en quelques minutes. Vos données restent les vôtres.", "Free, no bank card. Ready in minutes. Your data stays yours.")</p>
+            <ul class="pro-hero-checks list-unstyled mb-0">
+                <li>@LucideIcons.Svg("check", 15) @L.T("Caisse & reçus", "Till & receipts")</li>
+                <li>@LucideIcons.Svg("check", 15) @L.T("Stocks & alertes", "Stock & alerts")</li>
+                <li>@LucideIcons.Svg("check", 15) @L.T("CDF et USD", "CDF & USD")</li>
+                <li>@LucideIcons.Svg("check", 15) @L.T("Mobile, tablette, PC", "Mobile, tablet, desktop")</li>
             </ul>
         </div>
-        <partial name="_MarketingDevices" />
+        <partial name="_MarketingCommandCenter" />
     </section>
 
-    <!-- BANDEAU DE RÉFÉRENCES SECTORIELLES (STYLE LOGO STRIP SAASIFY) -->
-    <div class="saasify-sector-strip" aria-label="@L.T("Secteurs d’activité accompagnés", "Industries we support")" data-landing-stagger>
-        <div class="saasify-sector-item">@LucideIcons.Svg("shopping-bag", 18) <span>@L.T("Boutiques & Détail", "Shops & retail")</span></div>
-        <div class="saasify-sector-item">@LucideIcons.Svg("package", 18) <span>@L.T("Grossistes & Dépôts", "Wholesalers & warehouses")</span></div>
-        <div class="saasify-sector-item">@LucideIcons.Svg("building-2", 18) <span>@L.T("Quincailleries", "Hardware stores")</span></div>
-        <div class="saasify-sector-item">@LucideIcons.Svg("layers", 18) <span>@L.T("Alimentation & Superettes", "Groceries & minimarts")</span></div>
-        <div class="saasify-sector-item">@LucideIcons.Svg("wallet", 18) <span>@L.T("Comptoirs multidevises", "Multi-currency counters")</span></div>
-        <div class="saasify-sector-item">@LucideIcons.Svg("bar-chart-3", 18) <span>@L.T("PME & Distributeurs", "SMEs & distributors")</span></div>
-    </div>
+    <!-- CIBLES MÉTIER : DU PETIT COMMERCE À LA PME STRUCTURÉE -->
+    <section class="pro-audiences" aria-label="@L.T("Pour qui est conçu AD Gestion Hub", "Who AD Gestion Hub is for")" data-landing-stagger>
+        <article class="pro-audience">
+            <span class="pro-audience-icon">@LucideIcons.Svg("store", 21)</span>
+            <div><strong>@L.T("Petits commerces", "Small retailers")</strong><span>@L.T("Boutiques, alimentation, superettes et comptoirs.", "Shops, groceries, minimarts and counters.")</span></div>
+        </article>
+        <article class="pro-audience">
+            <span class="pro-audience-icon">@LucideIcons.Svg("building-2", 21)</span>
+            <div><strong>@L.T("PME & distributeurs", "SMEs & distributors")</strong><span>@L.T("Grossistes, dépôts, quincailleries et enseignes.", "Wholesalers, warehouses, hardware stores and chains.")</span></div>
+        </article>
+        <article class="pro-audience">
+            <span class="pro-audience-icon">@LucideIcons.Svg("users", 21)</span>
+            <div><strong>@L.T("Équipes qui grandissent", "Growing teams")</strong><span>@L.T("Caissiers, responsables et gérants, chacun son accès.", "Cashiers, managers and owners, each with their own access.")</span></div>
+        </article>
+    </section>
 
-    <!-- SECTION CONFIANCE & BÉNÉFICES (CARTE CRÈME ORANGÉE + CARTES DÉCALÉES COMME SAASIFY) -->
-    <section id="benefices" class="marketing-section saasify-trust-card" aria-labelledby="benefits-title">
-        <div class="saasify-trust-grid">
-            <div class="saasify-trust-copy" data-landing-reveal>
-                <p class="section-eyebrow">@L.T("Bénéfices pour votre PME", "Benefits for your SME")</p>
-                <h2 id="benefits-title">@L.T("Moins de ressaisie, plus de visibilité.", "Less double entry, more visibility.") <span class="saasify-underline" aria-hidden="true"></span></h2>
-                <p>@L.T("Le soir, retrouvez l’activité de votre entreprise sans rapprocher plusieurs cahiers ou fichiers. De la caisse à l’inventaire, tout reste aligné.", "At the end of the day, review your activity without reconciling several notebooks or files. From the till to the inventory, everything stays aligned.")</p>
-                <a href="#demo" class="btn btn-accent btn-pill mt-3">@L.T("Découvrir comment ça marche", "See how it works") @LucideIcons.Svg("arrow-right", 17)</a>
+    <!-- PREUVES CHIFFRÉES : DES FAITS PRODUIT, PAS DES PROMESSES VAGUES -->
+    <section class="pro-proof" aria-label="@L.T("Le produit en quelques repères", "Product highlights")" data-landing-reveal>
+        <div class="pro-proof-item"><strong class="num">1×</strong><span>@L.T("Chaque vente saisie une seule fois", "Each sale entered once")</span></div>
+        <div class="pro-proof-item"><strong class="num">100%</strong><span>@L.T("Stock et soldes synchronisés", "Stock and balances in sync")</span></div>
+        <div class="pro-proof-item"><strong class="num">CDF · USD</strong><span>@L.T("Deux devises, jamais additionnées", "Two currencies, never mixed")</span></div>
+        <div class="pro-proof-item"><strong class="num">24/7</strong><span>@L.T("Sur téléphone, tablette et ordinateur", "On phone, tablet and desktop")</span></div>
+    </section>
+
+    <!-- VISITE PRODUIT INTERACTIVE -->
+    <partial name="_MarketingTour" />
+
+    <!-- BÉNÉFICES MÉTIER -->
+    <section id="benefices" class="marketing-section pro-benefits" aria-labelledby="benefits-title">
+        <div class="pro-split-heading" data-landing-reveal>
+            <div>
+                <p class="section-eyebrow">@L.T("Pourquoi AD Gestion Hub", "Why AD Gestion Hub")</p>
+                <h2 id="benefits-title">@L.T("La rigueur d’un logiciel de gestion. La simplicité d’un outil de comptoir.", "The rigor of management software. The simplicity of a counter tool.")</h2>
             </div>
-            <div class="saasify-stagger-stats" data-landing-stagger aria-label="@L.T("Piliers clés", "Key pillars")">
-                <div class="saasify-stat-card saasify-stat-card--low">
-                    <strong class="num">1×</strong>
-                    <span>@L.T("Saisie unique de chaque vente", "Each sale entered once")</span>
-                </div>
-                <div class="saasify-stat-card saasify-stat-card--mid">
-                    <strong class="num">CDF · USD</strong>
-                    <span>@L.T("Double devise à taux maîtrisé", "Dual currency with a controlled rate")</span>
-                </div>
-                <div class="saasify-stat-card saasify-stat-card--top">
-                    <strong class="num">100%</strong>
-                    <span>@L.T("Stocks & soldes synchronisés", "Stock & balances in sync")</span>
-                </div>
-                <div class="saasify-stat-card saasify-stat-card--bottom">
-                    <strong class="num">24/7</strong>
-                    <span>@L.T("Téléphone, tablette et PC", "Phone, tablet and PC")</span>
-                </div>
-            </div>
+            <p>@L.T("Pensé avec des commerçants en RDC, le produit couvre le cycle réel d’une vente : article, stock, règlement, créance et chiffre du jour. Pas de double saisie, pas de tableur parallèle.", "Designed with merchants in the DRC, the product covers the real life cycle of a sale: item, stock, payment, receivable and daily figures. No double entry, no side spreadsheet.")</p>
         </div>
-
-        <div class="marketing-benefits saasify-benefits-row" data-landing-stagger>
-            <article class="marketing-benefit">
-                <span class="metric-icon orange">@LucideIcons.Svg("check", 22)</span>
-                <h3>@L.T("Saisissez la vente une seule fois", "Enter the sale only once")</h3>
-                <p>@L.T("Quand vous confirmez une vente, le stock et le tableau de bord sont mis à jour. L’acompte et le reste dû sont suivis sans nouvelle saisie.", "When you confirm a sale, stock and the dashboard update. The deposit and the balance due are tracked with no extra entry.")</p>
+        <div class="pro-benefit-grid" data-landing-stagger>
+            <article class="pro-benefit-card">
+                <span class="pro-benefit-number num">01</span>
+                <span class="metric-icon orange">@LucideIcons.Svg("receipt", 22)</span>
+                <h3>@L.T("Une vente, tout se met à jour", "One sale, everything updates")</h3>
+                <p>@L.T("Stock, chiffre d’affaires, créance et règlement sont écrits dans la même opération. Votre équipe ne ressaisit rien.", "Stock, revenue, receivable and payment are written in one operation. Your team never re-enters anything.")</p>
             </article>
-            <article class="marketing-benefit">
+            <article class="pro-benefit-card">
+                <span class="pro-benefit-number num">02</span>
                 <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 22)</span>
-                <h3>@L.T("Repérez les produits à réapprovisionner", "Spot products to restock")</h3>
-                <p>@L.T("Visualisez les quantités restantes et les articles au seuil d’alerte pour décider quoi recommander avant une rupture.", "See remaining quantities and items at the alert threshold so you can decide what to reorder before a stockout.")</p>
+                <h3>@L.T("Le bon stock au bon moment", "The right stock at the right time")</h3>
+                <p>@L.T("Quantités en temps réel, seuils d’alerte et historique des mouvements. Vous recommandez avant la rupture, pas après.", "Real-time quantities, alert thresholds and movement history. You reorder before a stockout, not after.")</p>
             </article>
-            <article class="marketing-benefit">
+            <article class="pro-benefit-card">
+                <span class="pro-benefit-number num">03</span>
                 <span class="metric-icon green">@LucideIcons.Svg("wallet", 22)</span>
-                <h3>@L.T("Sachez quoi encaisser et qui relancer", "Know what to collect and who to follow up")</h3>
-                <p>@L.T("Distinguez ce que vous avez vendu de l’argent réellement reçu. Retrouvez le montant dû par client et suivez vos dépenses à part.", "Separate what you sold from the money actually received. See the amount due per customer and track expenses separately.")</p>
+                <h3>@L.T("La trésorerie sans angle mort", "Cash flow without blind spots")</h3>
+                <p>@L.T("Vendu, encaissé et reste dû sont trois chiffres distincts. Les dépenses restent séparées, par moyen de paiement et par devise.", "Sold, collected and still due are three separate figures. Expenses stay apart, by payment method and currency.")</p>
+            </article>
+            <article class="pro-benefit-card">
+                <span class="pro-benefit-number num">04</span>
+                <span class="metric-icon">@LucideIcons.Svg("bar-chart-3", 22)</span>
+                <h3>@L.T("Un pilotage que l’on comprend", "Reporting you can actually read")</h3>
+                <p>@L.T("Ventes, marge, meilleurs produits et valeur du stock sur une période choisie. Exportez en PDF, Excel ou CSV.", "Sales, margin, best sellers and stock value over any period. Export to PDF, Excel or CSV.")</p>
             </article>
         </div>
     </section>
 
-    <!-- DÉMO EN IMAGES -->
-    <partial name="_MarketingDemo" />
+    <!-- PLATEFORME : LES MODULES -->
+    <section id="fonctionnalites" class="marketing-section pro-platform" aria-labelledby="features-title">
+        <div class="marketing-section-heading pro-platform-heading" data-landing-reveal>
+            <p class="section-eyebrow">@L.T("La plateforme", "The platform")</p>
+            <h2 id="features-title">@L.T("Tout le cycle commercial, dans un seul espace.", "The entire sales cycle, in one workspace.")</h2>
+            <p>@L.T("Du premier article au rapport de fin de mois, chaque module parle aux autres. Activez seulement ce dont votre équipe a besoin.", "From the first item to the month-end report, every module talks to the others. Enable only what your team needs.")</p>
+        </div>
+        <div class="pro-module-grid" data-landing-stagger>
+            <article class="pro-module-card">
+                <div class="pro-module-head"><span class="pro-module-icon">@LucideIcons.Svg("shopping-bag", 22)</span><span class="pro-module-tag">@L.T("Gratuit", "Free")</span></div>
+                <h3>@L.T("Caisse & ventes", "Till & sales")</h3>
+                <p>@L.T("Grille produits, recherche rapide, panier multiligne, remise selon le rôle, comptant, acompte ou crédit.", "Product grid, fast search, multi-line basket, role-based discounts, full payment, deposit or credit.")</p>
+                <ul>                    <li>@L.T("Reçus imprimables et factures PDF", "Printable receipts and PDF invoices")</li>
+                    <li>@L.T("Monnaie à rendre calculée, sans l’enregistrer", "Change calculated without storing it")</li>
+                    <li>@L.T("Annulation contrôlée des ventes sans règlement", "Controlled cancellation of unpaid sales")</li>
+                </ul>
+            </article>
+            <article class="pro-module-card">
+                <div class="pro-module-head"><span class="pro-module-icon">@LucideIcons.Svg("package", 22)</span><span class="pro-module-tag">@L.T("Gratuit", "Free")</span></div>
+                <h3>@L.T("Catalogue & stocks", "Catalogue & stock")</h3>
+                <p>@L.T("Références, catégories, prix, coût d’achat et seuils d’alerte. Entrées et sorties motivées.", "References, categories, prices, purchase cost and alert thresholds. Documented stock movements.")</p>
+                <ul>
+                    <li>@L.T("Stock mis à jour par chaque vente", "Stock updated by every sale")</li>
+                    <li>@L.T("Historique des mouvements par article", "Movement history per item")</li>
+                    <li>@L.T("Archivage sans perdre l’historique", "Archiving without losing history")</li>
+                </ul>
+            </article>
+            <article class="pro-module-card">
+                <div class="pro-module-head"><span class="pro-module-icon">@LucideIcons.Svg("users", 22)</span><span class="pro-module-tag">@L.T("Gratuit", "Free")</span></div>
+                <h3>@L.T("Clients & créances", "Customers & receivables")</h3>
+                <p>@L.T("Fiches clients, soldes par vente, acomptes et règlements successifs jusqu’au dernier versement.", "Customer records, per-sale balances, deposits and successive payments down to the last one.")</p>
+                <ul>
+                    <li>@L.T("Relances avec le montant exact à réclamer", "Follow-ups with the exact amount due")</li>
+                    <li>@L.T("Règlements en CDF ou en USD", "Payments in CDF or USD")</li>
+                    <li>@L.T("Historique client toujours accessible", "Customer history always available")</li>
+                </ul>
+            </article>
+            <article class="pro-module-card">
+                <div class="pro-module-head"><span class="pro-module-icon">@LucideIcons.Svg("wallet", 22)</span><span class="pro-module-tag">@L.T("Gratuit", "Free")</span></div>
+                <h3>@L.T("Dépenses & trésorerie", "Expenses & cash flow")</h3>
+                <p>@L.T("Dépenses courantes et recettes diverses, séparées des ventes, avec moyen de paiement et devise.", "Day-to-day expenses and other income, kept separate from sales, with method and currency.")</p>
+                <ul>
+                    <li>@L.T("Totaux par devise, jamais mélangés", "Totals per currency, never mixed")</li>
+                    <li>@L.T("Moyens de paiement personnalisables", "Custom payment methods")</li>
+                    <li>@L.T("Lecture claire de ce qui entre et sort", "Clear view of money in and out")</li>
+                </ul>
+            </article>
+            <article class="pro-module-card">
+                <div class="pro-module-head"><span class="pro-module-icon">@LucideIcons.Svg("bar-chart-3", 22)</span><span class="pro-module-tag pro-module-tag--pro">@L.T("Dès Pro", "From Pro")</span></div>
+                <h3>@L.T("Pilotage & rapports", "Reporting & analytics")</h3>
+                <p>@L.T("Chiffre d’affaires, encaissements, créances, dépenses, marge et produits les plus vendus.", "Revenue, collections, receivables, expenses, margin and best sellers.")</p>
+                <ul>
+                    <li>@L.T("Filtres par période et par devise", "Filters by period and currency")</li>
+                    <li>@L.T("Exports PDF, Excel et CSV", "PDF, Excel and CSV exports")</li>
+                    <li>@L.T("Montants masquables à l’écran", "On-screen amount masking")</li>
+                </ul>
+            </article>
+            <article class="pro-module-card">
+                <div class="pro-module-head"><span class="pro-module-icon">@LucideIcons.Svg("shield", 22)</span><span class="pro-module-tag pro-module-tag--pro">@L.T("Dès Pro", "From Pro")</span></div>
+                <h3>@L.T("Équipe & permissions", "Team & permissions")</h3>
+                <p>@L.T("Comptes distincts, profils de départ et droits ajustables fonction par fonction.", "Separate accounts, starter profiles and permissions adjustable feature by feature.")</p>
+                <ul>
+                    <li>@L.T("Caisse seule, vente-stock ou responsable", "Till-only, sales-stock or manager")</li>
+                    <li>@L.T("Auteur de chaque opération", "Author of every operation")</li>
+                    <li>@L.T("Journal d’activité en Business", "Activity log in Business")</li>
+                </ul>
+            </article>
+        </div>
+    </section>
 
-    <!-- TARIFS : TROIS OFFRES, MENSUEL OU ANNUEL (DEUX MOIS OFFERTS) -->
-    <section id="tarifs" class="marketing-section saasify-pricing-section" aria-labelledby="pricing-title">
+    <!-- DOUBLE DEVISE -->
+    <section class="marketing-offer pro-currency" aria-labelledby="currency-title">
+        <partial name="_MarketingTrace" />
+        <div data-landing-reveal>
+            <p class="section-eyebrow">@L.T("Réellement adapté à la RDC", "Truly built for the DRC")</p>
+            <h2 id="currency-title">@L.T("Le franc congolais et le dollar, sans les mélanger.", "Congolese francs and dollars, without mixing them.")</h2>
+            <p>@L.T("Votre catalogue a une devise de référence et un taux que vous maîtrisez. Chaque opération conserve sa devise et son taux du jour. Les rapports calculent des totaux séparés : vos chiffres restent exacts.", "Your catalogue has a reference currency and a rate you control. Each transaction keeps its currency and daily rate. Reports calculate separate totals: your figures stay accurate.")</p>
+            <ul class="pro-currency-points list-unstyled">                <li>@LucideIcons.Svg("check", 16) @L.T("Taux 1 USD = X CDF configurable", "Configurable 1 USD = X CDF rate")</li>
+                <li>@LucideIcons.Svg("check", 16) @L.T("Taux figé sur chaque document", "Rate locked on each document")</li>
+                <li>@LucideIcons.Svg("check", 16) @L.T("Règlement possible dans l’autre devise", "Payment can be made in the other currency")</li>
+            </ul>
+        </div>
+        <div class="pro-currency-board" data-landing-stagger>
+            <div class="pro-currency-card"><span>@L.T("Devise catalogue", "Catalogue currency")</span><strong class="num">CDF</strong><small>@L.T("Franc congolais", "Congolese franc")</small></div>
+            <div class="pro-currency-rate"><span>@L.T("Taux du jour", "Today’s rate")</span><strong class="num">1 USD = 2 800 CDF</strong></div>
+            <div class="pro-currency-card"><span>@L.T("Devise secondaire", "Secondary currency")</span><strong class="num">USD</strong><small>@L.T("Dollar américain", "US dollar")</small></div>
+        </div>
+    </section>
+
+    <!-- SÉCURITÉ / CONFIANCE -->
+    <section class="marketing-section pro-trust" aria-labelledby="trust-title">
+        <div class="pro-trust-copy" data-landing-reveal>
+            <p class="section-eyebrow">@L.T("Confiance & maîtrise", "Trust & control")</p>
+            <h2 id="trust-title">@L.T("Vos données restent les vôtres. Vos équipes restent à leur place.", "Your data stays yours. Your team stays in its lane.")</h2>
+            <p>@L.T("Chaque entreprise dispose d’un espace isolé. Les droits sont vérifiés côté serveur, pas seulement masqués à l’écran. Les documents commerciaux sont clairement identifiés comme non normalisés DGI.", "Each business has an isolated workspace. Permissions are enforced server-side, not merely hidden on screen. Commercial documents are clearly identified as non-DGI-standardised.")</p>
+        </div>
+        <div class="pro-trust-grid" data-landing-stagger>
+            <article><span class="pro-trust-icon">@LucideIcons.Svg("lock", 19)</span><h3>@L.T("Espace isolé", "Isolated workspace")</h3><p>@L.T("Les données d’une entreprise ne sont pas accessibles à une autre.", "One company’s data is not accessible to another.")</p></article>
+            <article><span class="pro-trust-icon">@LucideIcons.Svg("user-check", 19)</span><h3>@L.T("Droits vérifiés", "Enforced permissions")</h3><p>@L.T("Un caissier ne voit ni les marges ni les rapports non autorisés.", "A cashier cannot see margins or unauthorised reports.")</p></article>
+            <article><span class="pro-trust-icon">@LucideIcons.Svg("file-text", 19)</span><h3>@L.T("Documents transparents", "Transparent documents")</h3><p>@L.T("Reçus et factures portent votre logo et la mention « Généré par AdGestionHub ».", "Receipts and invoices carry your logo and the “Généré par AdGestionHub” notice.")</p></article>
+            <article><span class="pro-trust-icon">@LucideIcons.Svg("headphones", 19)</span><h3>@L.T("Support qui comprend le métier", "Support that understands the trade")</h3><p>@L.T("E-mail, support prioritaire ou accompagnement WhatsApp selon l’offre.", "Email, priority support or WhatsApp guidance depending on the plan.")</p></article>
+        </div>
+    </section>
+
+    <!-- DÉMARRAGE -->
+    <section id="demarrage" class="marketing-section pro-start" aria-labelledby="getting-started-title">
+        <div class="marketing-section-heading" data-landing-reveal>
+            <p class="section-eyebrow">@L.T("Démarrage rapide", "Quick start")</p>
+            <h2 id="getting-started-title">@L.T("Opérationnel en trois étapes, pas en trois semaines.", "Up and running in three steps, not three weeks.")</h2>
+        </div>
+        <ol class="pro-start-grid list-unstyled" data-landing-stagger>
+            <li><span class="pro-start-index num">01</span><h3>@L.T("Créez votre espace", "Create your workspace")</h3><p>@L.T("Nom de l’entreprise et identifiants. Le compte administrateur et l’espace isolé sont créés ensemble.", "Business name and credentials. The administrator account and isolated workspace are created together.")</p></li>
+            <li><span class="pro-start-index num">02</span><h3>@L.T("Configurez l’essentiel", "Set up the essentials")</h3><p>@L.T("Logo, coordonnées, devise et taux de change. Vous pouvez aussi passer cette étape et y revenir plus tard.", "Logo, contact details, currency and exchange rate. You can skip this and come back later.")</p></li>
+            <li><span class="pro-start-index num">03</span><h3>@L.T("Vendez et pilotez", "Sell and steer")</h3><p>@L.T("Ajoutez un produit, enregistrez une vente et retrouvez immédiatement le stock, la créance et les chiffres du jour.", "Add a product, record a sale and immediately see stock, receivables and the day’s figures.")</p></li>
+        </ol>
+    </section>
+
+    <!-- TARIFS -->
+    <section id="tarifs" class="marketing-section saasify-pricing-section pro-pricing" aria-labelledby="pricing-title">
         <div class="marketing-section-heading text-center mx-auto" data-landing-reveal>
             <p class="section-eyebrow">@L.T("Offres et tarifs", "Plans and pricing")</p>
-            <h2 id="pricing-title">@L.T("Choisissez l’offre adaptée à votre commerce", "Choose the plan that fits your business")</h2>
-            <p>@L.T("Commencez gratuitement, puis passez à Pro ou Business quand vous en avez besoin. Le paiement annuel offre deux mois.", "Start for free, then move to Pro or Business when you need it. Yearly billing gives you two months free.")</p>
-            <div class="saasify-billing-toggle" role="group" aria-label="@L.T("Périodicité de facturation", "Billing period")" data-landing-reveal>
+            <h2 id="pricing-title">@L.T("Un prix lisible, qui grandit avec votre entreprise.", "Clear pricing that grows with your business.")</h2>
+            <p>@L.T("Commencez gratuitement. Passez à Pro pour déléguer et piloter, ou à Business pour la marge et la traçabilité complète.", "Start for free. Move to Pro to delegate and steer, or to Business for margin and full traceability.")</p>
+            <div class="saasify-billing-toggle" role="group" aria-label="@L.T("Périodicité de facturation", "Billing period")">
                 <button type="button" class="saasify-billing-option is-active" data-billing-option="monthly" aria-pressed="true">@L.T("Mensuel", "Monthly")</button>
-                <button type="button" class="saasify-billing-option" data-billing-option="yearly" aria-pressed="false">
-                    @L.T("Annuel", "Yearly") <span class="saasify-billing-bonus">@L.T("2 mois offerts", "2 months free")</span>
-                </button>
+                <button type="button" class="saasify-billing-option" data-billing-option="yearly" aria-pressed="false">@L.T("Annuel", "Yearly") <span class="saasify-billing-bonus">@L.T("2 mois offerts", "2 months free")</span></button>
             </div>
         </div>
-
         <div class="marketing-pricing saasify-pricing-cards" data-landing-stagger>
             @foreach (var plan in SubscriptionPlans.All)
             {
@@ -158,7 +279,6 @@
                 </article>
             }
         </div>
-
         <div class="saasify-plan-compare" data-landing-reveal>
             <div class="saasify-plan-compare-head">
                 <h3 id="compare-title">@L.T("Comparer les fonctionnalités", "Compare the features")</h3>
@@ -189,16 +309,11 @@
                                     <td class="@(plan.Featured ? "is-featured" : "")">
                                         @if (cell.Included)
                                         {
-                                            <span class="saasify-compare-yes">
-                                                @LucideIcons.Svg("check", 16)
-                                                @if (cell.Label(L.IsEnglish) is string label) { <span>@label</span> }
-                                            </span>
+                                            <span class="saasify-compare-yes">@LucideIcons.Svg("check", 16) @if (cell.Label(L.IsEnglish) is string label) { <span>@label</span> }</span>
                                         }
                                         else
                                         {
-                                            <span class="saasify-compare-no" aria-label="@L.T("Non inclus", "Not included")">
-                                                @LucideIcons.Svg("minus", 16)
-                                            </span>
+                                            <span class="saasify-compare-no" aria-label="@L.T("Non inclus", "Not included")">@LucideIcons.Svg("minus", 16)</span>
                                         }
                                     </td>
                                 }
@@ -207,139 +322,8 @@
                     </tbody>
                 </table>
             </div>
-            <p class="saasify-compare-note">
-                @L.T("Tarifs hors taxes, en dollars américains. Le paiement annuel est réglé en une fois et donne deux mois offerts. Les offres peuvent être changées à tout moment : la différence est calculée au prorata.", "Prices exclude tax, in US dollars. Yearly billing is paid in one go and gives two months free. Plans can be changed at any time: the difference is prorated.")
-            </p>
+            <p class="saasify-compare-note">@L.T("Tarifs hors taxes, en dollars américains. Le paiement annuel est réglé en une fois et donne deux mois offerts. Les offres peuvent être changées à tout moment : la différence est calculée au prorata.", "Prices exclude tax, in US dollars. Yearly billing is paid in one go and gives two months free. Plans can be changed at any time: the difference is prorated.")</p>
         </div>
-    </section>
-
-    <!-- SOLUTIONS & FONCTIONNALITÉS (SPLIT GAUCHE + CARTES EMPILÉES STYLE SAASIFY) -->
-    <section id="fonctionnalites" class="marketing-section saasify-solutions-section" aria-labelledby="features-title">
-        <div class="saasify-solutions-head">
-            <div class="saasify-solutions-intro" data-landing-reveal>
-                <p class="section-eyebrow">@L.T("Fonctions disponibles", "Available features")</p>
-                <h2 id="features-title">@L.T("Ce que vous pouvez faire avec AD Gestion Hub", "What you can do with AD Gestion Hub")</h2>
-                <p>@L.T("De la saisie d’une vente au rapport d’activité, voici les outils que votre offre met à votre disposition pour faire grandir votre commerce sereinement.", "From entering a sale to the activity report, here are the tools your plan puts at your disposal to grow your business with peace of mind.")</p>
-                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill mt-3">@L.T("Ouvrir mon espace", "Open my workspace") @LucideIcons.Svg("arrow-right", 17)</a>
-            </div>
-            <div class="saasify-solutions-stack" data-landing-stagger>
-                <a href="#features-grid" class="saasify-solution-row">
-                    <span class="saasify-solution-icon saasify-solution-icon--primary">@LucideIcons.Svg("bar-chart-3", 22)</span>
-                    <span class="saasify-solution-body">
-                        <strong>@L.T("Pilotage & Analyses en direct", "Live steering & analytics")</strong>
-                        <small>@L.T("Tableaux de bord, marges et exports PDF/Excel par période et devise.", "Dashboards, margins and PDF/Excel exports by period and currency.")</small>
-                    </span>
-                    <span class="saasify-solution-arrow">@LucideIcons.Svg("chevron-right", 18)</span>
-                </a>
-                <a href="#features-grid" class="saasify-solution-row">
-                    <span class="saasify-solution-icon">@LucideIcons.Svg("user-check", 22)</span>
-                    <span class="saasify-solution-body">
-                        <strong>@L.T("Équipe & Permissions sur mesure", "Team & tailored permissions")</strong>
-                        <small>@L.T("Rôles administrateur et caissier, traçabilité de chaque opération.", "Administrator and cashier roles, every operation traceable.")</small>
-                    </span>
-                    <span class="saasify-solution-arrow">@LucideIcons.Svg("chevron-right", 18)</span>
-                </a>
-                <a href="#features-grid" class="saasify-solution-row">
-                    <span class="saasify-solution-icon">@LucideIcons.Svg("receipt", 22)</span>
-                    <span class="saasify-solution-body">
-                        <strong>@L.T("Facturation, Stock & Créances", "Invoicing, stock & receivables")</strong>
-                        <small>@L.T("Ventes au comptant ou à crédit, reçus PDF et suivi des règlements.", "Cash or credit sales, PDF receipts and payment tracking.")</small>
-                    </span>
-                    <span class="saasify-solution-arrow">@LucideIcons.Svg("chevron-right", 18)</span>
-                </a>
-            </div>
-        </div>
-
-        <div id="features-grid" class="marketing-features mt-4" data-landing-stagger>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon orange">@LucideIcons.Svg("receipt", 22)</span>
-                <h3>@L.T("Ventes, reçus et factures", "Sales, receipts and invoices")</h3>
-                <p class="saasify-feature-plan">@L.T("Factures PDF dès l’offre Pro", "PDF invoices from Pro")</p>
-                <ul>
-                    <li>@L.T("Vente multiligne avec remise selon le rôle.", "Multi-line sale with discounts based on the role.")</li>
-                    <li>@L.T("Règlement intégral, acompte ou vente à crédit.", "Full payment, deposit or credit sale.")</li>
-                    <li>@L.T("Documents à imprimer ou télécharger en PDF, avec logo et coordonnées.", "Documents to print or download as PDF, with logo and contact details.")</li>
-                </ul>
-                <p class="feature-detail">@L.T("Documents commerciaux ordinaires,", "Ordinary commercial documents,") <strong>@L.T("non normalisés DGI", "not DGI-standardised")</strong>.</p>
-            </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon orange-soft">@LucideIcons.Svg("package", 22)</span>
-                <h3>@L.T("Catalogue et stock", "Catalogue and stock")</h3>
-                <p class="saasify-feature-plan">@L.T("Inclus dans toutes les offres", "Included in every plan")</p>
-                <ul>
-                    <li>@L.T("Fiches produits : référence, catégorie, prix et quantité.", "Product records: reference, category, price and quantity.")</li>
-                    <li>@L.T("Entrées, sorties et ajustements avec motif et historique.", "Stock-in, stock-out and adjustments with reason and history.")</li>
-                    <li>@L.T("Déduction lors des ventes et alertes au seuil de stock.", "Deduction on sales and alerts at the stock threshold.")</li>
-                </ul>
-            </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon green">@LucideIcons.Svg("users", 22)</span>
-                <h3>@L.T("Clients et créances", "Customers and receivables")</h3>
-                <p class="saasify-feature-plan">@L.T("Inclus dans toutes les offres", "Included in every plan")</p>
-                <ul>
-                    <li>@L.T("Coordonnées et historique des ventes par client.", "Contact details and sales history per customer.")</li>
-                    <li>@L.T("Soldes à encaisser après déduction des versements.", "Balances to collect after deducting payments.")</li>
-                    <li>@L.T("Règlements successifs jusqu’au paiement complet.", "Successive payments until fully settled.")</li>
-                </ul>
-            </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon amber">@LucideIcons.Svg("wallet", 22)</span>
-                <h3>@L.T("Encaissements et dépenses", "Collections and expenses")</h3>
-                <p class="saasify-feature-plan">@L.T("Inclus dans toutes les offres", "Included in every plan")</p>
-                <ul>
-                    <li>@L.T("Suivi des acomptes, règlements et recettes diverses.", "Track deposits, payments and other income.")</li>
-                    <li>@L.T("Dépenses par catégorie, date, devise et moyen de paiement.", "Expenses by category, date, currency and payment method.")</li>
-                    <li>@L.T("Saisie des paiements reçus, sans connexion bancaire ni paiement en ligne.", "Record payments received, with no bank connection or online payment.")</li>
-                </ul>
-            </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon orange-soft">@LucideIcons.Svg("bar-chart-3", 22)</span>
-                <h3>@L.T("Tableau de bord et rapports", "Dashboard and reports")</h3>
-                <p class="saasify-feature-plan">@L.T("Dès l’offre Pro", "From Pro")</p>
-                <ul>
-                    <li>@L.T("Chiffre d’affaires, recettes encaissées, dépenses et créances par période et devise.", "Revenue, cash collected, expenses and receivables by period and currency.")</li>
-                    <li>@L.T("Évolution des ventes, produits les plus vendus et valeur du stock au coût catalogue.", "Sales trend, best-selling products and stock value at catalogue cost.")</li>
-                    <li>@L.T("Exports PDF, Excel et CSV pour le suivi et les rapprochements.", "PDF, Excel and CSV exports for tracking and reconciliation.")</li>
-                </ul>
-            </article>
-            <article class="panel-card marketing-feature">
-                <span class="metric-icon orange">@LucideIcons.Svg("shield", 22)</span>
-                <h3>@L.T("Équipe et administration", "Team and administration")</h3>
-                <p class="saasify-feature-plan">@L.T("Comptes multiples dès Pro, illimités en Business", "Multiple accounts from Pro, unlimited in Business")</p>
-                <ul>
-                    <li>@L.T("Comptes distincts avec rôles administrateur et employé.", "Separate accounts with administrator and employee roles.")</li>
-                    <li>@L.T("Logo, coordonnées et moyens de paiement personnalisables.", "Customisable logo, contact details and payment methods.")</li>
-                    <li>@L.T("Paramètres, rapports et journal d’activité réservés à l’administration.", "Settings, reports and the activity log reserved for administrators.")</li>
-                </ul>
-            </article>
-        </div>
-    </section>
-
-    <!-- DOUBLE DEVISE RDC -->
-    <section class="marketing-offer" aria-labelledby="currency-title">
-        <partial name="_MarketingTrace" />
-        <div data-landing-reveal>
-            <p class="section-eyebrow">@L.T("Adapté aux échanges en RDC", "Built for trade in the DRC")</p>
-            <h2 id="currency-title">@L.T("Travaillez en francs congolais ou en dollars.", "Work in Congolese francs or in dollars.")</h2>
-            <p>@L.T("Choisissez la devise de votre catalogue et saisissez votre taux de change. Une opération conserve le taux enregistré lors de sa saisie. Les rapports n’additionnent pas des montants en CDF et en USD.", "Choose your catalogue currency and enter your exchange rate. Each transaction keeps the rate recorded when it was entered. Reports never add CDF and USD amounts together.")</p>
-        </div>
-        <div class="marketing-currency" data-landing-stagger aria-label="@L.T("Devises prises en charge", "Supported currencies")">
-            <div><strong class="num">CDF</strong><span>@L.T("Franc congolais", "Congolese franc")</span></div>
-            <div><strong class="num">USD</strong><span>@L.T("Dollar américain", "US dollar")</span></div>
-        </div>
-    </section>
-
-    <!-- PREMIERS PAS -->
-    <section id="demarrage" class="marketing-section" aria-labelledby="getting-started-title">
-        <div class="marketing-section-heading" data-landing-reveal>
-            <p class="section-eyebrow">@L.T("Premiers pas", "Getting started")</p>
-            <h2 id="getting-started-title">@L.T("Ouvrez votre espace en trois étapes", "Open your workspace in three steps")</h2>
-        </div>
-        <ol class="marketing-steps list-unstyled" data-landing-stagger>
-            <li class="panel-card"><span class="marketing-step-index num" aria-hidden="true">01</span><h3>@L.T("Créez votre compte", "Create your account")</h3><p>@L.T("Renseignez le nom de votre entreprise et vos identifiants. Le compte administrateur est créé avec votre espace.", "Enter your business name and your credentials. The administrator account is created with your workspace.")</p></li>
-            <li class="panel-card"><span class="marketing-step-index num" aria-hidden="true">02</span><h3>@L.T("Lisez et acceptez les conditions", "Read and accept the terms")</h3><p>@L.T("Prenez connaissance des", "Read the") <a asp-controller="Infos" asp-action="CGU">@L.T("conditions d’utilisation", "terms of use")</a> @L.T("et confirmez que vous les acceptez pour accéder au service.", "and confirm that you accept them to access the service.")</p></li>
-            <li class="panel-card"><span class="marketing-step-index num" aria-hidden="true">03</span><h3>@L.T("Personnalisez votre espace", "Customise your workspace")</h3><p>@L.T("Ajoutez votre logo, vos coordonnées et vos préférences, ou passez cette étape et ajoutez votre premier produit.", "Add your logo, contact details and preferences, or skip this step and add your first product.")</p></li>
-        </ol>
     </section>
 
     <!-- FAQ -->
@@ -349,23 +333,28 @@
             <h2 id="faq-title">@L.T("Ce qu’il faut savoir avant de commencer", "What to know before you start")</h2>
         </div>
         <div class="marketing-faq-list" data-landing-stagger>
-            <details class="panel-card"><summary>@L.T("AD Gestion Hub est-il gratuit ?", "Is AD Gestion Hub free?")</summary><p>@L.T("Oui, l’offre Accès gratuit reste gratuite et sans carte bancaire : caisse, reçus, catalogue, clients, créances et dépenses. Les offres Pro et Business ajoutent les factures PDF, le tableau de bord, les rapports, les exports et les comptes employés. Il vous faut une connexion Internet et un navigateur.", "Yes, the Free plan stays free and needs no bank card: till, receipts, catalogue, customers, receivables and expenses. Pro and Business add PDF invoices, the dashboard, reports, exports and staff accounts. You need an internet connection and a browser.")</p></details>
+            <details class="panel-card"><summary>@L.T("AD Gestion Hub convient-il à un petit commerce comme à une PME ?", "Does AD Gestion Hub fit a small shop and an SME?")</summary><p>@L.T("Oui. Un commerçant seul commence gratuitement avec la caisse, le stock, les clients et les dépenses. Une PME ajoute les factures PDF, les employés, les permissions, le pilotage et les exports quand elle en a besoin.", "Yes. A solo merchant starts free with the till, stock, customers and expenses. An SME adds PDF invoices, staff, permissions, reporting and exports when needed.")</p></details>
+            <details class="panel-card"><summary>@L.T("Le logiciel fonctionne-t-il sur téléphone ?", "Does the software work on a phone?")</summary><p>@L.T("Oui. La caisse, le catalogue, les clients et le tableau de bord sont adaptés au téléphone, à la tablette et à l’ordinateur. Une connexion Internet et un navigateur récent suffisent.", "Yes. The till, catalogue, customers and dashboard work on phone, tablet and desktop. An internet connection and a modern browser are enough.")</p></details>
+            <details class="panel-card"><summary>@L.T("AD Gestion Hub est-il gratuit ?", "Is AD Gestion Hub free?")</summary><p>@L.T("Oui, l’offre Accès gratuit reste gratuite et sans carte bancaire : caisse, reçus, catalogue, clients, créances et dépenses. Les offres Pro et Business ajoutent les factures PDF, le tableau de bord, les rapports, les exports et les comptes employés.", "Yes, the Free plan stays free and needs no bank card: till, receipts, catalogue, customers, receivables and expenses. Pro and Business add PDF invoices, the dashboard, reports, exports and staff accounts.")</p></details>
+            <details class="panel-card"><summary>@L.T("Puis-je travailler en CDF et en USD ?", "Can I work in CDF and USD?")</summary><p>@L.T("Oui. Choisissez la devise du catalogue et votre taux. Chaque vente ou règlement garde sa devise et son taux. Les rapports ne font jamais un total mélangeant CDF et USD.", "Yes. Choose the catalogue currency and your rate. Each sale or payment keeps its currency and rate. Reports never total CDF and USD together.")</p></details>
             <details class="panel-card"><summary>@L.T("Comment fonctionne le paiement annuel ?", "How does yearly billing work?")</summary><p>@L.T("Vous choisissez le mensuel ou l’annuel. L’annuel se règle en une fois et vous fait bénéficier de deux mois offerts : 90 $ par an pour Pro au lieu de 108 $, 190 $ par an pour Business au lieu de 228 $. Vous pouvez changer d’offre à tout moment.", "You choose monthly or yearly. Yearly is paid in one go and gives you two months free: 90 $ per year for Pro instead of 108 $, 190 $ per year for Business instead of 228 $. You can change plans at any time.")</p></details>
             <details class="panel-card"><summary>@L.T("AD Gestion Hub reçoit-il l’argent de mes clients ?", "Does AD Gestion Hub receive my customers’ money?")</summary><p>@L.T("Non. Vous recevez les paiements par vos moyens habituels, puis vous les enregistrez dans votre espace : espèces, Mobile Money, virement ou autre moyen configuré. Le service ne déclenche pas de transaction.", "No. You receive payments through your usual channels, then record them in your workspace: cash, Mobile Money, transfer or another configured method. The service does not trigger any transaction.")</p></details>
             <details class="panel-card"><summary>@L.T("Les documents sont-ils des factures normalisées ?", "Are the documents standardised invoices?")</summary><p>@L.T("Non. Les reçus et factures générés sont des documents commerciaux ordinaires, non normalisés DGI. Ils ne se substituent pas aux pièces fiscales exigées pour votre activité.", "No. The receipts and invoices generated are ordinary commercial documents, not DGI-standardised. They do not replace the tax documents required for your business.")</p></details>
             <details class="panel-card"><summary>@L.T("Puis-je gérer mes devis, achats et comptes bancaires ?", "Can I manage quotes, purchases and bank accounts?")</summary><p>@L.T("Pas dans la version actuelle. Les devis, le circuit d’achat fournisseur et la gestion de soldes de caisse ou de banque ne sont pas disponibles. Les anciens achats, s’il y en a, restent en lecture seule dans les rapports.", "Not in the current version. Quotes, the supplier purchase flow and cash or bank balance management are not available. Past purchases, if any, stay read-only in reports.")</p></details>
-            <details class="panel-card"><summary>@L.T("Puis-je configurer mon espace plus tard ?", "Can I configure my workspace later?")</summary><p>@L.T("Oui. Seule l’acceptation des conditions est obligatoire. Le formulaire de configuration peut être ignoré et reste accessible à l’administrateur depuis les paramètres.", "Yes. Only accepting the terms is mandatory. The setup form can be skipped and stays available to the administrator from settings.")</p></details>
         </div>
     </section>
 
     <!-- APPEL FINAL -->
-    <section class="marketing-final saasify-final" aria-labelledby="final-title">
+    <section class="marketing-final pro-final" aria-labelledby="final-title">
         <partial name="_MarketingTrace" />
         <div data-landing-reveal>
-            <p class="section-eyebrow">@L.T("Prêt à démarrer ?", "Ready to start?")</p>
-            <h2 id="final-title">@L.T("Passez de la vente au suivi de votre activité.", "Move from selling to tracking your activity.")</h2>
-            <p>@L.T("Créez votre compte gratuit, ajoutez un produit et enregistrez votre première vente.", "Create your free account, add a product and record your first sale.")</p>
+            <p class="section-eyebrow">@L.T("Votre commerce mérite mieux qu’un cahier", "Your business deserves more than a notebook")</p>
+            <h2 id="final-title">@L.T("Passez à une gestion commerciale vraiment professionnelle.", "Move to truly professional business management.")</h2>
+            <p>@L.T("Créez votre compte gratuit, ajoutez un produit et enregistrez votre première vente. Vous saurez exactement ce que vous avez vendu, encaissé et ce qu’il reste à recevoir.", "Create your free account, add a product and record your first sale. You will know exactly what you sold, collected and still have to receive.")</p>
         </div>
-        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill" data-landing-reveal>@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
+        <div class="pro-final-actions" data-landing-reveal>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
+            <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Revoir la visite", "Replay the tour")</a>
+        </div>
     </section>
 </div>
