@@ -49,8 +49,8 @@ def assert_landing_entrances(page):
     # Check elements actually started a CSS animation as we traverse the page,
     # including content far from the animated illustration in the hero.
     targets = (
-        '.public-topbar .public-nav', '#hero-title', '.pro-command',
-        '#benefices .pro-benefit-card', '#demo .pro-tour-shell',
+        '.public-topbar .public-nav', '#hero-title', '.pro-product-preview',
+        '#benefices .pro-benefit-card', '#demo .marketing-film',
         '#fonctionnalites .pro-module-card', '.pro-currency .pro-currency-card',
         '#tarifs .marketing-plan', '#demarrage .pro-start-grid > li', '#faq .marketing-faq-list > details',
         '.pro-final-actions', '.marketing-final .marketing-activity-line', '.public-footer .row > div',
@@ -92,8 +92,8 @@ def assert_touch_demo(browser, base):
         page = context.new_page()
         assert page.goto(base + '/', wait_until='domcontentloaded').ok
         # The action must work even before the entry animation settles.
-        page.get_by_role('link', name='Voir la visite interactive', exact=True).tap()
-        heading = page.locator('#demo-title')
+        page.get_by_role('link', name='Voir la vidéo', exact=True).tap()
+        heading = page.locator('#video-demo-title')
         expect(heading).to_be_in_viewport()
         assert urlparse(page.url).fragment == 'demo'
         assert heading.bounding_box()['y'] >= page.locator('.public-topbar').bounding_box()['height']
@@ -269,7 +269,7 @@ def run_browser(base, cookies, product, second_product, server_pdf):
                 expect(cta).to_be_visible()
                 expect(visitor.locator('.public-brand .brand-logo')).to_have_js_property('naturalWidth', 865)
                 expect(visitor.locator('.pro-hero')).to_be_visible()
-                expect(visitor.locator('.pro-command')).to_be_visible()
+                expect(visitor.locator('.pro-product-preview')).to_be_visible()
                 assert_accent_contrast(cta)  # no hover
                 assert_public_header_scale(visitor)
                 # assert_public_header_scale resizes the page: come back to this size's layout.
@@ -278,14 +278,9 @@ def run_browser(base, cookies, product, second_product, server_pdf):
 
             expect(visitor.locator('#hero-title')).to_contain_text(
                 'Votre activité, en clair : combien vous encaissez.')
-            preview = visitor.locator('.pro-hero-visual > .marketing-preview:not(.pro-command)')
-            expect(preview.locator('figcaption')).to_have_text('Aperçus réels · Données fictives')
-            expect(preview.locator('figcaption').get_by_role('button')).to_have_count(0)
-            command = visitor.locator('.pro-hero-visual > .pro-command')
-            expect(command.locator('figcaption')).to_have_text('Aperçu illustratif · Données fictives')
-            expect(visitor.locator('.pro-workflow-step')).to_have_count(4)
-            expect(command).to_be_visible()
-            expect(command.locator('.pro-command-toast')).to_be_visible()
+            preview = visitor.locator('.pro-product-preview')
+            expect(preview.locator('figcaption')).to_have_text('Aperçu du tableau de bord · Données fictives')
+            expect(visitor.locator('.pro-workflow-step, [data-tour]')).to_have_count(0)
             assert_landing_entrances(visitor)
             assert_touch_demo(browser, base)
 
@@ -312,38 +307,13 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             assert visitor.evaluate('!document.getAnimations().some(a => a.animationName?.startsWith("marketing-"))')
             visitor.emulate_media(reduced_motion='no-preference')
 
-            # The tour is an interactive experience, never autoplayed on load.
-            tour = visitor.locator('[data-tour]')
-            tour.scroll_into_view_if_needed()
-            expect(tour).to_have_attribute('data-tour-state', 'idle')
-            expect(visitor.locator('[data-tour-panel="0"]')).to_be_visible()
-            expect(visitor.locator('[data-tour-panel="1"]')).to_be_hidden()
-            expect(visitor.locator('[data-tour-tab]')).to_have_count(4)
-            expect(visitor.locator('[data-tour-total]')).to_have_text(re.compile(r'48\s000 CDF'))
-            expect(visitor.locator('[data-tour-stock-value]')).to_have_text('10')
-            visitor.locator('[data-tour-product][data-product="huile"]').click()
-            expect(visitor.locator('[data-tour-total]')).to_have_text(re.compile(r'70\s500 CDF'))
-            expect(visitor.locator('[data-tour-stock-value]')).to_have_text('10')
-            visitor.get_by_role('button', name='Retirer un Riz 25 kg', exact=True).click()
-            expect(visitor.locator('[data-tour-total]')).to_have_text(re.compile(r'46\s500 CDF'))
-            expect(visitor.locator('[data-tour-stock-value]')).to_have_text('11')
-            visitor.get_by_role('tab', name=re.compile('Stocker')).click()
-            expect(visitor.locator('[data-tour-panel="1"]')).to_be_visible()
-            expect(visitor.locator('[data-tour-path]')).to_have_text('/catalogue-stocks')
-            visitor.get_by_role('tab', name=re.compile('Encaisser')).click()
-            visitor.locator('[data-tour-action="2"]').click()
-            expect(visitor.locator('[data-tour-panel="3"]')).to_be_visible()
-            expect(visitor.locator('[data-tour-debt-due]')).to_have_text(re.compile(r'0 CDF'))
-            visitor.locator('[data-tour-restart]').click()
-            expect(visitor.locator('[data-tour-total]')).to_have_text(re.compile(r'48\s000 CDF'))
-            expect(visitor.locator('[data-tour-stock-value]')).to_have_text('10')
-            # Restarting relaunches the guided tour directly and hides the
-            # start overlay; the transport button then pauses it.
-            expect(tour).to_have_attribute('data-tour-state', 'playing')
-            expect(visitor.locator('[data-tour-start]')).to_be_hidden()
-            expect(visitor.locator('[data-tour-play]')).to_have_attribute('aria-pressed', 'true')
-            visitor.locator('[data-tour-play]').click()
-            expect(visitor.locator('[data-tour-play]')).to_have_attribute('aria-pressed', 'false')
+            # A single narrated video with direct, keyboard-accessible chapter navigation.
+            expect(visitor.locator('video')).to_have_count(1)
+            video = visitor.locator('#demo-video')
+            expect(video).to_have_js_property('paused', True)
+            visitor.locator('[data-film-seek="8"]').click()
+            expect(video).to_have_js_property('currentTime', 8)
+            expect(video).to_have_js_property('paused', True)
             assert visitor.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
             visitor.set_viewport_size({'width': 390, 'height': 844})
             visitor.locator('.public-footer').get_by_role('link', name='Politique de confidentialité').click()

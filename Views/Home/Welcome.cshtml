@@ -7,7 +7,6 @@
 }
 @section Scripts {
     <script src="~/js/marketing-motion.js" asp-append-version="true"></script>
-    <script src="~/js/marketing-tour.js" asp-append-version="true"></script>
 }
 <div class="marketing-page pro-landing">
     <!-- HERO : LA PROMESSE HISTORIQUE + LE MOT QUI CHANGE -->
@@ -23,7 +22,7 @@
             <p class="pro-hero-lead">@L.T("De la caisse au pilotage, AD Gestion Hub réunit vos ventes, vos stocks, vos encaissements et vos dépenses. Conçu pour les petits commerçants, les PME et les distributeurs qui veulent une gestion professionnelle — sans la complexité d’un ERP.", "From the till to reporting, AD Gestion Hub unifies sales, stock, collections and expenses. Built for small retailers, SMEs and distributors who want professional management — without ERP complexity.")</p>
             <div class="pro-hero-actions marketing-actions">
                 <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
-                <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Voir la visite interactive", "Watch the interactive tour")</a>
+                <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Voir la vidéo", "Watch the video")</a>
             </div>
             <p class="pro-hero-note">@LucideIcons.Svg("shield-check", 15) @L.T("Gratuit, sans carte bancaire. Prêt en quelques minutes. Vos données restent les vôtres.", "Free, no bank card. Ready in minutes. Your data stays yours.")</p>
             <ul class="pro-hero-checks list-unstyled mb-0">
@@ -35,7 +34,6 @@
         </div>
         <div class="pro-hero-visual">
             <partial name="_MarketingDevices" />
-            <partial name="_MarketingCommandCenter" />
         </div>
     </section>
 
@@ -63,14 +61,8 @@
         <div class="pro-proof-item"><strong class="num">24/7</strong><span>@L.T("Sur téléphone, tablette et ordinateur", "On phone, tablet and desktop")</span></div>
     </section>
 
-    <!-- APERÇU RÉEL : LE PARCOURS EN QUATRE ÉCRANS -->
-    <partial name="_MarketingWorkflow" />
-
     <!-- VIDÉO DE DÉCOUVERTE COMMENTÉE -->
     <partial name="_MarketingDemo" />
-
-    <!-- VISITE PRODUIT INTERACTIVE -->
-    <partial name="_MarketingTour" />
 
     <!-- BÉNÉFICES MÉTIER -->
     <section id="benefices" class="marketing-section pro-benefits" aria-labelledby="benefits-title">
@@ -359,7 +351,7 @@
         </div>
         <div class="pro-final-actions" data-landing-reveal>
             <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-accent btn-pill">@L.T("Créer mon compte gratuit", "Create my free account") @LucideIcons.Svg("arrow-right", 18)</a>
-            <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Revoir la visite", "Replay the tour")</a>
+            <a href="#demo" class="btn btn-secondary-outline btn-pill">@LucideIcons.Svg("play", 16) @L.T("Revoir la vidéo", "Watch the video again")</a>
         </div>
     </section>
 </div>
