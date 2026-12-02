@@ -27,6 +27,7 @@ try
     await using (var db = new ApplicationDbContext(sqliteOptions))
         await db.Database.EnsureCreatedAsync();
     await RunAsync(sqliteOptions);
+    await EmailSmoke.RunAsync();
     Console.WriteLine("Scénarios métier SQLite réussis.");
 
     Check(Money.AvailableCurrencies(new StoreSettings { CountryCode = "CD", PrimaryCurrencyCode = "CDF", CdfPerUsd = 2800m }).SequenceEqual(new[] { "CDF", "USD" }),
@@ -297,7 +298,7 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
     var client = new Client { BoutiqueId = a.Id, Name = "- Client du test CSV" };
     var otherClient = new Client { BoutiqueId = b.Id, Name = "Client B" };
     var supplier = new Supplier { BoutiqueId = a.Id, Name = "Fournisseur A" };
-    var rice = new Product { BoutiqueId = a.Id, Name = "Riz", SalePrice = 2800m, PurchasePrice = 1100m };
+    var rice = new Product { BoutiqueId = a.Id, Name = "Riz", SalePrice = 2800m, PurchasePrice = 1100m, StockAlertThreshold = 4 };
     var salt = new Product { BoutiqueId = a.Id, Name = "Sel", SalePrice = 700m, PurchasePrice = 400m };
     var foreign = new Product { BoutiqueId = b.Id, Name = "Stock B", SalePrice = 99m, StockQuantity = 10 };
     var employee = new ApplicationUser { BoutiqueId = a.Id, UserName = "caisse-recette", FullName = "Prénom Recette" };
@@ -332,6 +333,8 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
         "le journal utilise le compte de la boutique plutôt que l’ancien identifiant du cookie");
     Equal(6000m, sale.FinalPrice, "total net de la remise");
     Equal(4600m, sale.Balance, "solde de vente initial");
+    Check(sale.LowStockChanges.Count == 1 && sale.LowStockChanges[0] == new LowStockChange("Riz", 3),
+        "alerte uniquement lors du franchissement du seuil et pas pour un produit déjà sous le seuil");
     Equal(3, await Quantity(rice), "décrément de stock");
     Equal(0, await Quantity(salt), "rupture à zéro");
     var moment = new ReportPeriod(today, today);
@@ -447,6 +450,18 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
     var logo = await db.StoreLogos.AsNoTracking().SingleAsync(l => l.BoutiqueId == a.Id);
     foreach (var document in new[] { pdf.SalePdf(second, settings), pdf.SalePdf(second, settings, logo.Png), pdf.ReportPdf(usd) })
         Check(Encoding.ASCII.GetString(document, 0, 5) == "%PDF-", "document PDF valide");
+    var longInvoice = new Sale
+    {
+        DocumentType = "Invoice", DocumentNumber = "FAC-LONG-001", CustomerName = new string('A', 150),
+        CurrencyCode = "CDF", FinalPrice = 100_000_000_000m,
+        Items = Enumerable.Range(1, 50).Select(i => new SaleItem
+        {
+            ProductName = $"Article {i} " + new string('X', 150), Quantity = 1,
+            UnitPrice = 2_000_000_000m, LineTotal = 2_000_000_000m
+        }).ToList()
+    };
+    foreach (var document in new[] { pdf.SalePdf(longInvoice, settings, logo.Png), pdf.SalePdf(longInvoice, settings, null, true) })
+        Check(Encoding.ASCII.GetString(document, 0, 5) == "%PDF-", "facture longue multipage en français et anglais");
     var csv = Encoding.UTF8.GetString(ReportExport.Csv(historical));
     Check(csv.StartsWith("\uFEFFRubrique;", StringComparison.Ordinal) && csv.Contains("'- Client du test CSV", StringComparison.Ordinal), "CSV encodé et texte client non interprété");
     using var zip = new ZipArchive(new MemoryStream(ReportExport.Excel(usd)), ZipArchiveMode.Read);

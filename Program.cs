@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using QuestPDF.Infrastructure;
+using Resend;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using System.Globalization;
 using System.IO.Compression;
 
@@ -33,6 +35,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // --- SERVICES MÉTIER & LOCALISATION ---
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddOptions();
+builder.Services.Configure<ResendClientOptions>(options => options.ApiToken = builder.Configuration["Resend:ApiKey"] ?? "");
+builder.Services.AddHttpClient<ResendClient>(client => client.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddTransient<IResend>(services => services.GetRequiredService<ResendClient>());
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<LowStockNotifier>();
+builder.Services.AddScoped<IEmailSender, IdentityEmailSender>();
+builder.Services.AddScoped<EmailLinks>();
 builder.Services.AddScoped<IAppLocalizer, AppLocalizer>();
 builder.Services.AddScoped<LocalizedModelStateFilter>();
 builder.Services.AddScoped<ICacheService, CacheService>();

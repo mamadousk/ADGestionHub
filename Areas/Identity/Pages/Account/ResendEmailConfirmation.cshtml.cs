@@ -1,3 +1,4 @@
+using AdGestionHub.Services;
 using AdGestionHub.Models;
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
@@ -21,12 +22,14 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
     public class ResendEmailConfirmationModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IEmailSender _emailSender;
+        private readonly IEmailService _emailSender;
+        private readonly EmailLinks _links;
 
-        public ResendEmailConfirmationModel(UserManager<ApplicationUser> userManager, IEmailSender emailSender)
+        public ResendEmailConfirmationModel(UserManager<ApplicationUser> userManager, IEmailService emailSender, EmailLinks links)
         {
             _userManager = userManager;
             _emailSender = emailSender;
+            _links = links;
         }
 
         /// <summary>
@@ -75,12 +78,9 @@ namespace AdGestionHub.Areas.Identity.Pages.Account
             var callbackUrl = Url.Page(
                 "/Account/ConfirmEmail",
                 pageHandler: null,
-                values: new { userId = userId, code = code },
-                protocol: Request.Scheme);
-            await _emailSender.SendEmailAsync(
-                Input.Email,
-                "Confirm your email",
-                $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                values: new { userId = userId, code = code });
+            var absoluteUrl = _links.Absolute(callbackUrl);
+            if (absoluteUrl != null) await _emailSender.SendConfirmationAsync(Input.Email, absoluteUrl);
 
             ModelState.AddModelError(string.Empty, "Verification email sent. Please check your email.");
             return Page();

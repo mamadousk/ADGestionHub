@@ -697,6 +697,11 @@ def run(base, db_file, superadmin):
     })
     sale = id_from(path, 'Sales')
     sale_detail = small_text(payload)
+    assert 'Envoyer le document par e-mail' in sale_detail and 'client@example.test' in sale_detail
+    _, invalid_email_result, _ = a.post(f'/Sales/EmailDocument/{sale}', {'recipient': 'invalide'}, source=f'/Sales/Details/{sale}')
+    assert 'adresse e-mail valide' in small_text(invalid_email_result)
+    _, email_result, _ = a.post(f'/Sales/EmailDocument/{sale}', {'recipient': 'client@example.test'}, source=f'/Sales/Details/{sale}')
+    assert 'n’a pas pu être envoyé' in small_text(email_result)  # no test API key
     assert '3 000,00 CDF' in sale_detail
     assert '<span>Bénéfice</span>' in sale_detail and '2 199,30 CDF' in sale_detail
     # Updating the catalogue after the sale must not rewrite the historical unit cost.

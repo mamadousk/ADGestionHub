@@ -499,6 +499,9 @@ def run_browser(base, cookies, product, second_product, server_pdf):
             expect(page.locator('.print-document')).to_contain_text('non normalisé DGI')
             assert_receipt_pdf(page.pdf(format='A4'))
             assert_receipt_pdf(server_pdf)
+            invoice_text = ' '.join(' '.join(p.extract_text().split()) for p in PdfReader(BytesIO(server_pdf)).pages)
+            for expected in ('Facture commerciale', 'FAC-', 'Prix unitaire', 'Reste à régler', 'CDF'):
+                assert expected in invoice_text, (expected, invoice_text[:1000])
             assert not failures, failures
             print('Chromium : marges de la vitrine et de la configuration, liens légaux, contraste clavier, '
                   'onboarding, clavier et caisse tactile, stock, remise, devises, acompte, monnaie et PDF validés.')

@@ -54,3 +54,20 @@ Pour les scénarios SQL Server, configurez `ADGH_SMOKE_SQLSERVER` vers un serveu
 ## Déploiement et pilote
 
 Consultez le [guide d’exploitation](docs/exploitation-mvp.md) avant toute migration. Pour une recette sous IIS chez MonsterASP, suivez le [guide de déploiement et de diagnostic de l’erreur 500.30](docs/deploiement-monsterasp.md). L’ouverture au public suppose notamment une restauration testée, la validation du déploiement SQL Server, la vérification des textes légaux et un pilote avec 5 à 10 entreprises.
+
+### E-mails transactionnels Resend
+
+Le service utilise le SDK officiel Resend et l’expéditeur `AdGestionHub <noreply@adhilix.com>`. Il faut configurer une clé d’envoi et **l’origine publique HTTPS réelle** de l’application. Ne partagez jamais la clé dans un dépôt ou un message.
+
+En développement, depuis le dossier du projet :
+
+```bash
+dotnet user-secrets set "Resend:ApiKey" "VOTRE_CLÉ_RESEND"
+dotnet user-secrets set "App:PublicBaseUrl" "https://votre-domaine-public"
+```
+
+En production, renseignez `Resend__ApiKey` et `App__PublicBaseUrl` dans les variables d’environnement ou un gestionnaire de secrets. L’URL doit être une origine absolue sans chemin ni paramètres, avec HTTPS. En développement uniquement, HTTP est autorisé pour les essais locaux. Les liens d’authentification ne sont jamais construits à partir de l’en-tête Host de la requête. Sans clé ou origine configurée, aucun lien de confirmation ou de réinitialisation n’est envoyé ; les échecs sont journalisés sans le contenu ni les secrets. Le compte reste utilisable sans confirmation obligatoire, comme auparavant. Conservez les clés ASP.NET Data Protection de manière persistante entre redémarrages et instances pour que les liens Identity restent valides.
+
+Pour tester un envoi réel, connectez-vous en **SuperAdmin**, ouvrez `/EmailTest` et cliquez sur « Envoyer l’e-mail de test ». L’envoi est limité à l’adresse du compte connecté, protégé par autorisation et anti-CSRF. L’identifiant retourné indique une **acceptation par Resend**, pas une livraison : vérifiez le statut `Delivered` dans les journaux Resend. La configuration de réception Resend n’est pas nécessaire pour envoyer.
+
+L’inscription envoie une confirmation ; la récupération de mot de passe et les pages de gestion d’e-mail utilisent le même service. Depuis le détail d’une vente, une personne autorisée à voir le document peut envoyer explicitement le PDF à l’adresse choisie. Après une vente ou un ajustement manuel à la baisse, une alerte est envoyée aux administrateurs de la boutique ayant une adresse confirmée lorsque le stock franchit le seuil ; aucune alerte répétée n’est envoyée si le stock reste sous le seuil. Les notifications de stock sont envoyées après validation de l’opération et ne peuvent pas l’annuler. La création d’un produit déjà sous le seuil et la modification du seuil ne déclenchent pas d’alerte. Il n’y a pas de file persistante ni de nouvelle tentative automatique si Resend est indisponible : une notification peut être perdue et les envois peuvent ajouter un délai à l’action.

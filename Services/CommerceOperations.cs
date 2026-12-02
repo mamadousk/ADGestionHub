@@ -163,13 +163,20 @@ public sealed class CommerceOperations(ApplicationDbContext db, CommerceWriter w
         sale.DocumentNumber = number;
         settings.NextInvoiceNumber = next;
         var warnings = new HashSet<int>();
+        var crossings = new Dictionary<int, LowStockChange>();
         foreach (var line in sale.Items.OrderBy(i => i.ProductId))
         {
             var product = products[line.ProductId!.Value];
             var remaining = await stock.ApplyAsync(sale.BoutiqueId, product, -line.Quantity, "Vente", sale.Number, sale.SaleDate, actorUserId: sale.CreatedByUserId);
-            if (remaining <= product.StockAlertThreshold) warnings.Add(product.Id);
+            if (remaining <= product.StockAlertThreshold)
+            {
+                warnings.Add(product.Id);
+                if (remaining + line.Quantity > product.StockAlertThreshold || crossings.ContainsKey(product.Id))
+                    crossings[product.Id] = new LowStockChange(product.Name, remaining);
+            }
         }
         sale.StockWarnings = warnings.Count;
+        sale.LowStockChanges = crossings.Values.ToList();
         db.Sales.Add(sale);
         await db.SaveChangesAsync(); // Get the sale ID; the writer still commits the sale and journal together.
         await writer.AuditAsync(sale.BoutiqueId, $"Vente {sale.Number} enregistrée",

@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text;
+using Microsoft.AspNetCore.WebUtilities;
 using AdGestionHub.Data;
 using AdGestionHub.Models;
 using AdGestionHub.Services;
@@ -11,7 +13,7 @@ namespace AdGestionHub.Areas.Identity.Pages.Account;
 
 [AllowAnonymous]
 public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-    ApplicationDbContext db, CommerceWriter writer, ILogger<RegisterModel> logger, IAppLocalizer localizer) : PageModel
+    ApplicationDbContext db, CommerceWriter writer, ILogger<RegisterModel> logger, IAppLocalizer localizer, IEmailService emails, EmailLinks links) : PageModel
 {
     [BindProperty] public InputModel Input { get; set; } = new();
     public string? ReturnUrl { get; private set; }
@@ -99,6 +101,18 @@ public class RegisterModel(UserManager<ApplicationUser> users, SignInManager<App
                 ModelState.AddModelError("", localizer.T("L'entreprise n'a pas pu être créée. Réessayez dans quelques instants.", "The business could not be created. Try again in a moment."));
                 return Page();
             }
+        }
+        // The account is committed first: an unavailable mail provider must not undo registration.
+        try
+        {
+            var code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(await users.GenerateEmailConfirmationTokenAsync(user)));
+            var path = Url.Page("/Account/ConfirmEmail", pageHandler: null, values: new { area = "Identity", userId = user.Id, code });
+            var url = links.Absolute(path);
+            if (url != null) await emails.SendConfirmationAsync(email, url);
+        }
+        catch (Exception error)
+        {
+            logger.LogWarning("Confirmation e-mail non envoyée ({ErrorType}).", error.GetType().Name);
         }
         await signIn.SignInAsync(user, isPersistent: false);
         return RedirectToAction("Terms", "Onboarding", new { area = "" });

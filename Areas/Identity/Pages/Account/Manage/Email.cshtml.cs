@@ -1,4 +1,5 @@
-﻿// ==================== FILE: Areas/Identity/Pages/Account/Manage/Email.cshtml.cs ====================
+using AdGestionHub.Services;
+// ==================== FILE: Areas/Identity/Pages/Account/Manage/Email.cshtml.cs ====================
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.Encodings.Web;
@@ -16,16 +17,18 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly IEmailSender _emailSender;
+        private readonly IEmailService _emailSender;
+        private readonly EmailLinks _links;
 
         public EmailModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            IEmailSender emailSender)
+            IEmailService emailSender, EmailLinks links)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _emailSender = emailSender;
+            _links = links;
         }
 
         public string Email { get; set; }
@@ -93,14 +96,10 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
                 var callbackUrl = Url.Page(
                     "/Account/ConfirmEmailChange",
                     pageHandler: null,
-                    values: new { area = "Identity", userId = userId, email = Input.NewEmail, code = code },
-                    protocol: Request.Scheme);
-                await _emailSender.SendEmailAsync(
-                    Input.NewEmail,
-                    "Confirm your email",
-                    $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
-
-                StatusMessage = "Confirmation link to change email sent. Please check your email.";
+                    values: new { area = "Identity", userId = userId, email = Input.NewEmail, code = code });
+                var absoluteUrl = _links.Absolute(callbackUrl);
+                var sent = absoluteUrl != null && (await _emailSender.SendConfirmationAsync(Input.NewEmail, absoluteUrl)).Accepted;
+                StatusMessage = sent ? "Confirmation link accepted for delivery. Please check your email." : "Unable to send the confirmation email. Please try again later.";
                 return RedirectToPage();
             }
 
@@ -129,14 +128,10 @@ namespace AdGestionHub.Areas.Identity.Pages.Account.Manage
             var callbackUrl = Url.Page(
                 "/Account/ConfirmEmail",
                 pageHandler: null,
-                values: new { area = "Identity", userId = userId, code = code },
-                protocol: Request.Scheme);
-            await _emailSender.SendEmailAsync(
-                email,
-                "Confirm your email",
-                $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
-
-            StatusMessage = "Verification email sent. Please check your email.";
+                values: new { area = "Identity", userId = userId, code = code });
+            var absoluteUrl = _links.Absolute(callbackUrl);
+            var sent = absoluteUrl != null && (await _emailSender.SendConfirmationAsync(email, absoluteUrl)).Accepted;
+            StatusMessage = sent ? "Verification email accepted for delivery. Please check your email." : "Unable to send the verification email. Please try again later.";
             return RedirectToPage();
         }
     }
