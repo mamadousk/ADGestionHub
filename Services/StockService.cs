@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AdGestionHub.Services;
 
-public sealed class StockService(ApplicationDbContext db)
+public sealed class StockService(ApplicationDbContext db, TenantAccessGuard access)
 {
     public const int MaximumStock = 10_000_000;
 
@@ -13,6 +13,7 @@ public sealed class StockService(ApplicationDbContext db)
     {
         if (db.Database.CurrentTransaction is null)
             throw new InvalidOperationException("Un mouvement doit faire partie d'une transaction de stock.");
+        await access.RequireMemberAsync(shop);
         if (product.BoutiqueId != shop || delta == 0 || delta < -MaximumStock || delta > MaximumStock)
             throw new CommerceRuleException("Mouvement de stock invalide.");
 

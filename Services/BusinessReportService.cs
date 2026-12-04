@@ -5,11 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AdGestionHub.Services;
 
-public sealed class BusinessReportService(ApplicationDbContext db)
+public sealed class BusinessReportService(ApplicationDbContext db, TenantAccessGuard access)
 {
     public async Task<BusinessReport> BuildAsync(int shop, StoreSettings settings, ReportPeriod period, string currency, bool finance,
         bool includeSaleItems = true, bool includeProfit = false)
     {
+        await access.RequireReportAccessAsync(shop);
+        if (settings.BoutiqueId != shop) throw new CommerceNotFoundException();
         var until = period.Until;
         var salesQuery = SalesUntil(shop, until, currency).Where(s => s.SaleDate >= period.Start);
         if (includeSaleItems || includeProfit) salesQuery = salesQuery.Include(s => s.Items.Where(i => i.BoutiqueId == shop));
@@ -30,13 +32,14 @@ public sealed class BusinessReportService(ApplicationDbContext db)
 
     // These are activity lists, not financial aggregates. They keep the original currency on
     // each document (and keep cancellations visible) rather than letting the totals filter hide an operation.
-    public Task<List<Sale>> SaleActivityAsync(int shop, ReportPeriod period, int? limit, CancellationToken ct)
+    public async Task<List<Sale>> SaleActivityAsync(int shop, ReportPeriod period, int? limit, CancellationToken ct)
     {
+        await access.RequireReportAccessAsync(shop);
         var until = period.Until;
         IQueryable<Sale> query = db.Sales.AsNoTracking().Where(s => s.BoutiqueId == shop && s.SaleDate >= period.Start && s.SaleDate < until)
             .OrderByDescending(s => s.SaleDate).ThenByDescending(s => s.Id);
         if (limit.HasValue) query = query.Take(limit.Value);
-        return query.ToListAsync(ct);
+        return await query.ToListAsync(ct);
     }
 
     public async Task<PeriodOperations> ActivityAsync(int shop, ReportPeriod period, CancellationToken ct) => new(
@@ -60,6 +63,7 @@ public sealed class BusinessReportService(ApplicationDbContext db)
 
     public async Task<IReadOnlyList<DocumentBalance>> OutstandingAsync(int shop, DateTime until, string? currency = null, bool includeSupplierHistory = false)
     {
+        await access.RequireReportAccessAsync(shop);
         // Compute paid amounts up to the closing date; later payments must not rewrite a past balance.
         var sales = await SalesUntil(shop, until, currency).Where(s => s.FinalPrice > 0)
             .Include(s => s.Payments.Where(p => p.RecordedAt < until)).ToListAsync();

@@ -6,13 +6,14 @@ namespace AdGestionHub.Services;
 public sealed record LowStockChange(string ProductName, int Quantity);
 
 // Call only after the stock transaction has committed. No writes or emails inside the transaction.
-public sealed class LowStockNotifier(ApplicationDbContext db, IEmailService emails, ILogger<LowStockNotifier> logger)
+public sealed class LowStockNotifier(ApplicationDbContext db, IEmailService emails, ILogger<LowStockNotifier> logger, TenantAccessGuard access)
 {
     public async Task NotifyAsync(int shop, IReadOnlyList<LowStockChange> products)
     {
         if (products.Count == 0) return;
         try
         {
+            await access.RequireMemberAsync(shop);
             var name = await db.StoreSettings.AsNoTracking().Where(s => s.BoutiqueId == shop)
                 .Select(s => s.StoreName).FirstOrDefaultAsync() ?? "AdGestionHub";
             var addresses = await (from user in db.Users.AsNoTracking()

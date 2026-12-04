@@ -755,8 +755,8 @@ def run(base, db_file, superadmin):
     assert 'Bénéfice' not in small_text(payload)
     logo_a = receipt_logo(payload)
     assert logo_a and 'Merci pour votre passage.' in small_text(payload)
-    a.post('/Expenses/Create', {'Description': 'Transport test', 'Amount': '2,35', 'CurrencyCode': 'USD',
-                              'Category': 'Transport', 'PaymentMethod': 'Espèces', 'Date': time.strftime('%Y-%m-%d')})
+    expense_a = id_from(a.post('/Expenses/Create', {'Description': 'Transport test', 'Amount': '2,35', 'CurrencyCode': 'USD',
+                              'Category': 'Transport', 'PaymentMethod': 'Espèces', 'Date': time.strftime('%Y-%m-%d')})[0], 'Expenses')
     _, report, _ = a.request('/Reports/Index?currency=USD')
     assert 'Transport test' in small_text(report) and 'Historique fournisseurs' not in small_text(report)
 
@@ -851,8 +851,70 @@ def run(base, db_file, superadmin):
     assert mime == 'application/pdf'
     verify_staff_access(base, db_file, a, b, password, product, client, sale)
     verify_session_navigation(base, email_a, password, sale)
+    verify_two_tenant_writes(a, b, db_file, product, client, sale, expense_a)
     verify_broadcasts(base, db_file, a, b, staff, public, superadmin)
     print('Parcours HTTP : connexion, déconnexion, double authentification, CGU, configuration, logo, ventes, rapports et isolation réussis.')
+
+
+def verify_two_tenant_writes(a, b, db_file, product_a, client_a, sale_a, expense_a):
+    # Both tenants have real activity. Submitted ownership fields must never set ownership.
+    product_form = {'Name': 'Produit confidentiel B', 'PurchasePrice': '100', 'SalePrice': '500',
+                    'StockQuantity': '5', 'CatalogCurrencyCode': 'CDF', 'BoutiqueId': '-1', 'UserId': 'forged'}
+    product_b = id_from(b.post('/Products/Create', product_form)[0], 'Products')
+    client_b = id_from(b.post('/Clients/Create', {'Name': 'Client confidentiel B', 'BoutiqueId': '-1'})[0], 'Clients')
+    sale_b = id_from(b.post('/Sales/Create', {'ClientId': client_b, 'CurrencyCode': 'CDF',
+        'Items[0].ProductId': product_b, 'Items[0].Quantity': '1', 'PaymentMode': 'Unpaid',
+        'BoutiqueId': '-1', 'CreatedByUserId': 'forged'})[0], 'Sales')
+    expense_b = id_from(b.post('/Expenses/Create', {'Description': 'Dépense confidentielle B', 'Amount': '25',
+        'CurrencyCode': 'CDF', 'Category': 'Transport', 'Date': str(date.today()), 'PaymentMethod': 'Espèces',
+        'BoutiqueId': '-1', 'UserId': 'forged'})[0], 'Expenses')
+
+    for actor, foreign_product, foreign_client, foreign_sale, foreign_expense in ((a, product_b, client_b, sale_b, expense_b),
+                                                                                   (b, product_a, client_a, sale_a, expense_a)):
+        for path in (f'/Products/Details/{foreign_product}', f'/Products/Edit/{foreign_product}',
+                     f'/Clients/Details/{foreign_client}', f'/Clients/Edit/{foreign_client}',
+                     f'/Expenses/Details/{foreign_expense}', f'/Expenses/Edit/{foreign_expense}',
+                     f'/Sales/Details/{foreign_sale}', f'/Sales/Receipt/{foreign_sale}?format=pdf'):
+            actor.request(path, expected=404)
+        actor.post(f'/Products/Edit/{foreign_product}', {**product_form, 'Name': 'Tentative étrangère'}, source='/Products', expected=404)
+        actor.post(f'/Products/Delete/{foreign_product}', {}, source='/Products', expected=404)
+        actor.post(f'/Clients/Edit/{foreign_client}', {'Name': 'Tentative étrangère'}, source='/Clients', expected=404)
+        actor.post(f'/Clients/Delete/{foreign_client}', {}, source='/Clients', expected=404)
+        actor.post(f'/Expenses/Edit/{foreign_expense}', {'Description': 'Tentative étrangère', 'Amount': '1',
+            'CurrencyCode': 'CDF', 'Category': 'Autre', 'PaymentMethod': 'Espèces', 'Date': str(date.today())}, source='/Expenses', expected=404)
+        actor.post(f'/Expenses/Delete/{foreign_expense}', {}, source='/Expenses', expected=404)
+        actor.post(f'/Products/Adjust/{foreign_product}', {'Quantity': '1', 'IsEntry': 'true', 'Reason': 'Tentative'}, source='/Products', expected=404)
+        actor.post(f'/Sales/Delete/{foreign_sale}', {'reason': 'Tentative'}, source='/Products', expected=404)
+        actor.post(f'/Sales/EmailDocument/{foreign_sale}', {'recipient': 'recipient@example.test'}, source='/Products', expected=404)
+        actor.post(f'/Payments/Settle/{foreign_sale}?target=Sale', {'Amount': '1', 'CurrencyCode': 'CDF', 'Method': 'Espèces'}, source='/Products', expected=404)
+        # A foreign item or client cannot be used to create a document either.
+        with sqlite3.connect(db_file) as db:
+            before = db.execute('SELECT COUNT(*) FROM Sales').fetchone()[0]
+        own_product = product_a if actor is a else product_b
+        own_client = client_a if actor is a else client_b
+        for item, client in ((foreign_product, own_client), (own_product, foreign_client)):
+            path, _, _ = actor.post('/Sales/Create', {'ClientId': client, 'CurrencyCode': 'CDF',
+                'Items[0].ProductId': item, 'Items[0].Quantity': '1', 'PaymentMode': 'Unpaid'}, source='/Sales/Create')
+            assert path == '/Sales/Create', path
+        with sqlite3.connect(db_file) as db:
+            assert db.execute('SELECT COUNT(*) FROM Sales').fetchone()[0] == before
+
+    dashboard_b = small_text(b.request('/Home/Index?currency=CDF')[1])
+    assert '500,00 CDF' in dashboard_b and '25,00 CDF' in dashboard_b
+    assert '4 000,00 CDF' not in dashboard_b
+    for path in ('/Products', '/Clients', '/Sales/Index', '/Expenses', '/Home/Index', '/Reports/Index', '/Reports/Export?format=csv'):
+        assert 'confidentiel B' not in small_text(a.request(path)[1]), path
+    for path in ('/Products', '/Clients', '/Sales/Index', '/Home/Index', '/Reports/Index', '/Reports/Export?format=csv'):
+        text = small_text(b.request(path)[1])
+        assert 'Riz Pilote' not in text and 'Client confidentiel A' not in text, path
+    with sqlite3.connect(db_file) as db:
+        assert db.execute('SELECT Name, StockQuantity FROM Products WHERE Id = ?', (product_b,)).fetchone() == ('Produit confidentiel B', 4)
+        assert db.execute('SELECT COUNT(*) FROM Sales WHERE Id = ? AND IsCancelled = 0', (sale_b,)).fetchone() == (1,)
+        assert db.execute('SELECT COUNT(*) FROM Expenses WHERE Id = ?', (expense_b,)).fetchone() == (1,)
+        assert db.execute('SELECT COUNT(DISTINCT BoutiqueId) FROM Products WHERE Id IN (?, ?)', (product_a, product_b)).fetchone() == (2,)
+        assert db.execute('SELECT COUNT(*) FROM Products p JOIN AspNetUsers u ON u.Id = p.UserId AND u.BoutiqueId = p.BoutiqueId WHERE p.Id = ?', (product_b,)).fetchone() == (1,)
+        assert db.execute('SELECT COUNT(*) FROM Sales s JOIN AspNetUsers u ON u.Id = s.CreatedByUserId AND u.BoutiqueId = s.BoutiqueId WHERE s.Id = ?', (sale_b,)).fetchone() == (1,)
+        assert db.execute('SELECT COUNT(*) FROM Expenses e JOIN AspNetUsers u ON u.Id = e.UserId AND u.BoutiqueId = e.BoutiqueId WHERE e.Id = ?', (expense_b,)).fetchone() == (1,)
 
 
 def main():
