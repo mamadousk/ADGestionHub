@@ -48,6 +48,7 @@ builder.Services.AddScoped<LocalizedModelStateFilter>();
 builder.Services.AddScoped<ICacheService, CacheService>();
 builder.Services.AddScoped<IBoutiqueService, BoutiqueService>();
 builder.Services.AddScoped<ITenantContextService, TenantContextService>();
+builder.Services.AddScoped<TenantAccessGuard>();
 builder.Services.AddScoped<CommerceWriter>();
 builder.Services.AddScoped<StockService>();
 builder.Services.AddScoped<CommerceOperations>();

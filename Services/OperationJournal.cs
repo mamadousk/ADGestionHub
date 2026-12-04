@@ -11,7 +11,7 @@ public sealed record OperationAuthor(string? Name, string? Identifier)
     public string Caption => string.IsNullOrWhiteSpace(Identifier) || Identifier == Label ? Label : $"{Label} · {Identifier}";
 }
 
-public sealed class OperationJournal(ApplicationDbContext db)
+public sealed class OperationJournal(ApplicationDbContext db, TenantAccessGuard access)
 {
     public const int PageSize = 25;
 
@@ -20,6 +20,7 @@ public sealed class OperationJournal(ApplicationDbContext db)
 
     public async Task<IReadOnlyDictionary<string, OperationAuthor>> AuthorsAsync(int shop, IEnumerable<string?> userIds, CancellationToken ct)
     {
+        await access.RequireMemberAsync(shop);
         var authors = new Dictionary<string, OperationAuthor>();
         foreach (var ids in userIds.OfType<string>().Where(id => id.Length != 0).Distinct().Chunk(500))
         {
@@ -40,6 +41,7 @@ public sealed class OperationJournal(ApplicationDbContext db)
 
     public async Task<IReadOnlyDictionary<int, OperationAuthor>> ClientAuthorsAsync(int shop, IEnumerable<int> clientIds, CancellationToken ct)
     {
+        await access.RequireMemberAsync(shop);
         var authors = new Dictionary<int, OperationAuthor>();
         foreach (var ids in clientIds.Distinct().Chunk(500))
         {
@@ -56,6 +58,7 @@ public sealed class OperationJournal(ApplicationDbContext db)
     public async Task<(IReadOnlyList<StaffActivityEntry> Entries, bool HasNext)> HistoryAsync(int shop, string employeeId,
         DateTime? from, DateTime? until, int pageNumber, CancellationToken ct)
     {
+        await access.RequireMemberAsync(shop);
         var journal = Audit(shop).Where(l => l.ActorUserId == employeeId);
         // Recover only older documents with an explicit author ID. Never match an old audit by
         // username/email (which can be reused), nor credit a later payment to the original seller.

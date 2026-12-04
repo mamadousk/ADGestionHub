@@ -282,11 +282,12 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
 {
     await using var db = new ApplicationDbContext(options);
     var http = new HttpContextAccessor();
-    var writer = new CommerceWriter(db, http);
-    var stock = new StockService(db);
+    var access = new TenantAccessGuard(db, http);
+    var writer = new CommerceWriter(db, http, access);
+    var stock = new StockService(db, access);
     var operations = new CommerceOperations(db, writer, stock);
-    var reports = new BusinessReportService(db);
-    var journal = new OperationJournal(db);
+    var reports = new BusinessReportService(db, access);
+    var journal = new OperationJournal(db, access);
     var today = DateTime.Today;
     var a = new Boutique { Nom = "Commerce pilote A", Email = "a@example.test" };
     var b = new Boutique { Nom = "Commerce pilote B", Email = "b@example.test" };
@@ -302,7 +303,8 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
     var salt = new Product { BoutiqueId = a.Id, Name = "Sel", SalePrice = 700m, PurchasePrice = 400m };
     var foreign = new Product { BoutiqueId = b.Id, Name = "Stock B", SalePrice = 99m, StockQuantity = 10 };
     var employee = new ApplicationUser { BoutiqueId = a.Id, UserName = "caisse-recette", FullName = "Prénom Recette" };
-    db.AddRange(settings, client, otherClient, supplier, rice, salt, foreign, employee);
+    var otherEmployee = new ApplicationUser { BoutiqueId = b.Id, UserName = "caisse-autre" };
+    db.AddRange(settings, client, otherClient, supplier, rice, salt, foreign, employee, otherEmployee);
     await db.SaveChangesAsync();
     http.HttpContext = new DefaultHttpContext
     {
@@ -378,7 +380,7 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
         await using var fresh = new ApplicationDbContext(options);
         try
         {
-            await new CommerceOperations(fresh, new CommerceWriter(fresh, http), new StockService(fresh))
+            await new CommerceOperations(fresh, new CommerceWriter(fresh, http, new TenantAccessGuard(fresh, http)), new StockService(fresh, new TenantAccessGuard(fresh, http)))
                 .RecordPaymentAsync(a.Id, "Sale", sale.Id, PaymentOf(1600m));
             return true;
         }
@@ -413,7 +415,27 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
     Equal(2m, usd.SupplierPayments, "décaissement historique distinct de l'achat");
     Equal(0m, usd.Expensed, "aucun double compte d'un règlement historique en dépenses");
     Check(!(await reports.OutstandingAsync(a.Id, moment.Until)).Any(x => x.Kind == "Purchase"), "l'écran des créances ne contient pas de dettes fournisseurs");
-    var empty = await reports.BuildAsync(b.Id, new StoreSettings(), moment, "USD", finance: true);
+    await Throws<CommerceNotFoundException>(() => reports.BuildAsync(b.Id, new StoreSettings { BoutiqueId = b.Id }, moment, "USD", finance: true));
+    await Throws<CommerceNotFoundException>(() => writer.ExecuteAsync(b.Id, () => Task.FromResult(true)));
+    await Throws<CommerceNotFoundException>(() => writer.SettingsAsync(b.Id));
+    await Throws<CommerceNotFoundException>(() => journal.ClientAuthorsAsync(b.Id, [otherClient.Id], default));
+    await using (var transaction = await db.Database.BeginTransactionAsync())
+    {
+        await Throws<CommerceNotFoundException>(() => stock.ApplyAsync(b.Id, foreign, 1, "Tentative", null, DateTime.Now));
+        await transaction.RollbackAsync();
+    }
+    var originalPrincipal = http.HttpContext!.User;
+    http.HttpContext.User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, otherEmployee.Id)], "Recette"));
+    var empty = await reports.BuildAsync(b.Id, new StoreSettings { BoutiqueId = b.Id }, moment, "USD", finance: true);
+    await Throws<CommerceNotFoundException>(() => reports.BuildAsync(b.Id, settings, moment, "USD", finance: true));
+    await Throws<CommerceNotFoundException>(() => reports.BuildAsync(a.Id, settings, moment, "USD", finance: true));
+    await Throws<CommerceNotFoundException>(() => operations.CancelSaleAsync(b.Id, sale.Id, "Tentative"));
+    await Throws<CommerceNotFoundException>(() => operations.RecordPaymentAsync(b.Id, "Sale", sale.Id, PaymentOf(1m)));
+    await Throws<CommerceRuleException>(() => operations.SellAsync(b.Id, new SaleInput { ClientId = client.Id, PaymentMode = "Unpaid", Items = [Line(foreign, 1)] }, false));
+    http.HttpContext.User = new ClaimsPrincipal(new ClaimsIdentity());
+    await Throws<CommerceNotFoundException>(() => writer.ExecuteAsync(a.Id, () => Task.FromResult(true)));
+    await Throws<CommerceNotFoundException>(() => reports.SaleActivityAsync(a.Id, moment, 5, default));
+    http.HttpContext.User = originalPrincipal;
     Check(empty.Sales.Count == 0 && !empty.HasSupplierHistory && !Encoding.UTF8.GetString(ReportExport.Csv(empty)).Contains("fournisseur"), "rapport et archives isolés");
 
     var second = await operations.SellAsync(a.Id, new SaleInput
@@ -428,8 +450,11 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
     var operationsInPeriod = await reports.ActivityAsync(a.Id, bothDays, default);
     Check(operationsInPeriod.Sales.Select(s => s.CurrencyCode).SequenceEqual(new[] { "USD", "CDF" })
         && operationsInPeriod.Receipts.All(p => p.PurchaseId == null), "liste d’activité commune aux devises, sans archives fournisseurs");
-    Check((await reports.SaleActivityAsync(a.Id, moment, 5, default)).Single().Id == second.Id
-        && (await reports.SaleActivityAsync(b.Id, bothDays, 5, default)).Count == 0, "dernières ventes bornées par la période et la boutique");
+    Check((await reports.SaleActivityAsync(a.Id, moment, 5, default)).Single().Id == second.Id, "dernières ventes bornées par la période et la boutique");
+    await Throws<CommerceNotFoundException>(() => reports.SaleActivityAsync(b.Id, bothDays, 5, default));
+    http.HttpContext!.User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, otherEmployee.Id)], "Recette"));
+    Check((await reports.SaleActivityAsync(b.Id, bothDays, 5, default)).Count == 0, "les ventes de A sont invisibles dans B");
+    http.HttpContext.User = originalPrincipal;
     Equal("FAC-00421", second.Number, "numérotation existante préservée malgré un compteur à reprendre");
     Equal<decimal?>(3000m, second.CdfPerUsd, "taux enregistré sur la vente en USD");
     Equal(2, await Quantity(rice), "stock décrémenté lors de la vente");
@@ -483,8 +508,8 @@ static async Task RunAsync(DbContextOptions<ApplicationDbContext> options)
 
 static async Task VerifyHistoryAsync(ApplicationDbContext db, OperationJournal journal, int shop, int otherShop, ApplicationUser employee, DateTime today)
 {
-    Check((await journal.AuthorsAsync(otherShop, [employee.Id], default)).Count == 0,
-        "une recherche d’auteur ne résout pas le compte d’une autre entreprise");
+    await Throws<CommerceNotFoundException>(() => journal.AuthorsAsync(otherShop, [employee.Id], default));
+    await Throws<CommerceNotFoundException>(() => journal.HistoryAsync(otherShop, employee.Id, null, null, 1, default));
     var earlier = today.AddDays(-60);
     var oldSale = new Sale { BoutiqueId = shop, CreatedByUserId = employee.Id, SaleDate = earlier.AddHours(9), DocumentNumber = "HIST-A" };
     db.AddRange(oldSale,
